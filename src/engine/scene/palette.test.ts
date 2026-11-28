@@ -28,6 +28,8 @@ describe("scene palettes", () => {
         identity: "#d946ef",
         breaker: "#64748b",
         hop: "#94a3b8",
+        widget: "#f472b6",
+        cache: "#0891b2",
       });
     }
   });

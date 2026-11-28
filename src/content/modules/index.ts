@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { requestDeduplicationModule } from "./request-deduplication/structure";
 import { idempotencyModule } from "./idempotency/structure";
 import { retryAndExponentialBackoffModule } from "./retry-and-exponential-backoff/structure";
 import { backendForFrontendModule } from "./backend-for-frontend/structure";
@@ -13,6 +14,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [requestDeduplicationModule.id]: requestDeduplicationModule,
   [idempotencyModule.id]: idempotencyModule,
   [retryAndExponentialBackoffModule.id]: retryAndExponentialBackoffModule,
   [backendForFrontendModule.id]: backendForFrontendModule,

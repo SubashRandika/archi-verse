@@ -244,6 +244,50 @@ const hop: ShapePart[] = [
   hopLight(Math.PI / 3),
 ];
 
+// ----- Page widget (a UI component) ---------------------------------------------------------
+
+const CARD_Y = TILE + 0.1 + 0.45;
+/** The card's front face. */
+const CARD_FRONT = -0.05 + 0.06;
+const onCard = (role: PartRole, size: [number, number], at: [number, number]): ShapePart =>
+  box(role, [size[0], size[1], 0.01], [at[0], CARD_Y + at[1], CARD_FRONT + 0.006]);
+
+/** A card standing on a small stand: a header bar with an avatar, lines of content, a button. */
+const widget: ShapePart[] = [
+  tile(1.5, 1.0),
+  rounded("trim", [1.0, 0.1, 0.5], [0, TILE + 0.05, 0], 0.04),
+  rounded("body", [1.24, 0.9, 0.12], [0, CARD_Y, -0.05], 0.05),
+  onCard("panel", [1.08, 0.18], [0, 0.31]),
+  onCard("light", [0.1, 0.1], [-0.42, 0.31]),
+  onCard("dark", [0.46, 0.05], [-0.08, 0.31]),
+  onCard("dark", [0.86, 0.05], [-0.07, 0.08]),
+  onCard("dark", [0.7, 0.05], [-0.15, -0.04]),
+  onCard("dark", [0.78, 0.05], [-0.11, -0.16]),
+  onCard("light", [0.32, 0.11], [0.3, -0.31]),
+];
+
+// ----- Cache (an in-memory store) --------------------------------------------------------------
+
+const CACHE_BASE_TOP = TILE + 0.32;
+
+/** One memory module standing in the base: the board and three chips on its right side. */
+function memoryModule(x: number): ShapePart[] {
+  const y = CACHE_BASE_TOP + 0.3;
+  return [
+    box("panel", [0.08, 0.6, 0.86], [x, y, 0]),
+    ...[-0.26, 0, 0.26].map((z) => box("dark", [0.02, 0.16, 0.18], [x + 0.05, y + 0.04, z])),
+  ];
+}
+
+/** Four memory modules in a base, with a status light on the front. */
+const cache: ShapePart[] = [
+  tile(1.8, 1.5),
+  rounded("body", [1.4, 0.32, 1.1], [0, TILE + 0.16, 0]),
+  box("dark", [1.16, 0.012, 0.92], [0, CACHE_BASE_TOP + 0.006, 0]),
+  ...[-0.42, -0.14, 0.14, 0.42].flatMap(memoryModule),
+  box("light", [0.12, 0.07, 0.02], [0.45, TILE + 0.16, 0.555]),
+];
+
 export const SHAPES: Readonly<Record<ComponentKind, readonly ShapePart[]>> = {
   client: laptop,
   mobile: phone,
@@ -253,4 +297,6 @@ export const SHAPES: Readonly<Record<ComponentKind, readonly ShapePart[]>> = {
   identity: vault,
   breaker,
   hop,
+  widget,
+  cache,
 };

@@ -51,3 +51,6 @@ next-env.d.ts
 
 # session handoff notes (scratch)
 /HANDOFF.md
+
+# Playwright MCP browser-tool output
+.playwright-mcp/
