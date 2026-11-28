@@ -21,6 +21,8 @@ export const COMPONENT_KINDS = [
   "identity",
   "breaker",
   "hop",
+  "widget",
+  "cache",
 ] as const;
 export type ComponentKind = (typeof COMPONENT_KINDS)[number];
 

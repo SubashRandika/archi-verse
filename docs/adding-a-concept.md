@@ -16,7 +16,8 @@ before writing code. It covers:
 3. **Beginner level**: the everyday analogy that will run through every step.
 4. **Advanced level**: the technical points, numbers and trade-offs worth showing.
 5. **Parts of the scene**: the components and connections. Reuse the existing shapes
-   (`client`, `mobile`, `gateway`, `service`, `database`, `identity`, `breaker`, `hop`) where
+   (`client`, `mobile`, `gateway`, `service`, `database`, `identity`, `breaker`, `hop`, `widget`
+   for a UI component, `cache` for any in-memory store) where
    they fit. Add a new kind (`COMPONENT_KINDS` in `lib/scene-spec`) only when no existing shape
    works. It needs (ADR-0010):
    - a list of parts in `src/engine/primitives/shape-library.ts`, each with a role (`body`,

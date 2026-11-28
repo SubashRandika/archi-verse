@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { requestDeduplicationText } from "./request-deduplication/text";
 import { idempotencyText } from "./idempotency/text";
 import { retryAndExponentialBackoffText } from "./retry-and-exponential-backoff/text";
 import { backendForFrontendText } from "./backend-for-frontend/text";
@@ -13,6 +14,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "request-deduplication": requestDeduplicationText,
   idempotency: idempotencyText,
   "retry-and-exponential-backoff": retryAndExponentialBackoffText,
   "backend-for-frontend": backendForFrontendText,

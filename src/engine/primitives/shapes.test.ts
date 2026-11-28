@@ -72,6 +72,13 @@ describe("SHAPES", () => {
     expect(dial.length).toBeGreaterThanOrEqual(1);
   });
 
+  it("details the page widget and the cache", () => {
+    expect(SHAPES.widget.length).toBeGreaterThanOrEqual(8);
+    expect(SHAPES.cache.length).toBeGreaterThanOrEqual(12);
+    // The widget's card shows a header bar and a button on its front face.
+    expect(SHAPES.widget.filter((part) => part.role === "light").length).toBeGreaterThanOrEqual(2);
+  });
+
   it("gives the network hop two lights", () => {
     expect(SHAPES.hop.filter((part) => part.role === "light")).toHaveLength(2);
   });

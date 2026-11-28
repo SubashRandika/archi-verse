@@ -82,6 +82,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "request-deduplication",
       title: "Request Deduplication",
+      moduleId: "request-deduplication",
     },
     {
       id: "idempotency",

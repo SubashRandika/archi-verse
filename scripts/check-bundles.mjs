@@ -25,6 +25,7 @@ const PAGES = {
   "/learn/backend-for-frontend (module)": "learn/backend-for-frontend.html",
   "/learn/retry-and-exponential-backoff (module)": "learn/retry-and-exponential-backoff.html",
   "/learn/idempotency (module)": "learn/idempotency.html",
+  "/learn/request-deduplication (module)": "learn/request-deduplication.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
