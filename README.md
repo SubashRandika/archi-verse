@@ -3,11 +3,12 @@
 A personal learning platform for software architecture and system design, built around
 interactive, guided **3D isometric** visualizations.
 
-> Status: **Phase 7 — one concept at a time.** All 291 concepts are browsable. Six are complete
+> Status: **Phase 7 — one concept at a time.** All 291 concepts are browsable. Seven are complete
 > interactive modules, with beginner and advanced explanations in English and Sinhala: API
 > Gateway (12 steps, 4 scenarios), Circuit Breaker (8 steps, 2 scenarios), Backend for Frontend
 > (8 steps, 2 scenarios), Retry and Exponential Backoff (8 steps, 2 scenarios), Idempotency
-> (8 steps, 2 scenarios) and Request Deduplication (8 steps, 2 scenarios). New modules start from `npm run new:module` (see
+> (8 steps, 2 scenarios), Request Deduplication (8 steps, 2 scenarios) and Request Cancellation
+> (8 steps, 2 scenarios). New modules start from `npm run new:module` (see
 > [Adding a concept](docs/adding-a-concept.md)). The approved roadmap is in
 > [`docs/phase-0-plan.md`](docs/phase-0-plan.md).
 >
@@ -67,3 +68,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [idempotency.text.md](docs/modules/idempotency.text.md)
 - [Request Deduplication module](docs/modules/request-deduplication.md) — objectives and scene
   notes; text in [request-deduplication.text.md](docs/modules/request-deduplication.text.md)
+- [Request Cancellation module](docs/modules/request-cancellation.md) — objectives and scene
+  notes; text in [request-cancellation.text.md](docs/modules/request-cancellation.text.md)

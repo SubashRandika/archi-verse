@@ -61,6 +61,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "request-cancellation",
       title: "Request Cancellation",
+      moduleId: "request-cancellation",
       keywords: ["AbortController", "abort"],
     },
     {
