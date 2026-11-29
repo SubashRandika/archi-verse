@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { websocketsModule } from "./websockets/structure";
 import { paginationModule } from "./pagination/structure";
 import { rateLimitingModule } from "./rate-limiting/structure";
 import { requestCancellationModule } from "./request-cancellation/structure";
@@ -17,6 +18,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [websocketsModule.id]: websocketsModule,
   [paginationModule.id]: paginationModule,
   [rateLimitingModule.id]: rateLimitingModule,
   [requestCancellationModule.id]: requestCancellationModule,

@@ -1,4 +1,4 @@
-import { badge, burst, send, stage, status, timed, wait, work } from "./beats";
+import { badge, burst, link, send, stage, status, timed, wait, work } from "./beats";
 
 describe("beat builders", () => {
   it("builds a packet from readable options", () => {
@@ -43,6 +43,19 @@ describe("beat builders", () => {
         { at: 0, beat: b },
       ]),
     ).toEqual([a, b, wait(1.5), c]);
+  });
+
+  it("builds link beats, which take no time", () => {
+    const open = link("a-b", "open");
+    expect(open).toEqual({ type: "link", connection: "a-b", state: "open" });
+    expect(link("a-b", null)).toEqual({ type: "link", connection: "a-b", state: null });
+    const a = status("x", "info", badge("a"));
+    expect(
+      timed([
+        { at: 0, beat: open },
+        { at: 1, beat: a },
+      ]),
+    ).toEqual([open, wait(1), a]);
   });
 
   it("allows for beats that take time, so later beats still start on time", () => {

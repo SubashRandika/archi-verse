@@ -29,6 +29,7 @@ const PAGES = {
   "/learn/request-cancellation (module)": "learn/request-cancellation.html",
   "/learn/rate-limiting (module)": "learn/rate-limiting.html",
   "/learn/pagination (module)": "learn/pagination.html",
+  "/learn/websockets (module)": "learn/websockets.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

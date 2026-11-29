@@ -49,8 +49,11 @@ describe.each(Object.values(modules))("module $id", (learningModule) => {
       ]) {
         expect(componentIds, step.id).toContain(id);
       }
+      for (const id of Object.keys(step.scene.initial?.links ?? {})) {
+        expect(connectionIds, step.id).toContain(id);
+      }
       for (const beat of step.scene.beats) {
-        if (beat.type === "packet" || beat.type === "signal") {
+        if (beat.type === "packet" || beat.type === "signal" || beat.type === "link") {
           expect(connectionIds, step.id).toContain(beat.connection);
         }
         if (beat.type === "packet" && beat.message) {

@@ -41,13 +41,23 @@ const beat = z.discriminatedUnion("type", [
     duration: z.number().positive().optional(),
   }),
   z.object({ type: z.literal("status"), component: id, status: status.nullable() }),
+  z.object({
+    type: z.literal("link"),
+    connection: id,
+    state: z.enum(["open", "broken"]).nullable(),
+  }),
   z.object({ type: z.literal("wait"), duration: z.number().positive() }),
 ]);
 
 const stepScene = z.object({
   focus: z.array(id).min(1),
   frame: z.array(id).min(1).optional(),
-  initial: z.object({ status: z.record(id, status).optional() }).optional(),
+  initial: z
+    .object({
+      status: z.record(id, status).optional(),
+      links: z.record(id, z.enum(["open", "broken"])).optional(),
+    })
+    .optional(),
   beats: z.array(beat).min(1),
 });
 

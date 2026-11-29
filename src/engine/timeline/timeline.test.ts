@@ -212,6 +212,51 @@ describe("compileTimeline: states, stages and signals", () => {
     ).toThrow(/Unknown stage "nope"/);
   });
 
+  it("holds a connection open or broken until the next link beat, and resets per step", () => {
+    const {
+      channels,
+      steps: spans,
+      timeline,
+    } = compileTimeline(layout, [
+      {
+        scene: {
+          focus: ["a"],
+          beats: [
+            { type: "link", connection: "a-b", state: "open" },
+            { type: "wait", duration: 1 },
+            { type: "link", connection: "a-b", state: "broken" },
+            { type: "wait", duration: 1 },
+            { type: "link", connection: "a-b", state: null },
+            { type: "wait", duration: 1 },
+          ],
+        },
+      },
+      { scene: { focus: ["a"], initial: { links: { "a-b": "open" } }, beats: [] } },
+      { scene: { focus: ["a"], beats: [{ type: "wait", duration: 1 }] } },
+    ]);
+    const wire = channels.wires["a-b"]!;
+    timeline.seek(STEP_LEAD_IN + 0.5);
+    expect(wire).toMatchObject({ open: 1, broken: 0 });
+    timeline.seek(STEP_LEAD_IN + 1.5);
+    expect(wire).toMatchObject({ open: 0, broken: 1 });
+    timeline.seek(STEP_LEAD_IN + 2.5);
+    expect(wire).toMatchObject({ open: 0, broken: 0 });
+    timeline.seek(spans[1]!.start + 0.1); // a step's initial links apply from its start
+    expect(wire.open).toBe(1);
+    timeline.seek(spans[2]!.start + 0.1); // and the next step starts clean
+    expect(wire.open).toBe(0);
+    timeline.seek(STEP_LEAD_IN + 0.5); // seeking back restores the first step
+    expect(wire.open).toBe(1);
+  });
+
+  it("rejects links on unknown connections", () => {
+    expect(() =>
+      compileTimeline(layout, [
+        { scene: { focus: ["a"], beats: [{ type: "link", connection: "x", state: "open" }] } },
+      ]),
+    ).toThrow(/Unknown connection "x"/);
+  });
+
   it("keeps a staying packet at the start of its route", () => {
     const { channels, steps: spans, timeline } = compileTimeline(richLayout, richSteps);
     timeline.seek(spans[1]!.start + STEP_LEAD_IN + 0.6);

@@ -144,7 +144,19 @@ export type Beat =
       readonly component: string;
       readonly status: ComponentStatus | null;
     }
+  | {
+      /**
+       * Sets (or clears, with `null`) a connection's lasting state: "open" (a connection that
+       * stays open, e.g. a WebSocket) or "broken" (it dropped). Instant; lasts until the step ends.
+       */
+      readonly type: "link";
+      readonly connection: string;
+      readonly state: LinkState | null;
+    }
   | { readonly type: "wait"; readonly duration: number };
+
+/** Lasting state of a connection (see the `link` beat). */
+export type LinkState = "open" | "broken";
 
 /** What the scene shows and does during one learning step. */
 export interface StepScene {
@@ -153,7 +165,11 @@ export interface StepScene {
   /** Components the camera frames. Defaults to `focus`. */
   readonly frame?: readonly string[];
   /** State at the start of the step (e.g. an instance already down in a scenario). */
-  readonly initial?: { readonly status?: Readonly<Record<string, ComponentStatus>> };
+  readonly initial?: {
+    readonly status?: Readonly<Record<string, ComponentStatus>>;
+    /** Connections already open (or broken) when the step starts. */
+    readonly links?: Readonly<Record<string, LinkState>>;
+  };
   readonly beats: readonly Beat[];
 }
 
