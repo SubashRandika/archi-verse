@@ -79,6 +79,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "pagination",
       title: "Pagination",
+      moduleId: "pagination",
       keywords: ["cursor", "offset", "infinite scroll"],
     },
     {
