@@ -3,6 +3,7 @@ import {
   type ActivityTone,
   BEAT_DEFAULTS,
   type ComponentStatus,
+  type LinkState,
   type FlowKind,
   type SceneLayout,
   type StatusBadge,
@@ -64,6 +65,10 @@ export function badgeOf(channel: ComponentChannel): StatusBadge | undefined {
 }
 
 export interface WireChannel {
+  /** 1 while a `link` beat holds the connection open, else 0. */
+  open: number;
+  /** 1 while a `link` beat marks the connection broken, else 0. */
+  broken: number;
   /** 0 idle, 1 lit (a `signal` beat). */
   activity: number;
 }
@@ -145,7 +150,7 @@ export function compileTimeline(
     ]),
   );
   const wires: Record<string, WireChannel> = Object.fromEntries(
-    layout.connections.map((connection) => [connection.id, { activity: 0 }]),
+    layout.connections.map((connection) => [connection.id, { activity: 0, open: 0, broken: 0 }]),
   );
   const packets: PacketChannel[] = [];
   const spans: StepSpan[] = [];
@@ -177,6 +182,10 @@ export function compileTimeline(
     }
   };
 
+  /** Sets a connection's lasting state at `time`. */
+  const setLink = (wire: WireChannel, state: LinkState | null | undefined, time: number) =>
+    at(wire, { open: state === "open" ? 1 : 0, broken: state === "broken" ? 1 : 0 }, time);
+
   const pulse = (target: { activity: number }, time: number, duration: number) => {
     const fadeTime = Math.min(fade, duration / 3);
     timeline.to(target, { activity: 1, duration: fadeTime, ease: "power1.out" }, time);
@@ -196,6 +205,9 @@ export function compileTimeline(
     // any step shows the same thing as playing up to it.
     for (const [id, channel] of Object.entries(components)) {
       setStatus(channel, step.scene.initial?.status?.[id], start);
+    }
+    for (const [id, wire] of Object.entries(wires)) {
+      setLink(wire, step.scene.initial?.links?.[id], start);
     }
     time += STEP_LEAD_IN;
     let last = time;
@@ -264,6 +276,9 @@ export function compileTimeline(
           setStatus(channel, beat.status, time);
           break;
         }
+        case "link":
+          setLink(wireAt(beat.connection, stepIndex), beat.state, time);
+          break;
         case "wait":
           time += beat.duration;
           break;

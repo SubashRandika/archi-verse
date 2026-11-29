@@ -14,6 +14,9 @@ export type WireState = "idle" | "dimmed" | FlowKind;
 
 const noRaycast = () => {};
 const GLOW_OPACITY = 0.16;
+/** An open connection: a thicker core and a steady glow (a fraction of a flow's glow). */
+const OPEN = { width: 3, glow: 0.7 } as const;
+const EASE_RATE = 10;
 
 export interface ConnectionWireProps {
   readonly points: readonly Vec3[];
@@ -28,7 +31,9 @@ export interface ConnectionWireProps {
 
 /**
  * A connection drawn along the ground. While a flow uses it in the current step it lights up
- * in that flow's colour with a soft glow; a `signal` beat lights it briefly.
+ * in that flow's colour with a soft glow; a `signal` beat lights it briefly. A `link` beat
+ * holds it open (thicker, with a steady glow, shown even when hidden) or marks it broken (a
+ * dashed line in the error colour). Both ease in and out per frame.
  */
 export function ConnectionWire({ points, state, dashed, hidden, channel }: ConnectionWireProps) {
   const invalidate = useThree((s) => s.invalidate);
@@ -47,7 +52,8 @@ export function ConnectionWire({ points, state, dashed, hidden, channel }: Conne
         gapSize: 0.18,
       }),
     );
-    if (dashed) core.computeLineDistances();
+    // Always measured, so a broken connection can switch to dashes.
+    core.computeLineDistances();
     const glow = new Line2(
       geometry,
       new LineMaterial({
@@ -74,21 +80,47 @@ export function ConnectionWire({ points, state, dashed, hidden, channel }: Conne
 
   const flowing = state === "request" || state === "response" || state === "error";
 
-  useEffect(() => {
-    const colour = flowing ? palette[state] : palette.wire;
-    lines.core.material.color.set(colour);
-    lines.core.material.linewidth = flowing ? 2 : 1.5;
-    lines.core.material.opacity = state === "dimmed" ? 0.35 : dashed && !flowing ? 0.7 : 1;
-    lines.glow.material.color.set(flowing ? colour : palette.request);
-    invalidate();
-  }, [state, flowing, dashed, lines, invalidate, palette]);
+  const colours = useMemo(
+    () => ({
+      base: new THREE.Color(flowing ? palette[state] : palette.wire),
+      // One steady colour for every open connection, whatever flows on it.
+      open: new THREE.Color(palette.request),
+      error: new THREE.Color(palette.error),
+    }),
+    [flowing, state, palette],
+  );
+  // Eased link state, mutated per frame (never React state).
+  const eased = useMemo(() => ({ open: 0, broken: 0 }), []);
 
-  useFrame(() => {
+  useEffect(() => invalidate(), [state, dashed, lines, colours, invalidate]);
+
+  useFrame((_, delta) => {
+    const step = (from: number, to: number) =>
+      THREE.MathUtils.damp(from, to, EASE_RATE, Math.min(delta, 1 / 30));
+    const target = { open: channel?.open ?? 0, broken: channel?.broken ?? 0 };
+    eased.open = step(eased.open, target.open);
+    eased.broken = step(eased.broken, target.broken);
+    const { open, broken } = eased;
+
+    const core = lines.core.material;
+    core.color.copy(colours.base).lerp(colours.open, open).lerp(colours.error, broken);
+    core.linewidth = (flowing ? 2 : 1.5) + (OPEN.width - (flowing ? 2 : 1.5)) * open;
+    const resting = state === "dimmed" ? 0.35 : dashed && !flowing ? 0.7 : 1;
+    core.opacity = Math.max(resting, open, broken * 0.9);
+    const wantDashes = Boolean(dashed) || broken > 0.5;
+    if (core.dashed !== wantDashes) core.dashed = wantDashes;
+
     const signal = channel?.activity ?? 0;
-    const glow = flowing ? 1 : signal;
+    const glow = Math.max(flowing ? 1 : signal, OPEN.glow * open);
+    // Signals glow in the request colour (or the flow colour), turning rose when broken.
+    lines.glow.material.color.copy(colours.open).lerp(colours.error, broken);
     lines.glow.material.opacity = GLOW_OPACITY * glow;
     lines.glow.visible = glow > 0.01;
-    lines.core.visible = !hidden || flowing || signal > 0.01;
+    lines.core.visible = !hidden || flowing || signal > 0.01 || open > 0.01 || broken > 0.01;
+
+    const settled =
+      Math.abs(open - target.open) < 0.002 && Math.abs(broken - target.broken) < 0.002;
+    if (!settled) invalidate();
   });
 
   return (

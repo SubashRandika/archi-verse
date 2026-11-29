@@ -2,6 +2,7 @@ import {
   BEAT_DEFAULTS,
   type Beat,
   type FlowKind,
+  type LinkState,
   type StatusBadge,
   type StatusTone,
 } from "@/lib/scene-spec";
@@ -96,6 +97,14 @@ export function status(
   };
 }
 
+/**
+ * Sets a connection's lasting state: "open" (a connection that stays open, e.g. a WebSocket),
+ * "broken" (it dropped), or `null` (closed, back to normal).
+ */
+export function link(connection: string, state: LinkState | null): Beat {
+  return { type: "link", connection, state };
+}
+
 /** Nothing happens for a while. */
 export function wait(duration: number): Beat {
   return { type: "wait", duration };
@@ -119,6 +128,7 @@ function holds(beat: Beat): number {
     case "wait":
       return beat.duration;
     case "status":
+    case "link":
       return 0;
   }
 }

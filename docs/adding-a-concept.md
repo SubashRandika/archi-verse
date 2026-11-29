@@ -33,6 +33,8 @@ before writing code. It covers:
 7. **Animations and interactions**: per step, the beats (packets, work, statuses, badges) and
    what to click. A status can also mark stages as used up, so their parts fade out until a
    later status leaves them out (the token bucket's tokens: `status(id, tone, badge, used)`).
+   A connection that stays open (a WebSocket) is `link(id, "open")`; `"broken"` marks a
+   dropped one and `null` closes it. Steps can start with links set through `initial.links`.
 8. **Scenarios**: the failure or alternative paths that teach something the main path cannot,
    and the main step each one branches from.
 9. **The learning sequence**: chapters and steps, each with one idea and one "watch" line.

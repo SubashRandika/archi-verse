@@ -25,6 +25,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "websockets",
       title: "WebSockets",
+      moduleId: "websockets",
       keywords: ["real-time", "socket"],
     },
     {
