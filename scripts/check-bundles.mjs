@@ -28,6 +28,7 @@ const PAGES = {
   "/learn/request-deduplication (module)": "learn/request-deduplication.html",
   "/learn/request-cancellation (module)": "learn/request-cancellation.html",
   "/learn/rate-limiting (module)": "learn/rate-limiting.html",
+  "/learn/pagination (module)": "learn/pagination.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

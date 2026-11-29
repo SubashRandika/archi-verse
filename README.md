@@ -3,13 +3,14 @@
 A personal learning platform for software architecture and system design, built around
 interactive, guided **3D isometric** visualizations.
 
-> Status: **Phase 7 — one concept at a time.** All 291 concepts are browsable. Eight are complete
+> Status: **Phase 7 — one concept at a time.** All 291 concepts are browsable. Nine are complete
 > interactive modules, with beginner and advanced explanations in English and Sinhala: API
 > Gateway (12 steps, 4 scenarios), Circuit Breaker (8 steps, 2 scenarios), Backend for Frontend
 > (8 steps, 2 scenarios), Retry and Exponential Backoff (8 steps, 2 scenarios), Idempotency
 > (8 steps, 2 scenarios), Request Deduplication (8 steps, 2 scenarios), Request Cancellation
-> (8 steps, 2 scenarios) and Rate Limiting (8 steps, 2 scenarios). New modules start from
-> `npm run new:module` (see [Adding a concept](docs/adding-a-concept.md)). The approved roadmap is in
+> (8 steps, 2 scenarios), Rate Limiting (8 steps, 2 scenarios) and Pagination (8 steps, 2
+> scenarios). New modules start from `npm run new:module` (see
+> [Adding a concept](docs/adding-a-concept.md)). The approved roadmap is in
 > [`docs/phase-0-plan.md`](docs/phase-0-plan.md).
 >
 > The app is dark by default, with a light theme (and a System option) in the header's theme
@@ -72,3 +73,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   notes; text in [request-cancellation.text.md](docs/modules/request-cancellation.text.md)
 - [Rate Limiting module](docs/modules/rate-limiting.md) — objectives and scene notes; text in
   [rate-limiting.text.md](docs/modules/rate-limiting.text.md)
+- [Pagination module](docs/modules/pagination.md) — objectives and scene notes; text in
+  [pagination.text.md](docs/modules/pagination.text.md)
