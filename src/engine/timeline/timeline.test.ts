@@ -163,6 +163,55 @@ describe("compileTimeline: states, stages and signals", () => {
     expect(badgeOf(a)).toBeUndefined();
   });
 
+  it("marks stages used up while a status lists them, and clears them with the next status", () => {
+    const {
+      channels,
+      steps: spans,
+      timeline,
+    } = compileTimeline(richLayout, [
+      {
+        scene: {
+          focus: ["g"],
+          beats: [
+            { type: "status", component: "g", status: { tone: "info", used: ["auth"] } },
+            { type: "wait", duration: 1 },
+            { type: "status", component: "g", status: { tone: "info" } },
+            { type: "wait", duration: 1 },
+          ],
+        },
+      },
+      {
+        scene: {
+          focus: ["g"],
+          initial: { status: { g: { tone: "info", used: ["auth"] } } },
+          beats: [],
+        },
+      },
+    ]);
+    const auth = channels.components.g!.stages.auth!;
+    timeline.seek(STEP_LEAD_IN + 0.5);
+    expect(auth.used).toBe(1);
+    timeline.seek(STEP_LEAD_IN + 1.5);
+    expect(auth.used).toBe(0);
+    timeline.seek(spans[1]!.start + 0.1); // a step's initial status applies too
+    expect(auth.used).toBe(1);
+    timeline.seek(0.1); // and seeking back restores the first step's clean start
+    expect(auth.used).toBe(0);
+  });
+
+  it("rejects used-up stages the component doesn't have", () => {
+    expect(() =>
+      compileTimeline(richLayout, [
+        {
+          scene: {
+            focus: ["g"],
+            beats: [{ type: "status", component: "g", status: { tone: "info", used: ["nope"] } }],
+          },
+        },
+      ]),
+    ).toThrow(/Unknown stage "nope"/);
+  });
+
   it("keeps a staying packet at the start of its route", () => {
     const { channels, steps: spans, timeline } = compileTimeline(richLayout, richSteps);
     timeline.seek(spans[1]!.start + STEP_LEAD_IN + 0.6);

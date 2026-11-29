@@ -1,4 +1,4 @@
-import { badge, burst, send, stage, status, timed, wait } from "./beats";
+import { badge, burst, send, stage, status, timed, wait, work } from "./beats";
 
 describe("beat builders", () => {
   it("builds a packet from readable options", () => {
@@ -43,6 +43,17 @@ describe("beat builders", () => {
         { at: 0, beat: b },
       ]),
     ).toEqual([a, b, wait(1.5), c]);
+  });
+
+  it("allows for beats that take time, so later beats still start on time", () => {
+    const glow = work("x", 0.5);
+    const a = status("x", "info", badge("a"));
+    expect(
+      timed([
+        { at: 0, beat: glow },
+        { at: 2, beat: a },
+      ]),
+    ).toEqual([glow, wait(1.5), a]);
   });
 
   it("launches a burst of packets that overlap, with a beat as each arrives", () => {

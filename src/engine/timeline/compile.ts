@@ -2,6 +2,7 @@ import gsap from "gsap";
 import {
   type ActivityTone,
   BEAT_DEFAULTS,
+  type ComponentStatus,
   type FlowKind,
   type SceneLayout,
   type StatusBadge,
@@ -34,6 +35,8 @@ export interface PacketChannel {
 export interface StageChannel {
   activity: number;
   tone: ActivityTone;
+  /** 1 while a status marks the stage used up (its parts fade), else 0. */
+  used: number;
 }
 
 /** Per-frame state of one scene component. */
@@ -133,7 +136,10 @@ export function compileTimeline(
         badges,
         stageLabel: "",
         stages: Object.fromEntries(
-          (component.stages ?? []).map((stage) => [stage.id, { activity: 0, tone: "active" }]),
+          (component.stages ?? []).map((stage) => [
+            stage.id,
+            { activity: 0, tone: "active", used: 0 },
+          ]),
         ),
       } satisfies ComponentChannel,
     ]),
@@ -159,6 +165,18 @@ export function compileTimeline(
     return wire;
   };
   /** Fades `target.activity` up, holds, and fades it down within [time, time + duration]. */
+  /** Sets a component's status, badge and used-up stages at `time`. */
+  const setStatus = (
+    channel: ComponentChannel,
+    status: ComponentStatus | null | undefined,
+    time: number,
+  ) => {
+    at(channel, { status: status?.tone ?? "none", badge: badge(status?.badge) }, time);
+    for (const [stageId, stage] of Object.entries(channel.stages)) {
+      at(stage, { used: status?.used?.includes(stageId) ? 1 : 0 }, time);
+    }
+  };
+
   const pulse = (target: { activity: number }, time: number, duration: number) => {
     const fadeTime = Math.min(fade, duration / 3);
     timeline.to(target, { activity: 1, duration: fadeTime, ease: "power1.out" }, time);
@@ -177,8 +195,7 @@ export function compileTimeline(
     // Every step starts from a clean slate plus its declared initial state, so jumping to
     // any step shows the same thing as playing up to it.
     for (const [id, channel] of Object.entries(components)) {
-      const initial = step.scene.initial?.status?.[id];
-      at(channel, { status: initial?.tone ?? "none", badge: badge(initial?.badge) }, start);
+      setStatus(channel, step.scene.initial?.status?.[id], start);
     }
     time += STEP_LEAD_IN;
     let last = time;
@@ -239,11 +256,12 @@ export function compileTimeline(
         }
         case "status": {
           const channel = componentAt(beat.component, stepIndex);
-          at(
-            channel,
-            { status: beat.status?.tone ?? "none", badge: badge(beat.status?.badge) },
-            time,
-          );
+          for (const stageId of beat.status?.used ?? []) {
+            if (!channel.stages[stageId]) {
+              throw new Error(`Unknown stage "${stageId}" in step ${stepIndex}.`);
+            }
+          }
+          setStatus(channel, beat.status, time);
           break;
         }
         case "wait":

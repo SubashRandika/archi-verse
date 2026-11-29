@@ -23,6 +23,7 @@ export const COMPONENT_KINDS = [
   "hop",
   "widget",
   "cache",
+  "bucket",
 ] as const;
 export type ComponentKind = (typeof COMPONENT_KINDS)[number];
 
@@ -81,6 +82,11 @@ export interface ComponentStatus {
   readonly tone: StatusTone;
   /** Short text shown next to the component, e.g. "429" or "57 of 60 left". */
   readonly badge?: StatusBadge;
+  /**
+   * Stages shown as used up: their parts fade toward the background until a later status
+   * leaves them out (e.g. a token bucket's taken tokens).
+   */
+  readonly used?: readonly string[];
 }
 
 /**

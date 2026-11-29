@@ -38,6 +38,9 @@ const RING_OPACITY = 0.95;
 const HALO_OPACITY = 0.35;
 /** Larger is faster. ~10 settles in about 0.3 s. */
 const EASE_RATE = 10;
+/** How far a used-up station fades toward the background, and how see-through it gets. */
+const USED_FADE = 0.8;
+const USED_HIDE = 0.82;
 const noRaycast = () => {};
 
 /** `target += colour × amount`, per channel. */
@@ -92,7 +95,8 @@ export function ComponentNode({
       solid: glossy(),
       screens: new THREE.MeshBasicMaterial({ map: atlas, toneMapped: false }),
       lights: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
-      stations: model.stations.map(glossy),
+      // Transparent so a used-up station can fade out; fully opaque otherwise.
+      stations: model.stations.map(() => Object.assign(glossy(), { transparent: true })),
       ring: new THREE.MeshBasicMaterial({
         transparent: true,
         opacity: 0,
@@ -146,6 +150,8 @@ export function ComponentNode({
     status: 0,
     down: 0,
   });
+  // Per station: how used up it looks (eased toward its stage's `used`).
+  const usedEased = useRef<number[]>([]);
   const scratch = useMemo(
     () => ({ glow: new THREE.Color(), status: new THREE.Color(), emissive: new THREE.Color() }),
     [],
@@ -204,24 +210,35 @@ export function ComponentNode({
     materials.screens.color.setScalar(glowShade);
     materials.lights.color.setScalar(glowShade);
 
-    // Stations follow the body, and light up on their own while their stage is busy.
+    // Stations follow the body, light up on their own while their stage is busy, and fade
+    // toward the background while a status marks their stage used up.
     const stageIds = component.stages ?? [];
+    const used = usedEased.current;
+    let stationsSettled = true;
     model.stations.forEach(({ index }, i) => {
       const material = materials.stations[i]!;
       const stage = channel?.stages[stageIds[index]?.id ?? ""];
+      const usedTarget = stage?.used ?? 0;
+      used[i] = step(used[i] ?? 0, usedTarget);
+      if (Math.abs(used[i] - usedTarget) >= 0.002) stationsSettled = false;
+      const fade = USED_FADE * used[i];
       const busy = (stage?.activity ?? 0) * (1 - state.dim * 0.6);
-      material.color.setScalar(shade);
+      material.color.setScalar(shade * (1 - fade));
+      material.opacity = 1 - USED_HIDE * used[i];
+      material.depthWrite = used[i] < 0.5;
       addScaled(
-        material.emissive.copy(scratch.emissive),
+        addScaled(material.emissive.copy(scratch.emissive), tones.fade, fade),
         tones[stage?.tone ?? "active"],
         0.6 * busy,
       );
     });
     materials.footprint.opacity = palette.footprintOpacity * (1 - 0.5 * state.dim);
 
-    const settled = (Object.keys(target) as (keyof typeof target)[]).every(
-      (key) => Math.abs(state[key] - target[key]) < 0.002,
-    );
+    const settled =
+      stationsSettled &&
+      (Object.keys(target) as (keyof typeof target)[]).every(
+        (key) => Math.abs(state[key] - target[key]) < 0.002,
+      );
     if (!settled) invalidate();
   });
 

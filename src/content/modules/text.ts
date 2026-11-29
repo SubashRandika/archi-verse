@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { rateLimitingText } from "./rate-limiting/text";
 import { requestCancellationText } from "./request-cancellation/text";
 import { requestDeduplicationText } from "./request-deduplication/text";
 import { idempotencyText } from "./idempotency/text";
@@ -15,6 +16,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "rate-limiting": rateLimitingText,
   "request-cancellation": requestCancellationText,
   "request-deduplication": requestDeduplicationText,
   idempotency: idempotencyText,

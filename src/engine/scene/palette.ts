@@ -57,6 +57,7 @@ const KINDS: Readonly<Record<ComponentKind, string>> = {
   hop: "#94a3b8",
   widget: "#f472b6",
   cache: "#0891b2",
+  bucket: "#eab308",
 };
 
 export const SCENE_PALETTES: Readonly<Record<SceneTheme, ScenePalette>> = {

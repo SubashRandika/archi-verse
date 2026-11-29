@@ -79,6 +79,13 @@ describe("SHAPES", () => {
     expect(SHAPES.widget.filter((part) => part.role === "light").length).toBeGreaterThanOrEqual(2);
   });
 
+  it("gives the token bucket five tokens, one station each", () => {
+    const stations = SHAPES.bucket.flatMap((part) =>
+      part.station === undefined ? [] : [part.station],
+    );
+    expect(stations).toEqual([0, 1, 2, 3, 4]);
+  });
+
   it("gives the network hop two lights", () => {
     expect(SHAPES.hop.filter((part) => part.role === "light")).toHaveLength(2);
   });
