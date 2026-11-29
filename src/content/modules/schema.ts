@@ -13,6 +13,7 @@ const vec3 = z.tuple([z.number(), z.number(), z.number()]);
 const status = z.object({
   tone: z.enum(["info", "warning", "error", "down"]),
   badge: z.object({ id, count: z.number().int().min(0).optional() }).optional(),
+  used: z.array(id).optional(),
 });
 
 const beat = z.discriminatedUnion("type", [

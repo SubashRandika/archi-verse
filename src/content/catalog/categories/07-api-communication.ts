@@ -73,6 +73,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "rate-limiting",
       title: "Rate Limiting",
+      moduleId: "rate-limiting",
       keywords: ["429", "throttling", "token bucket"],
     },
     {

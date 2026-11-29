@@ -27,6 +27,7 @@ const PAGES = {
   "/learn/idempotency (module)": "learn/idempotency.html",
   "/learn/request-deduplication (module)": "learn/request-deduplication.html",
   "/learn/request-cancellation (module)": "learn/request-cancellation.html",
+  "/learn/rate-limiting (module)": "learn/rate-limiting.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

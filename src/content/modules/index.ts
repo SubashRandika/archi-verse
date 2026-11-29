@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { rateLimitingModule } from "./rate-limiting/structure";
 import { requestCancellationModule } from "./request-cancellation/structure";
 import { requestDeduplicationModule } from "./request-deduplication/structure";
 import { idempotencyModule } from "./idempotency/structure";
@@ -15,6 +16,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [rateLimitingModule.id]: rateLimitingModule,
   [requestCancellationModule.id]: requestCancellationModule,
   [requestDeduplicationModule.id]: requestDeduplicationModule,
   [idempotencyModule.id]: idempotencyModule,

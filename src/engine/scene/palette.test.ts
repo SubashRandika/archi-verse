@@ -30,6 +30,7 @@ describe("scene palettes", () => {
         hop: "#94a3b8",
         widget: "#f472b6",
         cache: "#0891b2",
+        bucket: "#eab308",
       });
     }
   });

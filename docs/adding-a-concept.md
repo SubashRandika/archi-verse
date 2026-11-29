@@ -17,18 +17,22 @@ before writing code. It covers:
 4. **Advanced level**: the technical points, numbers and trade-offs worth showing.
 5. **Parts of the scene**: the components and connections. Reuse the existing shapes
    (`client`, `mobile`, `gateway`, `service`, `database`, `identity`, `breaker`, `hop`, `widget`
-   for a UI component, `cache` for any in-memory store) where
-   they fit. Add a new kind (`COMPONENT_KINDS` in `lib/scene-spec`) only when no existing shape
+   for a UI component, `cache` for any in-memory store, `bucket` for an allowance of tokens)
+   where they fit. Add a new kind (`COMPONENT_KINDS` in `lib/scene-spec`) only when no existing shape
    works. It needs (ADR-0010):
    - a list of parts in `src/engine/primitives/shape-library.ts`, each with a role (`body`,
      `trim`, `panel`, `dark`, `light`, …), declared in painter's order (back to front, bottom
      to top), starting with a `tile`;
    - a body colour in `KINDS` (`src/engine/scene/palette.ts`) that passes the palette tests:
      clearly apart from the flow colours (request, response, warning, error, selection) and
-     from the other kinds. Never gold or amber, which read as a warning.
+     from the other kinds. Avoid gold and amber, which read as a warning. The one exception
+     is the token `bucket` (`#eab308`, approved 2026-11-29): its tokens are coins, and gold
+     makes that obvious; its empty state still reads clearly through the amber warning ring
+     and its "empty" badge.
 6. **The 3D picture**: a sketch of the layout on the grid, which parts each step focuses on.
 7. **Animations and interactions**: per step, the beats (packets, work, statuses, badges) and
-   what to click.
+   what to click. A status can also mark stages as used up, so their parts fade out until a
+   later status leaves them out (the token bucket's tokens: `status(id, tone, badge, used)`).
 8. **Scenarios**: the failure or alternative paths that teach something the main path cannot,
    and the main step each one branches from.
 9. **The learning sequence**: chapters and steps, each with one idea and one "watch" line.

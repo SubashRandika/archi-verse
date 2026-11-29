@@ -1,4 +1,10 @@
-import type { Beat, FlowKind, StatusBadge, StatusTone } from "@/lib/scene-spec";
+import {
+  BEAT_DEFAULTS,
+  type Beat,
+  type FlowKind,
+  type StatusBadge,
+  type StatusTone,
+} from "@/lib/scene-spec";
 
 /**
  * Builders for a module's beats (the animation of each step). They keep step lists short and
@@ -73,9 +79,21 @@ export function badge(id: string, count?: number): StatusBadge {
   return count === undefined ? { id } : { id, count };
 }
 
-/** Sets a component's lasting condition and badge; `null` clears it. */
-export function status(component: string, tone: StatusTone | null, shown?: StatusBadge): Beat {
-  return { type: "status", component, status: tone ? { tone, badge: shown } : null };
+/**
+ * Sets a component's lasting condition and badge; `null` clears it. `used` lists stages shown
+ * as used up (e.g. a token bucket's taken tokens) until the next status.
+ */
+export function status(
+  component: string,
+  tone: StatusTone | null,
+  shown?: StatusBadge,
+  used?: readonly string[],
+): Beat {
+  return {
+    type: "status",
+    component,
+    status: tone ? { tone, badge: shown, ...(used?.length ? { used } : {}) } : null,
+  };
 }
 
 /** Nothing happens for a while. */
@@ -89,10 +107,27 @@ export interface TimedBeat {
   readonly beat: Beat;
 }
 
+/** How long a beat holds up the beats after it (seconds at 1× speed). */
+function holds(beat: Beat): number {
+  switch (beat.type) {
+    case "packet":
+      return beat.next ?? beat.duration ?? BEAT_DEFAULTS.packet;
+    case "process":
+      return beat.duration ?? BEAT_DEFAULTS.process;
+    case "signal":
+      return beat.duration ?? BEAT_DEFAULTS.signal;
+    case "wait":
+      return beat.duration;
+    case "status":
+      return 0;
+  }
+}
+
 /**
  * Turns beats at absolute times into a sequence: each beat, then a wait until the next one.
- * Beats at the same time keep their order. Packets in the list should use `next: 0`, so they
- * do not hold up what follows.
+ * Beats at the same time keep their order. A beat that takes time (a glow, a signal) holds up
+ * what follows, and the waits allow for it, so later beats still start on time when they
+ * can. Packets in the list should use `next: 0`, so they do not hold up what follows.
  */
 export function timed(events: readonly TimedBeat[]): Beat[] {
   const sorted = [...events].sort((a, b) => a.at - b.at);
@@ -100,7 +135,7 @@ export function timed(events: readonly TimedBeat[]): Beat[] {
   let now = 0;
   for (const { at, beat } of sorted) {
     if (at > now) beats.push(wait(at - now));
-    now = Math.max(now, at);
+    now = Math.max(now, at) + holds(beat);
     beats.push(beat);
   }
   return beats;

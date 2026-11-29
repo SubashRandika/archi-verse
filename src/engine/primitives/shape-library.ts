@@ -288,6 +288,34 @@ const cache: ShapePart[] = [
   box("light", [0.12, 0.07, 0.02], [0.45, TILE + 0.16, 0.555]),
 ];
 
+// ----- Token bucket (a rate limiter's allowance) -------------------------------------------
+
+const BUCKET_TOP = TILE + 0.3;
+const COIN = { radius: 0.32, height: 0.08, gap: 0.13 };
+const coinY = (i: number) => BUCKET_TOP + 0.05 + COIN.height / 2 + i * COIN.gap;
+
+/**
+ * A stack of five tokens on a base, between two posts with a refill spout above. Each token is
+ * a station (index 0 at the bottom): a status marks taken tokens used up, and they fade out.
+ */
+const bucket: ShapePart[] = [
+  tile(1.6, 1.4),
+  rounded("body", [1.16, 0.3, 0.96], [0, TILE + 0.15, 0]),
+  // The two posts behind the stack, joined by a bar carrying the refill spout.
+  ...[-0.44, 0.44].map((x) => box("trim", [0.08, 0.78, 0.08], [x, BUCKET_TOP + 0.39, -0.3])),
+  rounded("panel", [0.96, 0.1, 0.14], [0, BUCKET_TOP + 0.83, -0.3], 0.04),
+  box("dark", [0.12, 0.14, 0.12], [0, BUCKET_TOP + 0.72, -0.18]),
+  // The tray and the tokens.
+  cylinder("dark", 0.36, 0.04, [0, BUCKET_TOP + 0.02, 0]),
+  ...Array.from({ length: 5 }, (_, i): ShapePart => ({
+    ...cylinder("trim", COIN.radius, COIN.height, [0, coinY(i), 0]),
+    station: i,
+  })),
+  // A small level window on the front.
+  box("dark", [0.5, 0.12, 0.02], [0, TILE + 0.15, 0.49]),
+  box("light", [0.3, 0.06, 0.02], [-0.08, TILE + 0.15, 0.5]),
+];
+
 export const SHAPES: Readonly<Record<ComponentKind, readonly ShapePart[]>> = {
   client: laptop,
   mobile: phone,
@@ -299,4 +327,5 @@ export const SHAPES: Readonly<Record<ComponentKind, readonly ShapePart[]>> = {
   hop,
   widget,
   cache,
+  bucket,
 };

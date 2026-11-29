@@ -59,6 +59,15 @@ describe.each(Object.values(modules))("module $id", (learningModule) => {
         if (beat.type === "process" || beat.type === "status") {
           expect(componentIds, step.id).toContain(beat.component);
         }
+        if (beat.type === "status") {
+          const stages = components.find((c) => c.id === beat.component)?.stages ?? [];
+          for (const used of beat.status?.used ?? []) {
+            expect(
+              stages.map((stage) => stage.id),
+              step.id,
+            ).toContain(used);
+          }
+        }
         if (beat.type === "process" && beat.stage) {
           const stages = components.find((c) => c.id === beat.component)?.stages ?? [];
           expect(
