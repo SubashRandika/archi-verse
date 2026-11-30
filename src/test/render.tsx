@@ -3,10 +3,15 @@ import { useParams } from "next/navigation";
 import type { ReactElement } from "react";
 import { vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { loadableModuleIds, loadModule } from "@/content/modules/loaders";
 import { ShellContext, type ShellState } from "@/features/shell/shell-context";
 import { CurrentConceptProvider } from "@/features/studio/current-concept";
 import { ModuleLabelsProvider } from "@/features/studio/module-labels";
 import { apiGatewayLabels } from "./module-text";
+
+// Module structures load on demand (ADR-0011). Loading them once here means the provider's
+// `use()` finds them already loaded, so studio tests render synchronously as before.
+await Promise.all(loadableModuleIds.map(loadModule));
 
 interface StudioRenderOptions extends Omit<RenderOptions, "wrapper"> {
   shell?: Partial<ShellState>;

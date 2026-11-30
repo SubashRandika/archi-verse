@@ -95,7 +95,9 @@ its doc comment) and names the phase that replaces it:
 A module has two halves (`src/content/modules/types.ts`):
 
 - **Structure** (`<id>/structure.ts`): ids, the scene layout and each step's beats. Small and
-  language-free; the client imports it because the 3D scene and the dock need it.
+  language-free; the 3D scene and the dock need it in the browser, so each module's structure
+  is its own lazily loaded chunk (`loaders.ts`, ADR-0011). The registry in `index.ts` (every
+  module) is for server code only.
 - **Text** (`<id>/text/`): `shared.ts` (the terms and message of each step, message code),
   `en.ts` / `en-steps.ts` and `si.ts` / `si-steps.ts` (titles, explanations at both levels,
   part descriptions, glossary, captions). **Server-only.**
@@ -211,6 +213,22 @@ plain type guards instead of `zod/mini`; the studio strings ship once):
 
 The shell limit in `check:bundles` was lowered from 350 to 333 KB so the headroom cannot
 disappear unnoticed; raising it again needs approval.
+
+**Measured after the page-budget task** (Phase 7, ADR-0011: each module's structure loads on
+its own page only; `<script noModule>` polyfills are no longer counted, because browsers that
+support ES modules never load them):
+
+| Budget                           | Measured | Limit                         |
+| -------------------------------- | -------- | ----------------------------- |
+| Module page first load           | 271 KB   | **296 KB** (measured + 25 KB) |
+| Planned-concept page first load  | 271 KB   | 296 KB                        |
+| Home page first load             | 148 KB   | 296 KB                        |
+| One module's structure (lazy)    | 2–4 KB   | — (never in a first load)     |
+| Lazy 3D chunk (three, R3F, GSAP) | 291 KB   | 300 KB                        |
+
+The tables above count the polyfills (about 39 KB), so their figures are not directly
+comparable: before this task the module page was 325 KB counted that way, 286 KB without them.
+A new module now adds nothing to any page's first load.
 
 **Phase 4 split budget (approved):** the original "≤ 450 KB studio total" could not hold three.js
 on top of the shell, so the budget is split into the first load (what blocks the page) and the

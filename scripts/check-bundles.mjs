@@ -4,7 +4,9 @@
  *
  *   npm run check:bundles
  *
- * - First-load JS per page = gzip size of the scripts referenced by the page's HTML.
+ * - First-load JS per page = gzip size of the scripts referenced by the page's HTML, except
+ *   `<script noModule>` (legacy polyfills that module-supporting browsers never load).
+ * - Module structures must not be in any page's first load (one lazy chunk per module).
  * - The 3D chunk = lazily loaded chunks containing three.js (found by content, since chunk
  *   names are hashes), plus any chunk only they pull in.
  *
@@ -16,8 +18,9 @@ import { gzipSync } from "node:zlib";
 
 const OUT = "out";
 const CHUNKS = path.join(OUT, "_next/static/chunks");
-// Shell: 308 KB measured after Phase 6 + 25 KB headroom (ADR-0009). Raising it needs approval.
-const BUDGET_KB = { shell: 333, threeChunk: 300 };
+// Shell: 271 KB measured after the page-budget task (without the noModule polyfills) + 25 KB
+// headroom (ADR-0009, ADR-0011). Raising it needs approval.
+const BUDGET_KB = { shell: 296, threeChunk: 300 };
 const PAGES = {
   "/ (resume)": "index.html",
   "/learn/api-gateway (module)": "learn/api-gateway.html",
@@ -35,15 +38,24 @@ const PAGES = {
 
 const kb = (bytes) => Math.round(bytes / 1024);
 const gzipSize = (file) => gzipSync(readFileSync(file)).length;
-const initialChunks = (html) => [
-  ...new Set(
-    [
-      ...readFileSync(path.join(OUT, html), "utf8").matchAll(
-        /_next\/static\/chunks\/([^"?]+\.js)/g,
-      ),
-    ].map((match) => match[1]),
-  ),
-];
+const CHUNK = /_next\/static\/chunks\/([^"?]+\.js)/;
+// `<script noModule>` (Next.js's legacy polyfills) is skipped by every browser that supports
+// ES modules, i.e. every browser we target, so it is not part of the first load (ADR-0011).
+const legacyOnly = (source) =>
+  new Set(
+    [...source.matchAll(/<script\b[^>]*\bnoModule\b[^>]*>/gi)].flatMap(
+      (tag) => tag[0].match(CHUNK)?.[1] ?? [],
+    ),
+  );
+const initialChunks = (html) => {
+  const source = readFileSync(path.join(OUT, html), "utf8");
+  const skipped = legacyOnly(source);
+  return [...new Set([...source.matchAll(new RegExp(CHUNK, "g"))].map((match) => match[1]))].filter(
+    (chunk) => !skipped.has(chunk),
+  );
+};
+// A compiled module structure starts `id:"<module-id>",layout:` (see content/modules/*/structure.ts).
+const MODULE_STRUCTURE = /id:"[a-z0-9-]+",layout:/;
 
 let failed = false;
 const report = (label, size, budget) => {
@@ -88,6 +100,27 @@ if (leaked.length > 0) {
   console.log(`\n✗ three.js found in first-load chunks: ${leaked.join(", ")}`);
 } else {
   console.log("\n✓ three.js is not in any page's first-load JS");
+}
+
+// Each module's structure is its own lazy chunk (ADR-0011): a new module must add nothing to
+// any page's first load.
+const moduleLeaks = [...allInitial].filter((file) =>
+  MODULE_STRUCTURE.test(readFileSync(path.join(CHUNKS, file), "utf8")),
+);
+const moduleChunks = readdirSync(CHUNKS).filter(
+  (file) =>
+    file.endsWith(".js") && MODULE_STRUCTURE.test(readFileSync(path.join(CHUNKS, file), "utf8")),
+);
+if (moduleLeaks.length > 0) {
+  failed = true;
+  console.log(`✗ module structures found in first-load chunks: ${moduleLeaks.join(", ")}`);
+} else if (moduleChunks.length === 0) {
+  failed = true;
+  console.log("✗ no module structure chunks found; update MODULE_STRUCTURE in this script");
+} else {
+  console.log(
+    `✓ module structures load on demand (${moduleChunks.length} chunks, largest ${Math.max(...moduleChunks.map((file) => kb(gzipSize(path.join(CHUNKS, file)))))} KB)`,
+  );
 }
 
 process.exit(failed ? 1 : 0);

@@ -70,6 +70,14 @@ const eslintConfig = defineConfig([
       "no-restricted-imports": [
         "error",
         {
+          paths: [
+            {
+              name: "@/content/modules",
+              importNames: ["modules", "getModule"],
+              message:
+                "The registry holds every module's structure; client code loads only the current one with loadModule() from @/content/modules/loaders (ADR-0011).",
+            },
+          ],
           patterns: [
             { group: ["@/app/*"], message: "features/ must not import route modules from app/." },
             {

@@ -15,3 +15,4 @@ ADRs are immutable once accepted; a changed decision gets a new ADR that superse
 | [0008](./0008-scene-engine-architecture.md)        | 3D scene engine architecture                        | Accepted                            |
 | [0009](./0009-first-load-budget-lazy-ui.md)        | Lazy menus and dialogs; plain checks for saved data | Accepted                            |
 | [0010](./0010-glossy-toy-style-and-light-theme.md) | "Glossy toy" components and a light theme           | Accepted                            |
+| [0011](./0011-module-structures-load-per-page.md)  | Module structures load per page; budget as loaded   | Accepted                            |
