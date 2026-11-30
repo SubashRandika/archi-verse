@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { serverSentEventsText } from "./server-sent-events/text";
 import { websocketsText } from "./websockets/text";
 import { paginationText } from "./pagination/text";
 import { rateLimitingText } from "./rate-limiting/text";
@@ -18,6 +19,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "server-sent-events": serverSentEventsText,
   websockets: websocketsText,
   pagination: paginationText,
   "rate-limiting": rateLimitingText,
