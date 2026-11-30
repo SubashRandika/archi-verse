@@ -1,0 +1,79 @@
+import type { LearningModule } from "./types";
+
+/**
+ * Client-side access to module structures: one lazily loaded chunk per module, so a page's
+ * first-load JavaScript holds no module at all and a new module adds nothing to other pages
+ * (ADR-0011). Server code (routes, scripts, tests) can keep using the registry in `./index`.
+ *
+ * Keep the ids in sync with `./index`; a unit test checks that they match.
+ */
+const loaders: Readonly<Record<string, () => Promise<LearningModule>>> = {
+  "api-gateway": () => import("./api-gateway/structure").then((m) => m.apiGatewayModule),
+  websockets: () => import("./websockets/structure").then((m) => m.websocketsModule),
+  pagination: () => import("./pagination/structure").then((m) => m.paginationModule),
+  "rate-limiting": () => import("./rate-limiting/structure").then((m) => m.rateLimitingModule),
+  "request-cancellation": () =>
+    import("./request-cancellation/structure").then((m) => m.requestCancellationModule),
+  "request-deduplication": () =>
+    import("./request-deduplication/structure").then((m) => m.requestDeduplicationModule),
+  idempotency: () => import("./idempotency/structure").then((m) => m.idempotencyModule),
+  "retry-and-exponential-backoff": () =>
+    import("./retry-and-exponential-backoff/structure").then(
+      (m) => m.retryAndExponentialBackoffModule,
+    ),
+  "backend-for-frontend": () =>
+    import("./backend-for-frontend/structure").then((m) => m.backendForFrontendModule),
+  "circuit-breaker": () =>
+    import("./circuit-breaker/structure").then((m) => m.circuitBreakerModule),
+};
+
+export const loadableModuleIds: readonly string[] = Object.keys(loaders);
+
+/**
+ * A promise that records its outcome the way React's `use()` reads it, so a module that has
+ * already loaded is returned synchronously instead of suspending again.
+ */
+type TrackedPromise = Promise<LearningModule> & {
+  status?: "pending" | "fulfilled" | "rejected";
+  value?: LearningModule;
+  reason?: unknown;
+};
+
+const cache = new Map<string, TrackedPromise>();
+
+/**
+ * Loads a module's structure once per session and caches it.
+ *
+ * A failed load stays cached, so React's `use()` throws it to the error boundary
+ * (`app/error.tsx`) instead of suspending on a fresh attempt every render, which would retry
+ * forever behind a blank page. The boundary's "Try again" calls `forgetFailedModules()` first.
+ */
+export function loadModule(id: string): Promise<LearningModule> {
+  const cached = cache.get(id);
+  if (cached) return cached;
+
+  const loader = loaders[id];
+  const promise: TrackedPromise = loader
+    ? loader()
+    : Promise.reject(new Error(`Unknown learning module "${id}".`));
+  promise.status = "pending";
+  promise.then(
+    (value) => {
+      promise.status = "fulfilled";
+      promise.value = value;
+    },
+    (reason: unknown) => {
+      promise.status = "rejected";
+      promise.reason = reason;
+    },
+  );
+  cache.set(id, promise);
+  return promise;
+}
+
+/** Drops failed loads, so the next render loads those modules again. */
+export function forgetFailedModules(): void {
+  for (const [id, promise] of cache) {
+    if (promise.status === "rejected") cache.delete(id);
+  }
+}

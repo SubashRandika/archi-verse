@@ -6,7 +6,8 @@
  *
  * - Creates src/content/modules/<id>/structure.ts (a two-part scene, one chapter, one step)
  *   and text/ (shared, English and Sinhala, both levels), following docs/CONVENTIONS.md.
- * - Registers it in content/modules/index.ts and text.ts, and links the catalog concept.
+ * - Registers it in content/modules/index.ts (server registry), loaders.ts (client, one lazy
+ *   chunk per module) and text.ts, and links the catalog concept.
  *
  * The result typechecks and passes modules.test.ts straight away; every placeholder text
  * starts with "TODO" so it is easy to find. Next steps: docs/adding-a-concept.md.
@@ -247,6 +248,11 @@ insert(
   "src/content/modules/index.ts",
   "  [apiGatewayModule.id]: apiGatewayModule,\n",
   `  [${moduleName}.id]: ${moduleName},\n`,
+);
+insert(
+  "src/content/modules/loaders.ts",
+  '  "api-gateway": () => import("./api-gateway/structure").then((m) => m.apiGatewayModule),\n',
+  `  "${id}": () => import("./${id}/structure").then((m) => m.${moduleName}),\n`,
 );
 insert(
   "src/content/modules/text.ts",

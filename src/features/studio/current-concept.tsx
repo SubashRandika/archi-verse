@@ -1,9 +1,17 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  use,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { type Concept, DEFAULT_CONCEPT_ID, getConcept } from "@/content/catalog";
-import { getModule } from "@/content/modules";
+import { loadModule } from "@/content/modules/loaders";
 import { usePreferencesStore } from "@/features/preferences/preferences-store";
 import { useHasHydrated } from "@/features/progress/persisted-state";
 import { StudioSessionContext, useStudioSessionValue } from "./studio-session";
@@ -63,7 +71,11 @@ export function CurrentConceptProvider({
 
   // A fresh studio session per concept. The provider itself stays mounted (with `null` for
   // concepts without a module) so the shell and sidebar keep their state while navigating.
-  const session = useStudioSessionValue(concept.id, getModule(concept.moduleId), initialStepIndex);
+  // The module's structure is its own lazily loaded chunk (ADR-0011): the build-time
+  // prerender waits for it, and a client navigation is a transition, so the previous concept
+  // stays on screen until the next one has loaded.
+  const learningModule = concept.moduleId ? use(loadModule(concept.moduleId)) : undefined;
+  const session = useStudioSessionValue(concept.id, learningModule, initialStepIndex);
 
   return (
     <CurrentConceptContext.Provider value={value}>

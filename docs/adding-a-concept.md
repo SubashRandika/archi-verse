@@ -46,7 +46,8 @@ npm run new:module <concept-id>     # the id from src/content/catalog/categories
 npx prettier --write src/content
 ```
 
-The scaffold creates `src/content/modules/<id>/`, registers it, and links the catalog concept
+The scaffold creates `src/content/modules/<id>/`, registers it (the server registry
+`index.ts`, the client loader map `loaders.ts`, and `text.ts`), and links the catalog concept
 (which makes it "available" in the sidebar). It already passes the checks, so build in small
 verified steps:
 
@@ -81,7 +82,8 @@ improvement: discuss it first.
   of each step: no wire or label crosses another label (use `labelPlacement` or a small
   position change), focus and badges read clearly.
 - **The fallback**: with WebGL turned off, the drawing shows the same layout in both themes.
-- **Performance**: `npm run build && npm run check:bundles` (shell ≤ 333 KB, 3D chunk ≤ 300 KB).
+- **Performance**: `npm run build && npm run check:bundles` (shell ≤ 296 KB, 3D chunk ≤ 300 KB;
+  the module's structure must load as its own chunk, never in a first load).
   On real hardware, `/learn/<id>?perf` shows the frame rate (60 fps while animating) and draw
   calls.
 - **Usability**: walk the module once with the keyboard only, once in Sinhala, once in Advanced.
