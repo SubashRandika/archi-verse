@@ -9,7 +9,8 @@ interactive, guided **3D isometric** visualizations.
 > (8 steps, 2 scenarios), Retry and Exponential Backoff (8 steps, 2 scenarios), Idempotency
 > (8 steps, 2 scenarios), Request Deduplication (8 steps, 2 scenarios), Request Cancellation
 > (8 steps, 2 scenarios), Rate Limiting (8 steps, 2 scenarios), Pagination (8 steps, 2
-> scenarios) and WebSockets (8 steps, 2 scenarios). New modules start from `npm run new:module` (see
+> scenarios), WebSockets (8 steps, 2 scenarios) and Server-Sent Events (8 steps, 2 scenarios). New
+> modules start from `npm run new:module` (see
 > [Adding a concept](docs/adding-a-concept.md)). The approved roadmap is in
 > [`docs/phase-0-plan.md`](docs/phase-0-plan.md).
 >
@@ -77,3 +78,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [pagination.text.md](docs/modules/pagination.text.md)
 - [WebSockets module](docs/modules/websockets.md) — objectives and scene notes; text in
   [websockets.text.md](docs/modules/websockets.text.md)
+- [Server-Sent Events module](docs/modules/server-sent-events.md) — objectives and scene notes;
+  text in [server-sent-events.text.md](docs/modules/server-sent-events.text.md)

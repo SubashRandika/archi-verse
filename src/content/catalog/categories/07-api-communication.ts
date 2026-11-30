@@ -31,6 +31,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "server-sent-events",
       title: "Server-Sent Events (SSE)",
+      moduleId: "server-sent-events",
       keywords: ["SSE", "EventSource", "streaming"],
     },
     {

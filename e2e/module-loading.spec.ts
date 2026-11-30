@@ -78,5 +78,7 @@ test.describe("module loading", () => {
     await expect(
       page.getByRole("button", { name: "Step 1: Asking again and again" }),
     ).toBeVisible();
+    // The 3D chunk may still be passing through the route; don't let it outlive the test.
+    await page.unrouteAll({ behavior: "ignoreErrors" });
   });
 });
