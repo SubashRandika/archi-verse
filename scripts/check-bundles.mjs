@@ -34,6 +34,7 @@ const PAGES = {
   "/learn/pagination (module)": "learn/pagination.html",
   "/learn/websockets (module)": "learn/websockets.html",
   "/learn/server-sent-events (module)": "learn/server-sent-events.html",
+  "/learn/http-protocol (module)": "learn/http-protocol.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
