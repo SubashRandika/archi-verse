@@ -111,7 +111,7 @@ const block = z.discriminatedUnion("type", [
   z.object({ type: z.literal("callout"), text: z.string().min(10) }),
   z.object({
     type: z.literal("code"),
-    language: z.enum(["http", "sql", "json", "text"]),
+    language: z.enum(["http", "sql", "json", "graphql", "text"]),
     caption: z.string(),
     lines: z.array(z.string()).min(1),
   }),

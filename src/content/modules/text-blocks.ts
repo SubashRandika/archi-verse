@@ -1,4 +1,4 @@
-import type { ExplanationBlock, LevelExplanation, StepCopy } from "./types";
+import type { CodeLanguage, ExplanationBlock, LevelExplanation, StepCopy } from "./types";
 
 /** Small builders that keep module text files readable. Server-only, like the text itself. */
 
@@ -14,7 +14,7 @@ export const list = (...items: (string | [term: string, text: string])[]): Expla
 });
 
 export const code = (
-  language: "http" | "sql" | "json" | "text",
+  language: CodeLanguage,
   caption: string,
   lines: readonly string[],
 ): ExplanationBlock => ({ type: "code", language, caption, lines });
