@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
-import { gotoReady } from "./support";
+import { expect, type Page } from "@playwright/test";
+import { gotoReady, moduleTest as test } from "./support";
 
 /**
  * The Circuit Breaker module end to end, in the built app. Every step and scenario step is

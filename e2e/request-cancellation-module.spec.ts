@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
-import { gotoReady } from "./support";
+import { expect, type Page } from "@playwright/test";
+import { gotoReady, moduleTest as test, seesBriefly } from "./support";
 
 /**
  * The Request Cancellation module end to end, in the built app. Every step and scenario step is
@@ -20,6 +20,10 @@ async function openModule(page: Page) {
 }
 
 test.describe("Request Cancellation module", () => {
+  // The race shows "showing: kettle ✓" for 0.7 s before the stale answer replaces it
+  // (seesBriefly); 1× keeps that window as wide as it can be.
+  test.use({ moduleSpeed: 1 });
+
   test("walks the eight steps of the main path in three chapters", async ({ page }) => {
     await openModule(page);
     await expect(timeline(page).getByRole("button")).toHaveCount(8);
@@ -35,7 +39,7 @@ test.describe("Request Cancellation module", () => {
   test("shows the race, then fixes it by aborting", async ({ page }) => {
     await openModule(page);
     await timeline(page).getByRole("button", { name: "Step 2: The race" }).click();
-    await expect(sceneLabels(page)).toContainText("showing: kettle ✓", { timeout: 20_000 });
+    await seesBriefly(sceneLabels(page), "showing: kettle ✓");
     await expect(sceneLabels(page)).toContainText("showing: kett ✗", { timeout: 20_000 });
 
     await timeline(page).getByRole("button", { name: "Step 3: AbortController" }).click();
@@ -66,7 +70,7 @@ test.describe("Request Cancellation module", () => {
     await timeline(page)
       .getByRole("button", { name: "Step 8: Writes can’t be taken back" })
       .click();
-    await expect(sceneLabels(page)).toContainText("cancelled?", { timeout: 20_000 });
+    await seesBriefly(sceneLabels(page), "cancelled?");
     await expect(sceneLabels(page)).toContainText("order 1043 · placed");
     await expect(sceneLabels(page)).toContainText("order 1043 placed ✓", { timeout: 20_000 });
   });

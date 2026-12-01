@@ -1,7 +1,14 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import { afterEach, vi } from "vitest";
+
+/*
+ * `findBy…` and `waitFor` give up after 1 s by default. On a busy machine (an e2e run with
+ * software WebGL alongside) a lazily loaded component, such as the studio's static drawing,
+ * can take longer than that to appear. A missing element still fails, only later.
+ */
+configure({ asyncUtilTimeout: 5_000 });
 
 /* jsdom lacks these browser APIs; components rely on them (layout mode, scroll areas). */
 if (!window.matchMedia) {

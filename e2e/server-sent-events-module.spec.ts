@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
-import { gotoReady } from "./support";
+import { expect, type Page } from "@playwright/test";
+import { gotoReady, moduleTest as test, seesBriefly } from "./support";
 
 /**
  * The Server-Sent Events module end to end, in the built app. Every step and scenario step is
@@ -32,6 +32,9 @@ async function openScenario(page: Page, title: string) {
 }
 
 test.describe("Server-Sent Events module", () => {
+  // "pieces × 24" is on screen for 0.6 s at 1× (seesBriefly); 2× would halve it.
+  test.use({ moduleSpeed: 1 });
+
   test("walks the eight steps of the main path in three chapters", async ({ page }) => {
     await openModule(page);
     await expect(timeline(page).getByRole("button")).toHaveCount(8);
@@ -68,7 +71,7 @@ test.describe("Server-Sent Events module", () => {
     await expect(sceneLabels(page)).toContainText("caught up · 1 missed", PLAYS);
 
     await openStep(page, "Step 5: Keeping the line alive, and ending it");
-    await expect(sceneLabels(page)).toContainText("idle timer reset", PLAYS);
+    await seesBriefly(sceneLabels(page), "idle timer reset");
     await expect(sceneLabels(page)).toContainText("closed · done", PLAYS);
   });
 
@@ -78,12 +81,12 @@ test.describe("Server-Sent Events module", () => {
     await expect(sceneLabels(page)).toContainText("passes straight through", PLAYS);
 
     await openStep(page, "Step 7: Many tabs, one site");
-    await expect(sceneLabels(page)).toContainText("tabs × 7 · waiting × 1", PLAYS);
+    await seesBriefly(sceneLabels(page), "tabs × 7 · waiting × 1");
     await expect(sceneLabels(page)).toContainText("1 connection · streams × 7", PLAYS);
 
     await openStep(page, "Step 8: The front end’s side");
-    await expect(sceneLabels(page)).toContainText("pieces × 24", PLAYS);
-    await expect(sceneLabels(page)).toContainText("answer done · no reconnect", PLAYS);
+    await seesBriefly(sceneLabels(page), "pieces × 24");
+    await seesBriefly(sceneLabels(page), "answer done · no reconnect");
   });
 
   test("loses an update without event ids", async ({ page }) => {
@@ -104,7 +107,7 @@ test.describe("Server-Sent Events module", () => {
     await openModule(page);
     await openScenario(page, "A proxy buffers the stream");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: Events arrive late, all at once");
-    await expect(sceneLabels(page)).toContainText("buffered × 2", PLAYS);
+    await seesBriefly(sceneLabels(page), "buffered × 2");
     await expect(sceneLabels(page)).toContainText("late × 2", PLAYS);
   });
 
