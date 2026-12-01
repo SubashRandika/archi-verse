@@ -10,8 +10,8 @@ interactive, guided **3D isometric** visualizations.
 > (8 steps, 2 scenarios), Request Deduplication (8 steps, 2 scenarios), Request Cancellation
 > (8 steps, 2 scenarios), Rate Limiting (8 steps, 2 scenarios), Pagination (8 steps, 2
 > scenarios), WebSockets (8 steps, 2 scenarios), Server-Sent Events (8 steps, 2 scenarios), HTTP
-> Protocol (8 steps, 2 scenarios), GraphQL (8 steps, 2 scenarios) and API
-> Versioning (8 steps, 2 scenarios). New
+> Protocol (8 steps, 2 scenarios), GraphQL (8 steps, 2 scenarios), API Versioning (8 steps, 2
+> scenarios) and REST APIs (8 steps, 2 scenarios). New
 > modules start from `npm run new:module` (see
 > [Adding a concept](docs/adding-a-concept.md)). The approved roadmap is in
 > [`docs/phase-0-plan.md`](docs/phase-0-plan.md).
@@ -88,3 +88,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [graphql.text.md](docs/modules/graphql.text.md)
 - [API Versioning module](docs/modules/api-versioning.md) — objectives and scene notes; text in
   [api-versioning.text.md](docs/modules/api-versioning.text.md)
+- [REST APIs module](docs/modules/rest-apis.md) — objectives and scene notes; text in
+  [rest-apis.text.md](docs/modules/rest-apis.text.md)
