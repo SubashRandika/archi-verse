@@ -37,6 +37,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "http-protocol",
       title: "HTTP Protocol",
+      moduleId: "http-protocol",
       keywords: ["HTTP", "HTTP/2", "HTTP/3", "status codes"],
     },
     {
