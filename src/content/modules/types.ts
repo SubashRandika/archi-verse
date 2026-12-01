@@ -48,13 +48,16 @@ export interface LearningModule {
 
 export type ExplanationLevel = "beginner" | "advanced";
 
+/** Languages a code block can be in (a label only; HTTP lines are formatted). */
+export type CodeLanguage = "http" | "sql" | "json" | "graphql" | "text";
+
 export type ExplanationBlock =
   | { readonly type: "paragraph"; readonly text: string }
   | { readonly type: "list"; readonly items: readonly { term?: string; text: string }[] }
   | { readonly type: "callout"; readonly text: string }
   | {
       readonly type: "code";
-      readonly language: "http" | "sql" | "json" | "text";
+      readonly language: CodeLanguage;
       readonly caption: string;
       readonly lines: readonly string[];
     }

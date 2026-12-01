@@ -1,6 +1,11 @@
 import { MousePointerClick } from "lucide-react";
 import { Fragment } from "react";
-import type { ExplanationBlock, GlossaryTerm, ModuleMessage } from "@/content/modules";
+import type {
+  CodeLanguage,
+  ExplanationBlock,
+  GlossaryTerm,
+  ModuleMessage,
+} from "@/content/modules";
 import { cn } from "@/lib/utils";
 
 /** Renders typed explanation blocks (ADR-0005). Block types live in `src/content/modules`. */
@@ -114,7 +119,7 @@ function CodeFigure({
   highlighted = false,
 }: {
   caption: string;
-  language: "http" | "sql" | "json" | "text";
+  language: CodeLanguage;
   lines: readonly string[];
   highlighted?: boolean;
 }) {

@@ -16,6 +16,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "graphql",
       title: "GraphQL",
+      moduleId: "graphql",
     },
     {
       id: "grpc-web",
