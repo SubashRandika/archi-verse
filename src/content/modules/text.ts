@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { apiVersioningText } from "./api-versioning/text";
 import { graphqlText } from "./graphql/text";
 import { httpProtocolText } from "./http-protocol/text";
 import { serverSentEventsText } from "./server-sent-events/text";
@@ -21,6 +22,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "api-versioning": apiVersioningText,
   graphql: graphqlText,
   "http-protocol": httpProtocolText,
   "server-sent-events": serverSentEventsText,

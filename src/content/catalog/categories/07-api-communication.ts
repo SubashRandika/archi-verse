@@ -56,6 +56,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "api-versioning",
       title: "API Versioning",
+      moduleId: "api-versioning",
     },
     {
       id: "openapi-specification",

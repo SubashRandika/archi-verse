@@ -36,6 +36,7 @@ const PAGES = {
   "/learn/server-sent-events (module)": "learn/server-sent-events.html",
   "/learn/http-protocol (module)": "learn/http-protocol.html",
   "/learn/graphql (module)": "learn/graphql.html",
+  "/learn/api-versioning (module)": "learn/api-versioning.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
