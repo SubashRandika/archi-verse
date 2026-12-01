@@ -113,7 +113,30 @@
   console error, so a new module is covered as soon as it is registered. Module-specific
   behaviour goes in its own spec (`e2e/<id>-module.spec.ts`).
 - Tests that click right after opening a page use `gotoReady()` (`e2e/support.ts`), which waits
-  for hydration: a click on the static HTML before it is lost.
+  for hydration (up to 15 s): a click on the static HTML before it is lost.
+
+### End-to-end tests and timing
+
+The suite runs on a machine that also renders WebGL in software, so timing is the usual cause
+of a flaky test. Every flaky failure so far was a timeout, never a wrong value. The rules:
+
+- **Module specs import `moduleTest as test`** from `e2e/support.ts`. Steps play at 2× (they
+  play in real time, so this halves the waiting), and each test may take 60 s. The speed is a
+  starting preference, set only when the browser has no saved preferences.
+- **Specs that check playback speed or default preferences** use the plain `test` from
+  `@playwright/test`.
+- **A badge shown for less than about 3 s** (one the step replaces later) is checked with
+  `seesBriefly(sceneLabels(page), text)`, which polls every 50 ms. `toContainText` backs off to one
+  check per second and can miss it. Badges that stay until the step ends use `toContainText`.
+- **If a brief badge is under about 1 s at 1×**, the spec plays at 1× with
+  `test.use({ moduleSpeed: 1 })` (Request Cancellation, Request Deduplication, Server-Sent
+  Events).
+- To find brief badges in a new module, read its beats: a component's badge lasts until that
+  component's next `status` beat.
+- **Don't run the unit suite and the e2e suite at the same time.** Together they starve each
+  other (a menu test that takes 0.8 s alone took 9.5 s), and failures then say nothing about the
+  code. Unit tests get 15 s each and Testing Library waits up to 5 s for an element
+  (`vitest.config.mts`, `vitest.setup.ts`), which covers ordinary load.
 
 - Query by role/label first (`getByRole`), never by CSS class.
 - `localStorage` is cleared after every unit test (`vitest.setup.ts`).

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
-import { gotoReady } from "./support";
+import { expect, type Page } from "@playwright/test";
+import { gotoReady, moduleTest as test, seesBriefly } from "./support";
 
 /**
  * The Request Deduplication module end to end, in the built app. Every step and scenario step is
@@ -22,6 +22,9 @@ async function openModule(page: Page) {
 }
 
 test.describe("Request Deduplication module", () => {
+  // "1 in flight · 2 waiting" is on screen for 0.25 s at 1× (seesBriefly); 2× would halve it.
+  test.use({ moduleSpeed: 1 });
+
   test("walks the eight steps of the main path in three chapters", async ({ page }) => {
     await openModule(page);
     await expect(timeline(page).getByRole("button")).toHaveCount(8);
@@ -43,7 +46,7 @@ test.describe("Request Deduplication module", () => {
     await expect(sceneLabels(page)).toContainText("3 queries", { timeout: 20_000 });
 
     await timeline(page).getByRole("button", { name: "Step 3: One request in flight" }).click();
-    await expect(sceneLabels(page)).toContainText("1 in flight · 3 waiting", { timeout: 20_000 });
+    await seesBriefly(sceneLabels(page), "1 in flight · 3 waiting");
     await expect(sceneLabels(page)).toContainText("1 request · 3 answers", { timeout: 20_000 });
     await expect(sceneLabels(page)).toContainText("1 query");
     await expect(sceneLabels(page)).not.toContainText("3 queries");
@@ -56,10 +59,10 @@ test.describe("Request Deduplication module", () => {
     await openModule(page);
     await timeline(page).getByRole("button", { name: "Step 6: Everyone at once" }).click();
     await expect(sceneLabels(page)).toContainText("product 42 · expired");
-    await expect(sceneLabels(page)).toContainText("100 queries", { timeout: 20_000 });
+    await seesBriefly(sceneLabels(page), "100 queries");
 
     await timeline(page).getByRole("button", { name: "Step 7: Request coalescing" }).click();
-    await expect(sceneLabels(page)).toContainText("1 query · 99 waiting", { timeout: 20_000 });
+    await seesBriefly(sceneLabels(page), "1 query · 99 waiting");
     await expect(sceneLabels(page)).toContainText("1 query · 100 answers", { timeout: 20_000 });
     await expect(sceneLabels(page)).toContainText("product 42 · filled");
     await expect(sceneLabels(page)).not.toContainText("100 queries");
@@ -68,9 +71,9 @@ test.describe("Request Deduplication module", () => {
   test("keeps a shared request going when one component closes", async ({ page }) => {
     await openModule(page);
     await timeline(page).getByRole("button", { name: "Step 8: Errors and cancelling" }).click();
-    await expect(sceneLabels(page)).toContainText("1 failure · 100 errors", { timeout: 20_000 });
+    await seesBriefly(sceneLabels(page), "1 failure · 100 errors");
     await expect(sceneLabels(page)).toContainText("closed", { timeout: 20_000 });
-    await expect(sceneLabels(page)).toContainText("1 in flight · 2 waiting");
+    await seesBriefly(sceneLabels(page), "1 in flight · 2 waiting");
     await expect(sceneLabels(page)).toContainText("got it", { timeout: 20_000 });
   });
 

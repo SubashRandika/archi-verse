@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
-import { gotoReady } from "./support";
+import { expect, type Page } from "@playwright/test";
+import { gotoReady, moduleTest as test, seesBriefly } from "./support";
 
 /**
  * The Idempotency module end to end, in the built app. Every step and scenario step is also
@@ -48,7 +48,7 @@ test.describe("Idempotency module", () => {
   test("answers 409 to a second request with the same key, and charges once", async ({ page }) => {
     await openModule(page);
     await timeline(page).getByRole("button", { name: "Step 6: Two at once" }).click();
-    await expect(sceneLabels(page)).toContainText("409 · try again shortly", { timeout: 20_000 });
+    await seesBriefly(sceneLabels(page), "409 · try again shortly");
     await expect(sceneLabels(page)).toContainText("charged once");
     await expect(sceneLabels(page)).toContainText("paid", { timeout: 20_000 });
     await expect(sceneLabels(page)).not.toContainText("charged twice");

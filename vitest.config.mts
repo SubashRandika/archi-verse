@@ -14,5 +14,8 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     css: false,
     restoreMocks: true,
+    // Under load, tests that open menus with user-event run ten times slower than usual (the
+    // scenario-menu test: 0.8 s alone, 9.5 s beside an e2e run). 5 s, the default, isn't enough.
+    testTimeout: 15_000,
   },
 });

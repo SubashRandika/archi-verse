@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
-import { gotoReady } from "./support";
+import { expect, type Page } from "@playwright/test";
+import { gotoReady, moduleTest as test, seesBriefly } from "./support";
 
 /**
  * The Rate Limiting module end to end, in the built app. Every step and scenario step is also
@@ -58,8 +58,8 @@ test.describe("Rate Limiting module", () => {
   test("drains the token bucket and refills it", async ({ page }) => {
     await openModule(page);
     await timeline(page).getByRole("button", { name: "Step 5: Token bucket" }).click();
-    await expect(sceneLabels(page)).toContainText("app: tokens × 1", { timeout: 20_000 });
-    await expect(sceneLabels(page)).toContainText("app: empty", { timeout: 20_000 });
+    await seesBriefly(sceneLabels(page), "app: tokens × 1");
+    await seesBriefly(sceneLabels(page), "app: empty");
     await expect(sceneLabels(page)).toContainText("429 × 2", { timeout: 20_000 });
 
     await page.getByRole("button", { name: "සිංහල", exact: true }).click();

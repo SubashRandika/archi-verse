@@ -456,9 +456,10 @@ describe("timing edge cases", () => {
     const compiled = compileTimeline(layout, burstSteps);
     const controller = new TimelineController(compiled);
     const visible = () => compiled.channels.packets.filter((packet) => packet.opacity > 0).length;
-    controller.setSpeed(4);
+    // Two packets overlap from 0.3 s to 1.6 s of the step. At 1× that window is wide enough to
+    // catch on a busy machine, where a faster speed and the default 1 s wait could miss it.
     controller.play();
-    await vi.waitFor(() => expect(visible()).toBeGreaterThanOrEqual(2));
+    await vi.waitFor(() => expect(visible()).toBeGreaterThanOrEqual(2), { timeout: 5_000 });
 
     controller.seek(1);
     expect(controller.isPlaying).toBe(false);

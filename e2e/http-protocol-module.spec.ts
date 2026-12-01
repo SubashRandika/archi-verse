@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
-import { gotoReady } from "./support";
+import { expect, type Page } from "@playwright/test";
+import { gotoReady, moduleTest as test, seesBriefly } from "./support";
 
 /**
  * The HTTP Protocol module end to end, in the built app. Every step and scenario step is also
@@ -64,7 +64,7 @@ test.describe("HTTP Protocol module", () => {
   test("queues on HTTP/1.1 and multiplexes on HTTP/2 and HTTP/3", async ({ page }) => {
     await openModule(page);
     await openStep(page, "Step 5: HTTP/1.1: one request at a time");
-    await expect(sceneLabels(page)).toContainText("connections × 3 · up to 6", PLAYS);
+    await seesBriefly(sceneLabels(page), "connections × 3 · up to 6");
     await expect(sceneLabels(page)).toContainText("waiting × 5", PLAYS);
 
     await openStep(page, "Step 6: HTTP/2: many streams, one connection");
@@ -80,11 +80,11 @@ test.describe("HTTP Protocol module", () => {
     await openModule(page);
     await openScenario(page, "One lost packet");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: On HTTP/2, every stream waits");
-    await expect(sceneLabels(page)).toContainText("stalled × 4", PLAYS);
+    await seesBriefly(sceneLabels(page), "stalled × 4");
     await expect(sceneLabels(page)).toContainText("all 4 arrive late", PLAYS);
 
     await openStep(page, "Step 2: On HTTP/3, only one stream waits");
-    await expect(sceneLabels(page)).toContainText("on time × 3 · waiting × 1", PLAYS);
+    await seesBriefly(sceneLabels(page), "on time × 3 · waiting × 1");
   });
 
   test("starts over on TCP and migrates on QUIC when switching networks", async ({ page }) => {
