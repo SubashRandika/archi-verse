@@ -11,6 +11,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "rest-apis",
       title: "REST APIs",
+      moduleId: "rest-apis",
       keywords: ["REST", "RESTful", "resources"],
     },
     {
