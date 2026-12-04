@@ -9,6 +9,7 @@ import type { LearningModule } from "./types";
  */
 const loaders: Readonly<Record<string, () => Promise<LearningModule>>> = {
   "api-gateway": () => import("./api-gateway/structure").then((m) => m.apiGatewayModule),
+  "grpc-web": () => import("./grpc-web/structure").then((m) => m.grpcWebModule),
   "openapi-specification": () =>
     import("./openapi-specification/structure").then((m) => m.openapiSpecificationModule),
   "rest-apis": () => import("./rest-apis/structure").then((m) => m.restApisModule),
