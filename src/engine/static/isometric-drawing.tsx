@@ -131,6 +131,11 @@ export interface IsometricDrawingProps {
   theme: SceneTheme;
   /** Components the current step is about; the others are drawn dimmed. */
   focus?: readonly string[];
+  /**
+   * Connections the current step uses (packets, signals, links). Hidden connections are drawn
+   * only when listed here, as the 3D scene shows them only while a step uses them.
+   */
+  used?: readonly string[];
   /** Accessible description of the drawing. */
   label: string;
   className?: string;
@@ -140,6 +145,7 @@ export function IsometricDrawing({
   layout,
   theme,
   focus,
+  used,
   label,
   className,
 }: IsometricDrawingProps) {
@@ -154,7 +160,7 @@ export function IsometricDrawing({
   );
 
   const wires = layout.connections
-    .filter((connection) => !connection.hidden)
+    .filter((connection) => !connection.hidden || used?.includes(connection.id))
     .flatMap((connection) => {
       const from = byId.get(connection.from);
       const to = byId.get(connection.to);

@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { httpCacheControlText } from "./http-cache-control/text";
 import { grpcWebText } from "./grpc-web/text";
 import { openapiSpecificationText } from "./openapi-specification/text";
 import { restApisText } from "./rest-apis/text";
@@ -25,6 +26,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "http-cache-control": httpCacheControlText,
   "grpc-web": grpcWebText,
   "openapi-specification": openapiSpecificationText,
   "rest-apis": restApisText,

@@ -12,6 +12,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "http-cache-control",
       title: "HTTP Cache-Control",
+      moduleId: "http-cache-control",
       keywords: ["max-age", "no-store", "headers"],
     },
     {

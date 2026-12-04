@@ -75,6 +75,9 @@ function StaticStage({ reason }: { reason: "unsupported" | "lost" }) {
             layout={learningModule.layout}
             theme={theme}
             focus={step.scene.focus}
+            used={step.scene.beats.flatMap((beat) =>
+              "connection" in beat ? [beat.connection] : [],
+            )}
             label={t.staticDrawing(parts)}
             className="h-full max-h-136 w-full max-w-240"
           />
