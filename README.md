@@ -95,3 +95,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   notes; text in [openapi-specification.text.md](docs/modules/openapi-specification.text.md)
 - [gRPC-Web module](docs/modules/grpc-web.md) — objectives and scene notes; text in
   [grpc-web.text.md](docs/modules/grpc-web.text.md)
+- [HTTP Cache-Control module](docs/modules/http-cache-control.md) — objectives and scene notes;
+  text in [http-cache-control.text.md](docs/modules/http-cache-control.text.md)

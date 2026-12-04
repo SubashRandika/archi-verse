@@ -39,6 +39,13 @@ describe("IsometricDrawing", () => {
     expect(wires[1]).toHaveAttribute("stroke-dasharray", "3 4");
   });
 
+  it("draws a hidden connection while the step uses it", () => {
+    const { container } = render(
+      <IsometricDrawing layout={layout} theme="dark" used={["secret"]} label="The scene" />,
+    );
+    expect(container.querySelectorAll("polyline")).toHaveLength(3);
+  });
+
   it("dims what is outside the step's focus", () => {
     const { container } = render(
       <IsometricDrawing layout={layout} theme="dark" focus={["db"]} label="The scene" />,
