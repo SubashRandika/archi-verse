@@ -93,3 +93,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [rest-apis.text.md](docs/modules/rest-apis.text.md)
 - [OpenAPI Specification module](docs/modules/openapi-specification.md) — objectives and scene
   notes; text in [openapi-specification.text.md](docs/modules/openapi-specification.text.md)
+- [gRPC-Web module](docs/modules/grpc-web.md) — objectives and scene notes; text in
+  [grpc-web.text.md](docs/modules/grpc-web.text.md)

@@ -39,6 +39,7 @@ const PAGES = {
   "/learn/api-versioning (module)": "learn/api-versioning.html",
   "/learn/rest-apis (module)": "learn/rest-apis.html",
   "/learn/openapi-specification (module)": "learn/openapi-specification.html",
+  "/learn/grpc-web (module)": "learn/grpc-web.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

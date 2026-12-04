@@ -22,6 +22,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "grpc-web",
       title: "gRPC-Web",
+      moduleId: "grpc-web",
       keywords: ["gRPC", "protobuf", "Protocol Buffers"],
     },
     {
