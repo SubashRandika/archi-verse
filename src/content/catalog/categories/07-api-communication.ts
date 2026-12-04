@@ -62,6 +62,7 @@ export const apiCommunication: CategoryDefinition = {
     {
       id: "openapi-specification",
       title: "OpenAPI Specification",
+      moduleId: "openapi-specification",
       keywords: ["Swagger", "OAS"],
     },
     {
