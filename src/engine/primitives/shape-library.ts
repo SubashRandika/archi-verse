@@ -316,6 +316,49 @@ const bucket: ShapePart[] = [
   box("light", [0.3, 0.06, 0.02], [-0.08, TILE + 0.15, 0.5]),
 ];
 
+// ----- Document (an API description, a spec file) ------------------------------------------
+
+const PAGE = { width: 1.2, height: 1.6, depth: 0.06 };
+const PAGE_Y = TILE + 0.1 + PAGE.height / 2;
+/** The front page's face. */
+const PAGE_FRONT = -0.02 + PAGE.depth / 2;
+/** Where the text starts: the top line's height and the left margin, on the front page. */
+const TEXT = { top: PAGE_Y + 0.58, left: -0.46, row: 0.15, indent: 0.12 };
+/** A line of text on the front page, `indent` levels in (like YAML). */
+const yamlLine = (row: number, indent: number, length: number): ShapePart =>
+  box(
+    "dark",
+    [length, 0.055, 0.01],
+    [TEXT.left + indent * TEXT.indent + length / 2, TEXT.top - row * TEXT.row, PAGE_FRONT + 0.006],
+  );
+
+/**
+ * Two pages standing in a stand, the front one with a folded corner and indented lines of
+ * text, like a YAML file: `openapi`, `paths`, an operation, its responses, and so on.
+ */
+const specFile: ShapePart[] = [
+  tile(1.7, 1.2),
+  // The page behind, offset up and to the right, so the file reads as more than one page.
+  rounded("trim", [PAGE.width, PAGE.height, PAGE.depth], [0.14, PAGE_Y + 0.1, -0.18], 0.02),
+  rounded("trim", [1.2, 0.1, 0.56], [0, TILE + 0.05, -0.04], 0.04),
+  rounded("body", [PAGE.width, PAGE.height, PAGE.depth], [0, PAGE_Y, -0.02], 0.02),
+  // The folded top-right corner.
+  box("panel", [0.22, 0.22, 0.01], [0.49, PAGE_Y + 0.69, PAGE_FRONT + 0.006]),
+  ...[
+    [0, 0, 0.5],
+    [1, 0, 0.3],
+    [2, 1, 0.36],
+    [3, 2, 0.24],
+    [4, 3, 0.42],
+    [5, 4, 0.34],
+    [6, 3, 0.38],
+    [7, 0, 0.4],
+    [8, 1, 0.52],
+  ].map(([row, indent, length]) => yamlLine(row!, indent!, length!)),
+  // A highlighted line: the part of the file a step talks about.
+  box("light", [0.74, 0.09, 0.01], [-0.02, TEXT.top - 3 * TEXT.row, PAGE_FRONT + 0.004]),
+];
+
 export const SHAPES: Readonly<Record<ComponentKind, readonly ShapePart[]>> = {
   client: laptop,
   mobile: phone,
@@ -328,4 +371,5 @@ export const SHAPES: Readonly<Record<ComponentKind, readonly ShapePart[]>> = {
   widget,
   cache,
   bucket,
+  document: specFile,
 };

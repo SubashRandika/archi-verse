@@ -24,6 +24,7 @@ export const COMPONENT_KINDS = [
   "widget",
   "cache",
   "bucket",
+  "document",
 ] as const;
 export type ComponentKind = (typeof COMPONENT_KINDS)[number];
 

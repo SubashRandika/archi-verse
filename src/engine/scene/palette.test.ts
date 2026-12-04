@@ -31,6 +31,7 @@ describe("scene palettes", () => {
         widget: "#f472b6",
         cache: "#0891b2",
         bucket: "#eab308",
+        document: "#d6d3d1",
       });
     }
   });
