@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { oauth2Text } from "./oauth-2/text";
 import { serviceWorkerCacheText } from "./service-worker-cache/text";
 import { staleWhileRevalidateText } from "./stale-while-revalidate/text";
 import { httpCacheControlText } from "./http-cache-control/text";
@@ -28,6 +29,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "oauth-2": oauth2Text,
   "service-worker-cache": serviceWorkerCacheText,
   "stale-while-revalidate": staleWhileRevalidateText,
   "http-cache-control": httpCacheControlText,

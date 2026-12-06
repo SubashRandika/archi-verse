@@ -43,6 +43,7 @@ const PAGES = {
   "/learn/http-cache-control (module)": "learn/http-cache-control.html",
   "/learn/stale-while-revalidate (module)": "learn/stale-while-revalidate.html",
   "/learn/service-worker-cache (module)": "learn/service-worker-cache.html",
+  "/learn/oauth-2 (module)": "learn/oauth-2.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
