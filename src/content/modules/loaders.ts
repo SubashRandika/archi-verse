@@ -9,6 +9,8 @@ import type { LearningModule } from "./types";
  */
 const loaders: Readonly<Record<string, () => Promise<LearningModule>>> = {
   "api-gateway": () => import("./api-gateway/structure").then((m) => m.apiGatewayModule),
+  "service-worker-cache": () =>
+    import("./service-worker-cache/structure").then((m) => m.serviceWorkerCacheModule),
   "stale-while-revalidate": () =>
     import("./stale-while-revalidate/structure").then((m) => m.staleWhileRevalidateModule),
   "http-cache-control": () =>

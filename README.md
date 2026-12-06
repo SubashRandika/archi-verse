@@ -99,3 +99,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [http-cache-control.text.md](docs/modules/http-cache-control.text.md)
 - [Stale-While-Revalidate module](docs/modules/stale-while-revalidate.md) — objectives and scene
   notes; text in [stale-while-revalidate.text.md](docs/modules/stale-while-revalidate.text.md)
+- [Service Worker Cache module](docs/modules/service-worker-cache.md) — objectives and scene notes;
+  text in [service-worker-cache.text.md](docs/modules/service-worker-cache.text.md)
