@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { staleWhileRevalidateModule } from "./stale-while-revalidate/structure";
 import { httpCacheControlModule } from "./http-cache-control/structure";
 import { grpcWebModule } from "./grpc-web/structure";
 import { openapiSpecificationModule } from "./openapi-specification/structure";
@@ -26,6 +27,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [staleWhileRevalidateModule.id]: staleWhileRevalidateModule,
   [httpCacheControlModule.id]: httpCacheControlModule,
   [grpcWebModule.id]: grpcWebModule,
   [openapiSpecificationModule.id]: openapiSpecificationModule,
