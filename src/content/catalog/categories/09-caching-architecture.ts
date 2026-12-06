@@ -56,6 +56,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "stale-while-revalidate",
       title: "Stale-While-Revalidate",
+      moduleId: "stale-while-revalidate",
       keywords: ["SWR"],
     },
     ref("cache-invalidation"),
