@@ -16,6 +16,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "oauth-2",
       title: "OAuth 2.0",
+      moduleId: "oauth-2",
       keywords: ["OAuth", "authorization code", "PKCE"],
     },
     {

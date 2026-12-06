@@ -101,3 +101,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   notes; text in [stale-while-revalidate.text.md](docs/modules/stale-while-revalidate.text.md)
 - [Service Worker Cache module](docs/modules/service-worker-cache.md) — objectives and scene notes;
   text in [service-worker-cache.text.md](docs/modules/service-worker-cache.text.md)
+- [OAuth 2.0 module](docs/modules/oauth-2.md) — objectives and scene notes; text in
+  [oauth-2.text.md](docs/modules/oauth-2.text.md)
