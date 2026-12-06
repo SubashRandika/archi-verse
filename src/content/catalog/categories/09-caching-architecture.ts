@@ -43,6 +43,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "service-worker-cache",
       title: "Service Worker Cache",
+      moduleId: "service-worker-cache",
       keywords: ["Cache API", "Workbox"],
     },
     {
