@@ -46,6 +46,7 @@ const PAGES = {
   "/learn/oauth-2 (module)": "learn/oauth-2.html",
   "/learn/openid-connect (module)": "learn/openid-connect.html",
   "/learn/jwt (module)": "learn/jwt.html",
+  "/learn/access-tokens-and-refresh-tokens (module)": "learn/access-tokens-and-refresh-tokens.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

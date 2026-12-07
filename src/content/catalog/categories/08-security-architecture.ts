@@ -34,6 +34,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "access-tokens-and-refresh-tokens",
       title: "Access Tokens and Refresh Tokens",
+      moduleId: "access-tokens-and-refresh-tokens",
     },
     {
       id: "session-and-cookie-authentication",

@@ -107,3 +107,6 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [openid-connect.text.md](docs/modules/openid-connect.text.md)
 - [JWT module](docs/modules/jwt.md) — objectives and scene notes; text in
   [jwt.text.md](docs/modules/jwt.text.md)
+- [Access Tokens and Refresh Tokens module](docs/modules/access-tokens-and-refresh-tokens.md) —
+  objectives and scene notes; text in
+  [access-tokens-and-refresh-tokens.text.md](docs/modules/access-tokens-and-refresh-tokens.text.md)
