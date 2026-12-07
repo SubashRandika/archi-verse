@@ -103,3 +103,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [service-worker-cache.text.md](docs/modules/service-worker-cache.text.md)
 - [OAuth 2.0 module](docs/modules/oauth-2.md) — objectives and scene notes; text in
   [oauth-2.text.md](docs/modules/oauth-2.text.md)
+- [OpenID Connect module](docs/modules/openid-connect.md) — objectives and scene notes; text in
+  [openid-connect.text.md](docs/modules/openid-connect.text.md)

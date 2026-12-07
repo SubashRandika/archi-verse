@@ -22,6 +22,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "openid-connect",
       title: "OpenID Connect (OIDC)",
+      moduleId: "openid-connect",
       keywords: ["OIDC", "ID token"],
     },
     {
