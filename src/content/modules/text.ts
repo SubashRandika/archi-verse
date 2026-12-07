@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { sessionAndCookieAuthenticationText } from "./session-and-cookie-authentication/text";
 import { accessTokensAndRefreshTokensText } from "./access-tokens-and-refresh-tokens/text";
 import { jwtText } from "./jwt/text";
 import { openidConnectText } from "./openid-connect/text";
@@ -32,6 +33,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "session-and-cookie-authentication": sessionAndCookieAuthenticationText,
   "access-tokens-and-refresh-tokens": accessTokensAndRefreshTokensText,
   jwt: jwtText,
   "openid-connect": openidConnectText,
