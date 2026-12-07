@@ -1,4 +1,4 @@
-import { code, list, p, step } from "../../text-blocks";
+import { code, leadInList as list, p, step } from "../../text-blocks";
 import type { StepCopy } from "../../types";
 import { exampleCode } from "./shared";
 
@@ -36,7 +36,7 @@ export const siSteps: Readonly<Record<string, StepCopy>> = {
             "Collections බහුවචනෙන් (/orders), එක item එකකට id එකක් (/orders/1042), අයිතිය පෙන්නන්න nesting (/orders/1042/items), ඒත් එක level එකකට විතරයි. Client ට ids තේරෙන්න ඕනේ නැහැ (opaque).",
           ],
           [
-            "Maturity",
+            "Maturity:",
             "මේක Richardson Maturity Model එකේ level 1 (resources); හැම call එකක්ම එක URL එකකට යවන action style එක level 0.",
           ],
         ),

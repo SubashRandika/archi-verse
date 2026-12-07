@@ -86,6 +86,9 @@
 - **Sinhala:** friendly spoken style ("කරනවා"); technical terms stay in English, in Latin script
   ("request එක", "token එක"). Glossary terms are English in every language; definitions are
   translated.
+- **List headings:** `list` adds a colon after each heading ("Safe methods: GET and HEAD."). When the
+  headings run into their sentences ("A service lists methods."), use `leadInList`, which shows them
+  as written.
 - Language-free references (a step's terms and message, message code, example code) live once
   in `text/shared.ts`.
 - `modules.test.ts` fails when a language is missing a step, part, term, caption or badge.

@@ -42,8 +42,8 @@ A library where every book has a shelf number. You don’t need a different libr
 
 **How it works**
 
-- **A resource:** is anything worth naming: an order, its items, a customer, a search. Its URL identifies it (Fielding: “identification of resources”).
-- **Nouns in the URL, the verb in the method.:** Plural collections (/orders), an id for one item (/orders/1042), and nesting for ownership (/orders/1042/items), kept to one level. Ids are opaque to the client.
+- **A resource** is anything worth naming: an order, its items, a customer, a search. Its URL identifies it (Fielding: “identification of resources”).
+- **Nouns in the URL, the verb in the method.** Plural collections (/orders), an id for one item (/orders/1042), and nesting for ownership (/orders/1042/items), kept to one level. Ids are opaque to the client.
 - **Maturity:** this is level 1 of the Richardson Maturity Model (resources); the action style, one URL that takes every kind of call, is level 0.
 
 **Example**
@@ -59,8 +59,8 @@ POST /api/updateOrderNote {…}         PATCH /orders/1042
 
 **මෙය වැඩ කරන හැටි**
 
-- **Resource එකක්:** කියන්නේ නමක් දෙන්න වටින ඕනම දෙයක්: order එකක්, ඒකේ items, customer කෙනෙක්, search එකක්. ඒක හඳුනගන්නේ ඒකේ URL එකෙන් (Fielding: “identification of resources”).
-- **URL එකේ නාම පද, verb එක method එකේ.:** Collections බහුවචනෙන් (/orders), එක item එකකට id එකක් (/orders/1042), අයිතිය පෙන්නන්න nesting (/orders/1042/items), ඒත් එක level එකකට විතරයි. Client ට ids තේරෙන්න ඕනේ නැහැ (opaque).
+- **Resource එකක්** කියන්නේ නමක් දෙන්න වටින ඕනම දෙයක්: order එකක්, ඒකේ items, customer කෙනෙක්, search එකක්. ඒක හඳුනගන්නේ ඒකේ URL එකෙන් (Fielding: “identification of resources”).
+- **URL එකේ නාම පද, verb එක method එකේ.** Collections බහුවචනෙන් (/orders), එක item එකකට id එකක් (/orders/1042), අයිතිය පෙන්නන්න nesting (/orders/1042/items), ඒත් එක level එකකට විතරයි. Client ට ids තේරෙන්න ඕනේ නැහැ (opaque).
 - **Maturity:** මේක Richardson Maturity Model එකේ level 1 (resources); හැම call එකක්ම එක URL එකකට යවන action style එක level 0.
 
 **උදාහරණය**
@@ -106,9 +106,9 @@ Every door handle works the same way. You don’t need instructions for each doo
 
 **How it works**
 
-- **Uniform interface:** (Fielding): the same methods mean the same thing on every resource, so generic software understands every call: caches, proxies, logs, retry logic, the browser. The trade-off: a standard form is less efficient than one made for each job.
-- **Collections and items::** POST to a collection creates a member and answers 201 Created with a Location header (RFC 9110). PUT creates or replaces at a URL the client knows (201 if created, 200 or 204 if replaced). DELETE answers 204, or 200 with a body.
-- **Linked modules::** which methods are safe or idempotent is in HTTP Protocol (step 2); retrying a POST safely is the Idempotency module.
+- **Uniform interface** (Fielding): the same methods mean the same thing on every resource, so generic software understands every call: caches, proxies, logs, retry logic, the browser. The trade-off: a standard form is less efficient than one made for each job.
+- **Collections and items:** POST to a collection creates a member and answers 201 Created with a Location header (RFC 9110). PUT creates or replaces at a URL the client knows (201 if created, 200 or 204 if replaced). DELETE answers 204, or 200 with a body.
+- **Linked modules:** which methods are safe or idempotent is in HTTP Protocol (step 2); retrying a POST safely is the Idempotency module.
 
 **Example**
 
@@ -127,9 +127,9 @@ POST /orders → 201 Created, Location: /orders/1043
 
 **මෙය වැඩ කරන හැටි**
 
-- **Uniform interface:** (Fielding): හැම resource එකකම එකම methods වල තේරුම එකයි, ඒ නිසා generic software වලට හැම call එකක්ම තේරෙනවා: caches, proxies, logs, retry logic, browser එක. Trade-off එක: standard හැඩයක් හැම job එකකටම හදපු එකකට වඩා අඩු efficient.
-- **Collections සහ items::** Collection එකකට POST කළොත් අලුත් member කෙනෙක් හැදිලා 201 Created එක්ක Location header එකක් එනවා (RFC 9110). PUT එකෙන් client දන්න URL එකක හදනවා හරි මාරු කරනවා හරි (හැදුවොත් 201, මාරු කළොත් 200 හරි 204 හරි). DELETE එකට 204, නැත්නම් body එකක් එක්ක 200.
-- **සම්බන්ධ modules::** කොයි methods safe ද idempotent ද කියන එක HTTP Protocol එකේ (step 2); POST එකක් safe විදිහට retry කරන එක Idempotency module එකේ.
+- **Uniform interface** (Fielding): හැම resource එකකම එකම methods වල තේරුම එකයි, ඒ නිසා generic software වලට හැම call එකක්ම තේරෙනවා: caches, proxies, logs, retry logic, browser එක. Trade-off එක: standard හැඩයක් හැම job එකකටම හදපු එකකට වඩා අඩු efficient.
+- **Collections සහ items:** Collection එකකට POST කළොත් අලුත් member කෙනෙක් හැදිලා 201 Created එක්ක Location header එකක් එනවා (RFC 9110). PUT එකෙන් client දන්න URL එකක හදනවා හරි මාරු කරනවා හරි (හැදුවොත් 201, මාරු කළොත් 200 හරි 204 හරි). DELETE එකට 204, නැත්නම් body එකක් එක්ක 200.
+- **සම්බන්ධ modules:** කොයි methods safe ද idempotent ද කියන එක HTTP Protocol එකේ (step 2); POST එකක් safe විදිහට retry කරන එක Idempotency module එකේ.
 
 **උදාහරණය**
 
@@ -178,10 +178,10 @@ Waiter ගෙන් මුළු menu එකම නෙවෙයි, “එළව
 
 **How it works**
 
-- **A representation:** is the resource’s state at that moment, in a format (Fielding: “manipulation of resources through representations”). Accept says what the client wants, Content-Type what it got.
-- **It isn’t the database row::** don’t leak column names, internal flags or join tables. Then the database can change while the API shape stays the same.
-- **Query parameters filter, sort and pick fields.:** Conventions differ (JSON:API uses sort=-created and fields[articles]=title,body); pick one and use it everywhere. Long lists need pages: see Pagination.
-- **Consistent shapes::** one naming style, ISO 8601 dates, money as an integer amount plus a currency.
+- **A representation** is the resource’s state at that moment, in a format (Fielding: “manipulation of resources through representations”). Accept says what the client wants, Content-Type what it got.
+- **It isn’t the database row:** don’t leak column names, internal flags or join tables. Then the database can change while the API shape stays the same.
+- **Query parameters filter, sort and pick fields.** Conventions differ (JSON:API uses sort=-created and fields[articles]=title,body); pick one and use it everywhere. Long lists need pages: see Pagination.
+- **Consistent shapes:** one naming style, ISO 8601 dates, money as an integer amount plus a currency.
 
 **Example**
 
@@ -199,10 +199,10 @@ Content-Type: application/json
 
 **මෙය වැඩ කරන හැටි**
 
-- **Representation එකක්:** කියන්නේ ඒ මොහොතේ resource එකේ state එක, format එකක (Fielding: “manipulation of resources through representations”). Accept කියන්නේ client ට ඕන දේ, Content-Type කියන්නේ ලැබුණු දේ.
-- **ඒක database row එක නෙවෙයි::** column නම්, internal flags, join tables එළියට දාන්න එපා. එතකොට database එක වෙනස් වුණත් API හැඩය එහෙමම තියාගන්න පුළුවන්.
-- **Query parameters වලින් filter, sort, fields තෝරන එක.:** Conventions වෙනස් (JSON:API එක sort=-created සහ fields[articles]=title,body පාවිච්චි කරනවා); එකක් තෝරලා හැම තැනම ඒක පාවිච්චි කරන්න. දිග lists වලට pages ඕනේ: Pagination බලන්න.
-- **එකම විදිහේ හැඩ::** එක naming style එකක්, ISO 8601 dates, සල්ලි integer amount එකක් සහ currency එකක් විදිහට.
+- **Representation එකක්** කියන්නේ ඒ මොහොතේ resource එකේ state එක, format එකක (Fielding: “manipulation of resources through representations”). Accept කියන්නේ client ට ඕන දේ, Content-Type කියන්නේ ලැබුණු දේ.
+- **ඒක database row එක නෙවෙයි:** column නම්, internal flags, join tables එළියට දාන්න එපා. එතකොට database එක වෙනස් වුණත් API හැඩය එහෙමම තියාගන්න පුළුවන්.
+- **Query parameters වලින් filter, sort, fields තෝරන එක.** Conventions වෙනස් (JSON:API එක sort=-created සහ fields[articles]=title,body පාවිච්චි කරනවා); එකක් තෝරලා හැම තැනම ඒක පාවිච්චි කරන්න. දිග lists වලට pages ඕනේ: Pagination බලන්න.
+- **එකම විදිහේ හැඩ:** එක naming style එකක්, ISO 8601 dates, සල්ලි integer amount එකක් සහ currency එකක් විදිහට.
 
 **උදාහරණය**
 
@@ -252,10 +252,10 @@ Cinema ticket එකක් වගේ. ඕනම usher කෙනෙක්ට ඒ�
 
 **How it works**
 
-- **Stateless:** (Fielding 5.1.3): each request carries everything needed to understand it; the conversation’s state (who you are, where you are in a flow) lives on the client.
-- **Resource state is fine::** orders live in the database. Stateless is about not keeping a client’s session in one server’s memory.
-- **What it buys::** any copy can answer any request, so you scale by adding copies, deploy and restart without logging anyone out, and need no sticky sessions. Proxies and caches can understand each request on its own.
-- **What it costs:** (Fielding): the same data (tokens, headers) travels with every request.
+- **Stateless** (Fielding 5.1.3): each request carries everything needed to understand it; the conversation’s state (who you are, where you are in a flow) lives on the client.
+- **Resource state is fine:** orders live in the database. Stateless is about not keeping a client’s session in one server’s memory.
+- **What it buys:** any copy can answer any request, so you scale by adding copies, deploy and restart without logging anyone out, and need no sticky sessions. Proxies and caches can understand each request on its own.
+- **What it costs** (Fielding): the same data (tokens, headers) travels with every request.
 
 **Example**
 
@@ -270,10 +270,10 @@ Authorization: Bearer eyJhbGciOi…
 
 **මෙය වැඩ කරන හැටි**
 
-- **Stateless:** (Fielding 5.1.3): හැම request එකකම ඒක තේරුම් ගන්න ඕන හැම දෙයක්ම තියෙනවා; සංවාදයේ state එක (ඔයා කවුද, flow එකේ කොතනද) තියෙන්නේ client ළඟ.
-- **Resource state එක ප්‍රශ්නයක් නෙවෙයි::** orders තියෙන්නේ database එකේ. Stateless කියන්නේ client ගේ session එක එක server එකක memory එකේ තියාගන්නේ නැති එකට.
-- **ලැබෙන වාසිය::** ඕනම copy එකකට ඕනම request එකකට උත්තර දෙන්න පුළුවන්, ඒ නිසා copies එකතු කරලා scale කරන්න, කාවවත් logout නොකර deploy සහ restart කරන්න පුළුවන්, sticky sessions ඕනේ නැහැ. Proxies සහ caches වලට හැම request එකක්ම තනියම තේරෙනවා.
-- **ගෙවන මිල:** (Fielding): එකම data (tokens, headers) හැම request එකකම යනවා.
+- **Stateless** (Fielding 5.1.3): හැම request එකකම ඒක තේරුම් ගන්න ඕන හැම දෙයක්ම තියෙනවා; සංවාදයේ state එක (ඔයා කවුද, flow එකේ කොතනද) තියෙන්නේ client ළඟ.
+- **Resource state එක ප්‍රශ්නයක් නෙවෙයි:** orders තියෙන්නේ database එකේ. Stateless කියන්නේ client ගේ session එක එක server එකක memory එකේ තියාගන්නේ නැති එකට.
+- **ලැබෙන වාසිය:** ඕනම copy එකකට ඕනම request එකකට උත්තර දෙන්න පුළුවන්, ඒ නිසා copies එකතු කරලා scale කරන්න, කාවවත් logout නොකර deploy සහ restart කරන්න පුළුවන්, sticky sessions ඕනේ නැහැ. Proxies සහ caches වලට හැම request එකක්ම තනියම තේරෙනවා.
+- **ගෙවන මිල** (Fielding): එකම data (tokens, headers) හැම request එකකම යනවා.
 
 **උදාහරණය**
 
@@ -318,9 +318,9 @@ A shared document that says “this file changed since you opened it, reload?”
 
 **How it works**
 
-- **PUT sends the whole new state:** (RFC 9110): fields you leave out are gone, so the client must send back everything it read. Repeating it has the same effect.
-- **PATCH sends a change:** (RFC 5789), applied all or nothing. With JSON Merge Patch (RFC 7396, application/merge-patch+json) you send only the fields to change, and null removes one. JSON Patch (RFC 6902) is a list of operations, useful for arrays. PATCH isn’t idempotent in general.
-- **If-Match stops the lost update:** (RFC 9110): the server compares the client’s ETag with the current one and, if they differ, doesn’t apply the change and answers 412. It needs a strong ETag (no W/). A server can insist with 428 Precondition Required (RFC 6585).
+- **PUT sends the whole new state** (RFC 9110): fields you leave out are gone, so the client must send back everything it read. Repeating it has the same effect.
+- **PATCH sends a change** (RFC 5789), applied all or nothing. With JSON Merge Patch (RFC 7396, application/merge-patch+json) you send only the fields to change, and null removes one. JSON Patch (RFC 6902) is a list of operations, useful for arrays. PATCH isn’t idempotent in general.
+- **If-Match stops the lost update** (RFC 9110): the server compares the client’s ETag with the current one and, if they differ, doesn’t apply the change and answers 412. It needs a strong ETag (no W/). A server can insist with 428 Precondition Required (RFC 6585).
 
 **Example**
 
@@ -338,9 +338,9 @@ HTTP/1.1 412 Precondition Failed
 
 **මෙය වැඩ කරන හැටි**
 
-- **PUT යවන්නේ මුළු අලුත් state එකම:** (RFC 9110): ඔයා අත අරින fields නැති වෙනවා, ඒ නිසා client කියවපු හැම දෙයක්ම ආපහු යවන්න ඕනේ. ආයෙත් යැව්වත් ප්‍රතිඵලය එකයි.
-- **PATCH යවන්නේ වෙනසක්:** (RFC 5789), ඔක්කොම නැත්නම් කිසිම දෙයක් නැහැ කියන විදිහට apply වෙනවා. JSON Merge Patch (RFC 7396, application/merge-patch+json) එකෙන් වෙනස් කරන්න ඕන fields විතරක් යවනවා, null එකකින් field එකක් අයින් වෙනවා. JSON Patch (RFC 6902) කියන්නේ operations list එකක්, arrays වලට හොඳයි. PATCH සාමාන්‍යයෙන් idempotent නැහැ.
-- **If-Match lost update එක නවත්තනවා:** (RFC 9110): server එක client ගේ ETag එක දැන් තියෙන එකත් එක්ක සසඳනවා, වෙනස් නම් change එක apply නොකර 412 දෙනවා. ඒකට strong ETag එකක් ඕනේ (W/ නැති). Server එකකට 428 Precondition Required (RFC 6585) එකෙන් ඒක අනිවාර්ය කරන්නත් පුළුවන්.
+- **PUT යවන්නේ මුළු අලුත් state එකම** (RFC 9110): ඔයා අත අරින fields නැති වෙනවා, ඒ නිසා client කියවපු හැම දෙයක්ම ආපහු යවන්න ඕනේ. ආයෙත් යැව්වත් ප්‍රතිඵලය එකයි.
+- **PATCH යවන්නේ වෙනසක්** (RFC 5789), ඔක්කොම නැත්නම් කිසිම දෙයක් නැහැ කියන විදිහට apply වෙනවා. JSON Merge Patch (RFC 7396, application/merge-patch+json) එකෙන් වෙනස් කරන්න ඕන fields විතරක් යවනවා, null එකකින් field එකක් අයින් වෙනවා. JSON Patch (RFC 6902) කියන්නේ operations list එකක්, arrays වලට හොඳයි. PATCH සාමාන්‍යයෙන් idempotent නැහැ.
+- **If-Match lost update එක නවත්තනවා** (RFC 9110): server එක client ගේ ETag එක දැන් තියෙන එකත් එක්ක සසඳනවා, වෙනස් නම් change එක apply නොකර 412 දෙනවා. ඒකට strong ETag එකක් ඕනේ (W/ නැති). Server එකකට 428 Precondition Required (RFC 6585) එකෙන් ඒක අනිවාර්ය කරන්නත් පුළුවන්.
 
 **උදාහරණය**
 
@@ -388,10 +388,10 @@ Homework එකේ උඩින් “වැරදියි” කියලා �
 
 **How it works**
 
-- **The status code is for generic software:** (caches, retries, logs, monitoring): 400 malformed, 401/403 who you are and what you may do, 404, 409 conflicts with the current state, 412 failed precondition, 422 well-formed but invalid content (RFC 9110). APIs disagree on validation: GitHub answers 422 “Validation Failed”; Stripe answers 400 with param naming the field. Pick one rule and document it.
-- **The body is for the client::** Problem Details (RFC 9457, replacing RFC 7807), application/problem+json, with type (a URI, the problem’s id), title, status (must match the real code), detail, instance, plus your own members. The errors list below is such a member, taken from the RFC’s own example.
-- **Never 200 with an error inside::** every generic tool would count it as a success.
-- **In the client::** switch on type, and show detail to people.
+- **The status code is for generic software** (caches, retries, logs, monitoring): 400 malformed, 401/403 who you are and what you may do, 404, 409 conflicts with the current state, 412 failed precondition, 422 well-formed but invalid content (RFC 9110). APIs disagree on validation: GitHub answers 422 “Validation Failed”; Stripe answers 400 with param naming the field. Pick one rule and document it.
+- **The body is for the client:** Problem Details (RFC 9457, replacing RFC 7807), application/problem+json, with type (a URI, the problem’s id), title, status (must match the real code), detail, instance, plus your own members. The errors list below is such a member, taken from the RFC’s own example.
+- **Never 200 with an error inside:** every generic tool would count it as a success.
+- **In the client:** switch on type, and show detail to people.
 
 **Example**
 
@@ -414,10 +414,10 @@ Content-Type: application/problem+json
 
 **මෙය වැඩ කරන හැටි**
 
-- **Status code එක generic software වලට:** (caches, retries, logs, monitoring): 400 හැඩය වැරදියි, 401/403 ඔයා කවුද සහ මොනවා කරන්න පුළුවන්ද, 404, 409 දැන් තියෙන state එකත් එක්ක ගැටෙනවා, 412 precondition එක fail, 422 හැඩය හරි ඒත් අගයන් වැරදියි (RFC 9110). Validation ගැන APIs එකඟ නැහැ: GitHub 422 “Validation Failed” දෙනවා; Stripe 400 එකක් field එක කියන param එකත් එක්ක දෙනවා. එක නීතියක් තෝරලා document කරන්න.
-- **Body එක client ට::** Problem Details (RFC 9457, RFC 7807 වෙනුවට), application/problem+json, type (URI එකක්, problem එකේ id එක), title, status (ඇත්ත code එකට ගැලපෙන්න ඕනේ), detail, instance, ඒ වගේම ඔයාගේම members. පහළ errors list එක එහෙම member කෙනෙක්, RFC එකේම උදාහරණයෙන් ගත්තේ.
-- **Error එකක් ඇතුළේ තියෙන 200 කවදාවත් එපා::** හැම generic tool එකක්ම ඒක success එකක් විදිහට ගණන් ගන්නවා.
-- **Client එකේ::** type එක අනුව තීරණය කරන්න, detail එක මිනිස්සුන්ට පෙන්නන්න.
+- **Status code එක generic software වලට** (caches, retries, logs, monitoring): 400 හැඩය වැරදියි, 401/403 ඔයා කවුද සහ මොනවා කරන්න පුළුවන්ද, 404, 409 දැන් තියෙන state එකත් එක්ක ගැටෙනවා, 412 precondition එක fail, 422 හැඩය හරි ඒත් අගයන් වැරදියි (RFC 9110). Validation ගැන APIs එකඟ නැහැ: GitHub 422 “Validation Failed” දෙනවා; Stripe 400 එකක් field එක කියන param එකත් එක්ක දෙනවා. එක නීතියක් තෝරලා document කරන්න.
+- **Body එක client ට:** Problem Details (RFC 9457, RFC 7807 වෙනුවට), application/problem+json, type (URI එකක්, problem එකේ id එක), title, status (ඇත්ත code එකට ගැලපෙන්න ඕනේ), detail, instance, ඒ වගේම ඔයාගේම members. පහළ errors list එක එහෙම member කෙනෙක්, RFC එකේම උදාහරණයෙන් ගත්තේ.
+- **Error එකක් ඇතුළේ තියෙන 200 කවදාවත් එපා:** හැම generic tool එකක්ම ඒක success එකක් විදිහට ගණන් ගන්නවා.
+- **Client එකේ:** type එක අනුව තීරණය කරන්න, detail එක මිනිස්සුන්ට පෙන්නන්න.
 
 **උදාහරණය**
 
@@ -472,9 +472,9 @@ Coat එකක් clean කරන්න දෙනවා වගේ: ticket එක
 
 **How it works**
 
-- **Actions::** if it’s only a field change, PATCH it. If it has rules and side effects (refund, email, stock), many APIs give it its own URL and use POST: Stripe has POST /v1/payment_intents/{id}/cancel. Others name it as a noun (POST /orders/1043/cancellation). Cancelling a shipped order answers 409 Conflict.
-- **Long jobs::** 202 Accepted means accepted, not done; RFC 9110 calls it “intentionally noncommittal”. The answer should describe the status and point to a status monitor: a job resource the client asks about (Location, or Azure’s Operation-Location), with Retry-After to pace the polling. When it’s done, the job links to the result.
-- **Instead of polling,:** a server can push progress: see Server-Sent Events.
+- **Actions:** if it’s only a field change, PATCH it. If it has rules and side effects (refund, email, stock), many APIs give it its own URL and use POST: Stripe has POST /v1/payment_intents/{id}/cancel. Others name it as a noun (POST /orders/1043/cancellation). Cancelling a shipped order answers 409 Conflict.
+- **Long jobs:** 202 Accepted means accepted, not done; RFC 9110 calls it “intentionally noncommittal”. The answer should describe the status and point to a status monitor: a job resource the client asks about (Location, or Azure’s Operation-Location), with Retry-After to pace the polling. When it’s done, the job links to the result.
+- **Instead of polling,** a server can push progress: see Server-Sent Events.
 
 **Example**
 
@@ -497,9 +497,9 @@ GET /exports/7 → 200 { "id": 7, "status": "succeeded", "file": "/exports/7/fil
 
 **මෙය වැඩ කරන හැටි**
 
-- **Actions::** field එකක් වෙනස් කරනවා විතරක් නම් PATCH කරන්න. නීති සහ side effects (refund, email, stock) තියෙනවා නම් ගොඩක් APIs ඒකට වෙනම URL එකක් දීලා POST පාවිච්චි කරනවා: Stripe එකේ POST /v1/payment_intents/{id}/cancel තියෙනවා. සමහරු ඒකට නාම පදයක් දෙනවා (POST /orders/1043/cancellation). Ship කරපු order එකක් cancel කළොත් 409 Conflict.
-- **දිග jobs::** 202 Accepted කියන්නේ භාර ගත්තා, ඉවර නැහැ; RFC 9110 ඒකට කියන්නේ “intentionally noncommittal”. උත්තරයේ status එක කියලා status monitor එකකට pointer එකක් දෙන්න ඕනේ: client අහන job resource එකක් (Location, නැත්නම් Azure ගේ Operation-Location), polling වේගය පාලනය කරන්න Retry-After එක්ක. ඉවර වුණාම job එකේ result එකට link එකක් තියෙනවා.
-- **Polling වෙනුවට,:** server එකට progress push කරන්න පුළුවන්: Server-Sent Events බලන්න.
+- **Actions:** field එකක් වෙනස් කරනවා විතරක් නම් PATCH කරන්න. නීති සහ side effects (refund, email, stock) තියෙනවා නම් ගොඩක් APIs ඒකට වෙනම URL එකක් දීලා POST පාවිච්චි කරනවා: Stripe එකේ POST /v1/payment_intents/{id}/cancel තියෙනවා. සමහරු ඒකට නාම පදයක් දෙනවා (POST /orders/1043/cancellation). Ship කරපු order එකක් cancel කළොත් 409 Conflict.
+- **දිග jobs:** 202 Accepted කියන්නේ භාර ගත්තා, ඉවර නැහැ; RFC 9110 ඒකට කියන්නේ “intentionally noncommittal”. උත්තරයේ status එක කියලා status monitor එකකට pointer එකක් දෙන්න ඕනේ: client අහන job resource එකක් (Location, නැත්නම් Azure ගේ Operation-Location), polling වේගය පාලනය කරන්න Retry-After එක්ක. ඉවර වුණාම job එකේ result එකට link එකක් තියෙනවා.
+- **Polling වෙනුවට,** server එකට progress push කරන්න පුළුවන්: Server-Sent Events බලන්න.
 
 **උදාහරණය**
 
@@ -552,11 +552,11 @@ Signs in a building pointing to the next room, instead of a map you had to learn
 
 **How it works**
 
-- **Hypermedia:** (HATEOAS, Fielding’s fourth uniform-interface constraint, level 3 of the Richardson model): answers carry links to related resources and to the actions allowed now. Fielding treats it as required for REST; most public “REST” APIs stop at level 2. GitHub includes *_url fields and asks clients to use them instead of building URLs.
-- **Use it where it pays::** a link that is there only when an action is allowed keeps the rule (“can this order be cancelled?”) on the server.
-- **One place for requests::** a small client that adds the base URL and token, parses JSON and Problem Details into one error type, and turns 409 and 412 into “reload” messages.
-- **Cache by resource::** use the URL’s parts as query keys (['orders', 1042]); after a change, invalidate by prefix. TanStack Query’s invalidateQueries with the key ['orders'] marks the list and the detail stale and refetches the ones on screen.
-- **Typed clients::** generate types from the API’s description (OpenAPI, a later concept).
+- **Hypermedia** (HATEOAS, Fielding’s fourth uniform-interface constraint, level 3 of the Richardson model): answers carry links to related resources and to the actions allowed now. Fielding treats it as required for REST; most public “REST” APIs stop at level 2. GitHub includes *_url fields and asks clients to use them instead of building URLs.
+- **Use it where it pays:** a link that is there only when an action is allowed keeps the rule (“can this order be cancelled?”) on the server.
+- **One place for requests:** a small client that adds the base URL and token, parses JSON and Problem Details into one error type, and turns 409 and 412 into “reload” messages.
+- **Cache by resource:** use the URL’s parts as query keys (['orders', 1042]); after a change, invalidate by prefix. TanStack Query’s invalidateQueries with the key ['orders'] marks the list and the detail stale and refetches the ones on screen.
+- **Typed clients:** generate types from the API’s description (OpenAPI, a later concept).
 
 **Example**
 
@@ -572,11 +572,11 @@ queryClient.invalidateQueries({ queryKey: ["orders"] });
 
 **මෙය වැඩ කරන හැටි**
 
-- **Hypermedia:** (HATEOAS, Fielding ගේ හතරවෙනි uniform-interface constraint එක, Richardson model එකේ level 3): උත්තරවල සම්බන්ධ resources වලට සහ දැන් කරන්න පුළුවන් actions වලට links තියෙනවා. Fielding ඒක REST එකට අනිවාර්ය කියලා සලකනවා; ගොඩක් public “REST” APIs level 2 න් නවතිනවා. GitHub *_url fields දාලා, URLs හදනවා වෙනුවට ඒවා පාවිච්චි කරන්න කියලා clients ගෙන් ඉල්ලනවා.
-- **වටින තැන පාවිච්චි කරන්න::** Action එකක් කරන්න පුළුවන් වෙලාවට විතරක් තියෙන link එකකින් නීතිය (“මේ order එක cancel කරන්න පුළුවන්ද?”) server එකේම තියාගන්න පුළුවන්.
-- **Requests වලට එක තැනක්::** Base URL එකයි token එකයි දාන, JSON සහ Problem Details එක error type එකකට parse කරන, 409 සහ 412 “reload” messages කරන පොඩි client එකක්.
-- **Resource අනුව cache කරන්න::** URL එකේ කොටස් query keys විදිහට පාවිච්චි කරන්න (['orders', 1042]); වෙනසකට පස්සේ prefix එකෙන් invalidate කරන්න. TanStack Query ගේ invalidateQueries එක ['orders'] key එකත් එක්ක list එකයි detail එකයි stale කරලා screen එකේ තියෙන ඒවා ආයෙත් fetch කරනවා.
-- **Typed clients::** API එකේ විස්තරයෙන් (OpenAPI, පස්සේ එන concept එකක්) types generate කරන්න.
+- **Hypermedia** (HATEOAS, Fielding ගේ හතරවෙනි uniform-interface constraint එක, Richardson model එකේ level 3): උත්තරවල සම්බන්ධ resources වලට සහ දැන් කරන්න පුළුවන් actions වලට links තියෙනවා. Fielding ඒක REST එකට අනිවාර්ය කියලා සලකනවා; ගොඩක් public “REST” APIs level 2 න් නවතිනවා. GitHub *_url fields දාලා, URLs හදනවා වෙනුවට ඒවා පාවිච්චි කරන්න කියලා clients ගෙන් ඉල්ලනවා.
+- **වටින තැන පාවිච්චි කරන්න:** Action එකක් කරන්න පුළුවන් වෙලාවට විතරක් තියෙන link එකකින් නීතිය (“මේ order එක cancel කරන්න පුළුවන්ද?”) server එකේම තියාගන්න පුළුවන්.
+- **Requests වලට එක තැනක්:** Base URL එකයි token එකයි දාන, JSON සහ Problem Details එක error type එකකට parse කරන, 409 සහ 412 “reload” messages කරන පොඩි client එකක්.
+- **Resource අනුව cache කරන්න:** URL එකේ කොටස් query keys විදිහට පාවිච්චි කරන්න (['orders', 1042]); වෙනසකට පස්සේ prefix එකෙන් invalidate කරන්න. TanStack Query ගේ invalidateQueries එක ['orders'] key එකත් එක්ක list එකයි detail එකයි stale කරලා screen එකේ තියෙන ඒවා ආයෙත් fetch කරනවා.
+- **Typed clients:** API එකේ විස්තරයෙන් (OpenAPI, පස්සේ එන concept එකක්) types generate කරන්න.
 
 **උදාහරණය**
 

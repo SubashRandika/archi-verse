@@ -42,9 +42,9 @@ A new shop assistant who stocks the shelf behind the counter before the first cu
 
 **How it works**
 
-- **A service worker:** is a JavaScript file the browser runs in the background, off the main thread and without DOM access. It acts like a proxy for its pages.
-- **Requirements::** a secure context (HTTPS, or localhost for development), and a script on the same origin. Its scope is the folder it lives in: /sw.js can control the whole site, /js/sw.js only /js/… (unless the server allows more with Service-Worker-Allowed).
-- **install:** is always the first event. event.waitUntil() keeps it installing until the cache is filled; if anything fails, this version is thrown away. Filling the cache here is called precaching.
+- **A service worker** is a JavaScript file the browser runs in the background, off the main thread and without DOM access. It acts like a proxy for its pages.
+- **Requirements:** a secure context (HTTPS, or localhost for development), and a script on the same origin. Its scope is the folder it lives in: /sw.js can control the whole site, /js/sw.js only /js/… (unless the server allows more with Service-Worker-Allowed).
+- **install** is always the first event. event.waitUntil() keeps it installing until the cache is filled; if anything fails, this version is thrown away. Filling the cache here is called precaching.
 
 **Example**
 
@@ -64,9 +64,9 @@ self.addEventListener("install", (event) => {
 
 **මෙය වැඩ කරන හැටි**
 
-- **Service worker එකක්:** කියන්නේ browser එක background එකේ, main thread එකෙන් පිට, DOM access නැතුව run කරන JavaScript file එකක්. ඒක ඒකේ pages වලට proxy එකක් වගේ වැඩ කරනවා.
-- **අවශ්‍යතා::** secure context එකක් (HTTPS, නැත්නම් development වලට localhost), සහ එකම origin එකේ script එකක්. ඒකේ scope එක ඒක තියෙන folder එක: /sw.js මුළු site එකම control කරන්න පුළුවන්, /js/sw.js /js/… විතරයි (server එක Service-Worker-Allowed එකෙන් වැඩිපුර ඉඩ දෙන්නේ නැත්නම්).
-- **install:** හැමවෙලේම පළවෙනි event එක. event.waitUntil() cache එක පිරෙනකම් ඒක install වෙමින් තියනවා; මොනවා හරි fail වුණොත්, මේ version එක විසි කරනවා. මෙතන cache එක පුරවන එකට precaching කියනවා.
+- **Service worker එකක්** කියන්නේ browser එක background එකේ, main thread එකෙන් පිට, DOM access නැතුව run කරන JavaScript file එකක්. ඒක ඒකේ pages වලට proxy එකක් වගේ වැඩ කරනවා.
+- **අවශ්‍යතා:** secure context එකක් (HTTPS, නැත්නම් development වලට localhost), සහ එකම origin එකේ script එකක්. ඒකේ scope එක ඒක තියෙන folder එක: /sw.js මුළු site එකම control කරන්න පුළුවන්, /js/sw.js /js/… විතරයි (server එක Service-Worker-Allowed එකෙන් වැඩිපුර ඉඩ දෙන්නේ නැත්නම්).
+- **install** හැමවෙලේම පළවෙනි event එක. event.waitUntil() cache එක පිරෙනකම් ඒක install වෙමින් තියනවා; මොනවා හරි fail වුණොත්, මේ version එක විසි කරනවා. මෙතන cache එක පුරවන එකට precaching කියනවා.
 
 **උදාහරණය**
 
@@ -116,10 +116,10 @@ The new assistant starts after lunch, so the morning customers were already serv
 
 **How it works**
 
-- **The first worker activates at once,:** without waiting for pages to close.
-- **A page keeps the worker it started with::** the page that registered the worker isn’t controlled until it’s reloaded. clients.claim() in activate takes control of open pages at once; it only matters on that first load.
-- **The fetch event:** fires for every request from a controlled page in scope: pages, scripts, images, API calls. If the handler calls event.respondWith(), it decides the answer; if not, the browser goes to the network as usual.
-- **Navigation preload:** can start a page’s network request while the worker is still starting up.
+- **The first worker activates at once,** without waiting for pages to close.
+- **A page keeps the worker it started with:** the page that registered the worker isn’t controlled until it’s reloaded. clients.claim() in activate takes control of open pages at once; it only matters on that first load.
+- **The fetch event** fires for every request from a controlled page in scope: pages, scripts, images, API calls. If the handler calls event.respondWith(), it decides the answer; if not, the browser goes to the network as usual.
+- **Navigation preload** can start a page’s network request while the worker is still starting up.
 
 **Example**
 
@@ -137,10 +137,10 @@ self.addEventListener("fetch", (event) => {
 
 **මෙය වැඩ කරන හැටි**
 
-- **පළවෙනි worker එක එතනම activate වෙනවා,:** pages වහනකම් බලන් ඉන්නේ නැතුව.
-- **Page එකක් පටන් ගත්ත worker එකම තියාගන්නවා::** worker එක register කරපු page එක reload කරනකම් control වෙන්නේ නැහැ. activate එකේ clients.claim() open pages එතනම control කරනවා; ඒක වැදගත් වෙන්නේ ඒ පළවෙනි load එකේදී විතරයි.
-- **fetch event එක:** scope එක ඇතුළේ control වෙන page එකක හැම request එකකටම fire වෙනවා: pages, scripts, images, API calls. Handler එක event.respondWith() call කළොත්, උත්තරය තීරණය කරන්නේ ඒක; නැත්නම්, browser එක සාමාන්‍ය විදිහට network එකට යනවා.
-- **Navigation preload:** එකට worker එක තාම පටන් ගනිද්දීම page එකක network request එක පටන් ගන්න පුළුවන්.
+- **පළවෙනි worker එක එතනම activate වෙනවා,** pages වහනකම් බලන් ඉන්නේ නැතුව.
+- **Page එකක් පටන් ගත්ත worker එකම තියාගන්නවා:** worker එක register කරපු page එක reload කරනකම් control වෙන්නේ නැහැ. activate එකේ clients.claim() open pages එතනම control කරනවා; ඒක වැදගත් වෙන්නේ ඒ පළවෙනි load එකේදී විතරයි.
+- **fetch event එක** scope එක ඇතුළේ control වෙන page එකක හැම request එකකටම fire වෙනවා: pages, scripts, images, API calls. Handler එක event.respondWith() call කළොත්, උත්තරය තීරණය කරන්නේ ඒක; නැත්නම්, browser එක සාමාන්‍ය විදිහට network එකට යනවා.
+- **Navigation preload** එකට worker එක තාම පටන් ගනිද්දීම page එකක network request එක පටන් ගන්න පුළුවන්.
 
 **උදාහරණය**
 
@@ -190,10 +190,10 @@ Grabbing the salt from your own cupboard instead of going to the shop.
 
 **How it works**
 
-- **Cache first::** answer from the cache; go to the network only if it’s missing (and cache that answer). The network is never asked for what’s already there.
-- **Good for files that don’t change under the same name::** hashed bundles, fonts, icons, the precached app shell.
-- **Risky for files that do change under the same name,:** such as index.html: nothing ever replaces them unless a new worker version does (scenario “Stuck on the old version”).
-- **Workbox::** new CacheFirst(); its precaching (precacheAndRoute) also serves cache-first, and updates files by their revision in a new worker version.
+- **Cache first:** answer from the cache; go to the network only if it’s missing (and cache that answer). The network is never asked for what’s already there.
+- **Good for files that don’t change under the same name:** hashed bundles, fonts, icons, the precached app shell.
+- **Risky for files that do change under the same name,** such as index.html: nothing ever replaces them unless a new worker version does (scenario “Stuck on the old version”).
+- **Workbox:** new CacheFirst(); its precaching (precacheAndRoute) also serves cache-first, and updates files by their revision in a new worker version.
 
 **Example**
 
@@ -211,10 +211,10 @@ registerRoute(({ request }) => request.destination === "script", new CacheFirst(
 
 **මෙය වැඩ කරන හැටි**
 
-- **Cache first::** cache එකෙන් උත්තර දෙන්න; නැත්නම් විතරක් network එකට යන්න (ඒ උත්තරයත් cache කරන්න). දැනටමත් තියෙන දේකට network එකෙන් කවදාවත් අහන්නේ නැහැ.
-- **එකම නමින් වෙනස් නොවෙන files වලට හොඳයි::** hashed bundles, fonts, icons, pre-cache කරපු app shell එක.
-- **එකම නමින් වෙනස් වෙන files වලට අවදානම්,:** index.html වගේ: අලුත් worker version එකක් නොකර නම් ඒවා කවදාවත් replace වෙන්නේ නැහැ (scenario “පරණ version එකේ හිරවෙලා”).
-- **Workbox::** new CacheFirst(); ඒකේ precaching (precacheAndRoute) එකත් cache-first විදිහට දෙනවා, අලුත් worker version එකක files ඒවායේ revision එකෙන් update කරනවා.
+- **Cache first:** cache එකෙන් උත්තර දෙන්න; නැත්නම් විතරක් network එකට යන්න (ඒ උත්තරයත් cache කරන්න). දැනටමත් තියෙන දේකට network එකෙන් කවදාවත් අහන්නේ නැහැ.
+- **එකම නමින් වෙනස් නොවෙන files වලට හොඳයි:** hashed bundles, fonts, icons, pre-cache කරපු app shell එක.
+- **එකම නමින් වෙනස් වෙන files වලට අවදානම්,** index.html වගේ: අලුත් worker version එකක් නොකර නම් ඒවා කවදාවත් replace වෙන්නේ නැහැ (scenario “පරණ version එකේ හිරවෙලා”).
+- **Workbox:** new CacheFirst(); ඒකේ precaching (precacheAndRoute) එකත් cache-first විදිහට දෙනවා, අලුත් worker version එකක files ඒවායේ revision එකෙන් update කරනවා.
 
 **උදාහරණය**
 
@@ -262,10 +262,10 @@ Phoning the cinema for today’s times, and writing them on a note in case the p
 
 **How it works**
 
-- **Network first::** try the network; on success, update the cache and answer; on failure, answer from the cache.
-- **Good for data that should be current but is better old than missing::** product details, timelines, the HTML of pages.
-- **A slow network makes it slow::** Workbox’s networkTimeoutSeconds falls back to the cache after a few seconds instead of waiting for the network to give up.
-- **Workbox::** new NetworkFirst() caches successful (200) answers.
+- **Network first:** try the network; on success, update the cache and answer; on failure, answer from the cache.
+- **Good for data that should be current but is better old than missing:** product details, timelines, the HTML of pages.
+- **A slow network makes it slow:** Workbox’s networkTimeoutSeconds falls back to the cache after a few seconds instead of waiting for the network to give up.
+- **Workbox:** new NetworkFirst() caches successful (200) answers.
 
 **Example**
 
@@ -280,10 +280,10 @@ registerRoute(
 
 **මෙය වැඩ කරන හැටි**
 
-- **Network first::** network එකෙන් try කරන්න; සාර්ථක නම්, cache එක update කරලා උත්තර දෙන්න; fail නම්, cache එකෙන් උත්තර දෙන්න.
-- **අලුත්ම වෙන්න ඕනේ, හැබැයි නැති වෙනවට වඩා පරණ එක හොඳ data වලට හොඳයි::** product details, timelines, pages වල HTML.
-- **හෙමින් network එකක් ඒක හෙමින් කරනවා::** Workbox එකේ networkTimeoutSeconds network එක අත්හරිනකම් බලන් ඉන්නේ නැතුව තත්පර කිහිපයකින් cache එකට වැටෙනවා.
-- **Workbox::** new NetworkFirst() සාර්ථක (200) උත්තර cache කරනවා.
+- **Network first:** network එකෙන් try කරන්න; සාර්ථක නම්, cache එක update කරලා උත්තර දෙන්න; fail නම්, cache එකෙන් උත්තර දෙන්න.
+- **අලුත්ම වෙන්න ඕනේ, හැබැයි නැති වෙනවට වඩා පරණ එක හොඳ data වලට හොඳයි:** product details, timelines, pages වල HTML.
+- **හෙමින් network එකක් ඒක හෙමින් කරනවා:** Workbox එකේ networkTimeoutSeconds network එක අත්හරිනකම් බලන් ඉන්නේ නැතුව තත්පර කිහිපයකින් cache එකට වැටෙනවා.
+- **Workbox:** new NetworkFirst() සාර්ථක (200) උත්තර cache කරනවා.
 
 **උදාහරණය**
 
@@ -328,10 +328,10 @@ The café pours you a cup from the pot while a fresh pot brews.
 
 **How it works**
 
-- **Stale-while-revalidate in a service worker::** answer from the cache if there’s a copy, fetch from the network in parallel, and store the result for next time.
-- **Unlike the HTTP directive,:** Workbox’s StaleWhileRevalidate “will always make a revalidation request, regardless of the age of the cached response”: there’s no window, and your code decides what happens.
-- **Good for things where a slightly old copy is fine::** images, avatars, non-critical data.
-- **Telling the page::** Workbox’s Broadcast Cache Update can tell the page when the refreshed copy is different.
+- **Stale-while-revalidate in a service worker:** answer from the cache if there’s a copy, fetch from the network in parallel, and store the result for next time.
+- **Unlike the HTTP directive,** Workbox’s StaleWhileRevalidate “will always make a revalidation request, regardless of the age of the cached response”: there’s no window, and your code decides what happens.
+- **Good for things where a slightly old copy is fine:** images, avatars, non-critical data.
+- **Telling the page:** Workbox’s Broadcast Cache Update can tell the page when the refreshed copy is different.
 
 **Example**
 
@@ -346,10 +346,10 @@ registerRoute(
 
 **මෙය වැඩ කරන හැටි**
 
-- **Service worker එකක stale-while-revalidate::** copy එකක් තියෙනවා නම් cache එකෙන් උත්තර දෙන්න, ඒ එක්කම network එකෙන් fetch කරන්න, ප්‍රතිඵලය ඊළඟ පාරට තියාගන්න.
-- **HTTP directive එක වගේ නෙවෙයි,:** Workbox එකේ StaleWhileRevalidate “will always make a revalidation request, regardless of the age of the cached response”: window එකක් නැහැ, වෙන දේ තීරණය කරන්නේ ඔයාගේ code එක.
-- **ටිකක් පරණ copy එකක් කමක් නැති දේවල් වලට හොඳයි::** images, avatars, එච්චර වැදගත් නැති data.
-- **Page එකට කියන්න::** refresh කරපු copy එක වෙනස් නම් Workbox එකේ Broadcast Cache Update එකට page එකට කියන්න පුළුවන්.
+- **Service worker එකක stale-while-revalidate:** copy එකක් තියෙනවා නම් cache එකෙන් උත්තර දෙන්න, ඒ එක්කම network එකෙන් fetch කරන්න, ප්‍රතිඵලය ඊළඟ පාරට තියාගන්න.
+- **HTTP directive එක වගේ නෙවෙයි,** Workbox එකේ StaleWhileRevalidate “will always make a revalidation request, regardless of the age of the cached response”: window එකක් නැහැ, වෙන දේ තීරණය කරන්නේ ඔයාගේ code එක.
+- **ටිකක් පරණ copy එකක් කමක් නැති දේවල් වලට හොඳයි:** images, avatars, එච්චර වැදගත් නැති data.
+- **Page එකට කියන්න:** refresh කරපු copy එක වෙනස් නම් Workbox එකේ Broadcast Cache Update එකට page එකට කියන්න පුළුවන්.
 
 **උදාහරණය**
 
@@ -394,9 +394,9 @@ Internet එක නැති වෙලාවට, ඔයාගේ music app එ�
 
 **How it works**
 
-- **Offline is the payoff::** everything precached or kept by a strategy keeps working with no network at all.
-- **A fallback for the rest::** when a page navigation fails and nothing is cached, answer with a precached offline.html. Without it, the shopper gets the browser’s own offline error page (scenario “Offline without a fallback”).
-- **Writes need more::** a form submitted offline is lost unless the app stores it and sends it later (Background Sync, Offline-First Architecture).
+- **Offline is the payoff:** everything precached or kept by a strategy keeps working with no network at all.
+- **A fallback for the rest:** when a page navigation fails and nothing is cached, answer with a precached offline.html. Without it, the shopper gets the browser’s own offline error page (scenario “Offline without a fallback”).
+- **Writes need more:** a form submitted offline is lost unless the app stores it and sends it later (Background Sync, Offline-First Architecture).
 
 **Example**
 
@@ -413,9 +413,9 @@ self.addEventListener("fetch", (event) => {
 
 **මෙය වැඩ කරන හැටි**
 
-- **Offline තමයි ප්‍රතිලාභය::** pre-cache කරපු හරි strategy එකක් තියාගත්තු හරි හැම දෙයක්ම network එකක් නැතුවම වැඩ කරනවා.
-- **ඉතුරු ඒවාට fallback එකක්::** page navigation එකක් fail වෙලා මුකුත් cache කරලා නැත්නම්, pre-cache කරපු offline.html එකකින් උත්තර දෙන්න. ඒක නැත්නම්, shopper ට browser එකේම offline error page එක ලැබෙනවා (scenario “Fallback එකක් නැතුව offline”).
-- **Writes වලට තව දේවල් ඕනේ::** offline submit කරපු form එකක් app එක ඒක තියාගෙන පස්සේ යවන්නේ නැත්නම් නැති වෙනවා (Background Sync, Offline-First Architecture).
+- **Offline තමයි ප්‍රතිලාභය:** pre-cache කරපු හරි strategy එකක් තියාගත්තු හරි හැම දෙයක්ම network එකක් නැතුවම වැඩ කරනවා.
+- **ඉතුරු ඒවාට fallback එකක්:** page navigation එකක් fail වෙලා මුකුත් cache කරලා නැත්නම්, pre-cache කරපු offline.html එකකින් උත්තර දෙන්න. ඒක නැත්නම්, shopper ට browser එකේම offline error page එක ලැබෙනවා (scenario “Fallback එකක් නැතුව offline”).
+- **Writes වලට තව දේවල් ඕනේ:** offline submit කරපු form එකක් app එක ඒක තියාගෙන පස්සේ යවන්නේ නැත්නම් නැති වෙනවා (Background Sync, Offline-First Architecture).
 
 **උදාහරණය**
 
@@ -464,10 +464,10 @@ A new menu is printed, but tables that already ordered keep the old menu until t
 
 **How it works**
 
-- **Update checks:** happen on navigation to a page in scope (and on events like push, at most once a day). The worker counts as new if sw.js is byte-different. Most browsers (including Chrome 68 and later) ignore caching headers when checking sw.js itself.
-- **The new worker waits:** until no page uses the old one. A refresh isn’t enough, because the old and new page overlap; all tabs must close.
-- **skipWaiting():** activates it at once, but then pages loaded by version 1 are served by version 2. Do it only if that can’t break anything, or ask the user first (“A new version is available: reload”).
-- **activate:** is the place to delete old caches, so they don’t fill the user’s disk.
+- **Update checks** happen on navigation to a page in scope (and on events like push, at most once a day). The worker counts as new if sw.js is byte-different. Most browsers (including Chrome 68 and later) ignore caching headers when checking sw.js itself.
+- **The new worker waits** until no page uses the old one. A refresh isn’t enough, because the old and new page overlap; all tabs must close.
+- **skipWaiting()** activates it at once, but then pages loaded by version 1 are served by version 2. Do it only if that can’t break anything, or ask the user first (“A new version is available: reload”).
+- **activate** is the place to delete old caches, so they don’t fill the user’s disk.
 
 **Example**
 
@@ -485,10 +485,10 @@ self.addEventListener("activate", (event) => {
 
 **මෙය වැඩ කරන හැටි**
 
-- **Update checks:** වෙන්නේ scope එකේ page එකකට navigation එකකදී (සහ push වගේ events වලදී, දවසකට එක පාරක් උපරිමයෙන්). sw.js byte-different නම් worker එක අලුත් කියලා ගණන් කරනවා. ගොඩක් browsers (Chrome 68 සහ පස්සේ ඒවත් එක්ක) sw.js එකම check කරද්දී caching headers නොසලකා හරිනවා.
-- **අලුත් worker එක බලන් ඉන්නවා:** කිසිම page එකක් පරණ එක පාවිච්චි නොකරනකම්. Refresh එකක් මදි, මොකද පරණ page එකයි අලුත් එකයි අතිච්ඡාදනය වෙනවා; හැම tab එකක්ම වහන්න ඕනේ.
-- **skipWaiting():** ඒක එතනම activate කරනවා, හැබැයි එතකොට version 1 load කරපු pages වලට version 2 සේවය කරනවා. ඒකෙන් මුකුත් කැඩෙන්නේ නැත්නම් විතරක් කරන්න, නැත්නම් මුලින් user ගෙන් අහන්න (“අලුත් version එකක් තියෙනවා: reload කරන්න”).
-- **activate:** කියන්නේ පරණ caches delete කරන තැන, ඒ නිසා ඒවා user ගේ disk එක පුරවන්නේ නැහැ.
+- **Update checks** වෙන්නේ scope එකේ page එකකට navigation එකකදී (සහ push වගේ events වලදී, දවසකට එක පාරක් උපරිමයෙන්). sw.js byte-different නම් worker එක අලුත් කියලා ගණන් කරනවා. ගොඩක් browsers (Chrome 68 සහ පස්සේ ඒවත් එක්ක) sw.js එකම check කරද්දී caching headers නොසලකා හරිනවා.
+- **අලුත් worker එක බලන් ඉන්නවා** කිසිම page එකක් පරණ එක පාවිච්චි නොකරනකම්. Refresh එකක් මදි, මොකද පරණ page එකයි අලුත් එකයි අතිච්ඡාදනය වෙනවා; හැම tab එකක්ම වහන්න ඕනේ.
+- **skipWaiting()** ඒක එතනම activate කරනවා, හැබැයි එතකොට version 1 load කරපු pages වලට version 2 සේවය කරනවා. ඒකෙන් මුකුත් කැඩෙන්නේ නැත්නම් විතරක් කරන්න, නැත්නම් මුලින් user ගෙන් අහන්න (“අලුත් version එකක් තියෙනවා: reload කරන්න”).
+- **activate** කියන්නේ පරණ caches delete කරන තැන, ඒ නිසා ඒවා user ගේ disk එක පුරවන්නේ නැහැ.
 
 **උදාහරණය**
 
@@ -536,10 +536,10 @@ Your fridge and the corner shop both have milk; the fridge gets checked first, a
 
 **How it works**
 
-- **The order::** a controlled page’s request goes to the service worker first; its own fetch() goes through the HTTP cache, then the network. A long max-age can answer a “network first” request from the HTTP cache.
-- **Cache Storage follows your code, not HTTP::** the Cache API “doesn’t honor HTTP caching headers”, and its entries don’t expire unless you delete them. Workbox’s expiration plugin limits age and count.
-- **Storage is best-effort:** by default: under storage pressure the browser deletes the least recently used site’s data, all of it at once. navigator.storage.persist() asks to keep it; navigator.storage.estimate() shows usage; a full quota throws QuotaExceededError. Limits differ: Chromium allows up to 60% of the disk per site, Firefox 10% (and a 10 GiB group limit), and Safari also deletes script-written data after 7 days without user interaction when tracking prevention is on.
-- **Shift-reload bypasses the service worker,:** and DevTools (Application → Service workers) offers “Update on reload” and “Skip waiting” for development.
+- **The order:** a controlled page’s request goes to the service worker first; its own fetch() goes through the HTTP cache, then the network. A long max-age can answer a “network first” request from the HTTP cache.
+- **Cache Storage follows your code, not HTTP:** the Cache API “doesn’t honor HTTP caching headers”, and its entries don’t expire unless you delete them. Workbox’s expiration plugin limits age and count.
+- **Storage is best-effort** by default: under storage pressure the browser deletes the least recently used site’s data, all of it at once. navigator.storage.persist() asks to keep it; navigator.storage.estimate() shows usage; a full quota throws QuotaExceededError. Limits differ: Chromium allows up to 60% of the disk per site, Firefox 10% (and a 10 GiB group limit), and Safari also deletes script-written data after 7 days without user interaction when tracking prevention is on.
+- **Shift-reload bypasses the service worker,** and DevTools (Application → Service workers) offers “Update on reload” and “Skip waiting” for development.
 
 **Example**
 
@@ -552,10 +552,10 @@ const kept = await navigator.storage.persist(); // true if granted
 
 **මෙය වැඩ කරන හැටි**
 
-- **පිළිවෙළ::** control වෙන page එකක request එක මුලින්ම service worker එකට යනවා; ඒකේම fetch() එක HTTP cache එක හරහා, ඊට පස්සේ network එකට යනවා. දිගු max-age එකකට “network first” request එකකට HTTP cache එකෙන් උත්තර දෙන්න පුළුවන්.
-- **Cache Storage පිළිපදින්නේ ඔයාගේ code එක, HTTP නෙවෙයි::** Cache API එක “doesn’t honor HTTP caching headers”, ඔයා delete කරන්නේ නැත්නම් ඒකේ entries expire වෙන්නේ නැහැ. Workbox එකේ expiration plugin එක age සහ ගණන සීමා කරනවා.
-- **Storage best-effort:** default විදිහට: storage pressure එකේදී browser එක අඩුවෙන්ම පාවිච්චි කරපු site එකේ data, ඔක්කොම එකපාරට delete කරනවා. navigator.storage.persist() ඒක තියාගන්න අහනවා; navigator.storage.estimate() usage පෙන්නනවා; quota එක පිරුණාම QuotaExceededError එකක් එනවා. සීමා වෙනස්: Chromium site එකකට disk එකෙන් 60% වෙනකම් ඉඩ දෙනවා, Firefox 10% (සහ 10 GiB group limit එකක්), Safari tracking prevention on නම් user interaction නැතුව දවස් 7කට පස්සේ script එකෙන් ලියපු data delete කරනවා.
-- **Shift-reload service worker එක පනිනවා,:** development වලට DevTools (Application → Service workers) “Update on reload” සහ “Skip waiting” දෙනවා.
+- **පිළිවෙළ:** control වෙන page එකක request එක මුලින්ම service worker එකට යනවා; ඒකේම fetch() එක HTTP cache එක හරහා, ඊට පස්සේ network එකට යනවා. දිගු max-age එකකට “network first” request එකකට HTTP cache එකෙන් උත්තර දෙන්න පුළුවන්.
+- **Cache Storage පිළිපදින්නේ ඔයාගේ code එක, HTTP නෙවෙයි:** Cache API එක “doesn’t honor HTTP caching headers”, ඔයා delete කරන්නේ නැත්නම් ඒකේ entries expire වෙන්නේ නැහැ. Workbox එකේ expiration plugin එක age සහ ගණන සීමා කරනවා.
+- **Storage best-effort** default විදිහට: storage pressure එකේදී browser එක අඩුවෙන්ම පාවිච්චි කරපු site එකේ data, ඔක්කොම එකපාරට delete කරනවා. navigator.storage.persist() ඒක තියාගන්න අහනවා; navigator.storage.estimate() usage පෙන්නනවා; quota එක පිරුණාම QuotaExceededError එකක් එනවා. සීමා වෙනස්: Chromium site එකකට disk එකෙන් 60% වෙනකම් ඉඩ දෙනවා, Firefox 10% (සහ 10 GiB group limit එකක්), Safari tracking prevention on නම් user interaction නැතුව දවස් 7කට පස්සේ script එකෙන් ලියපු data delete කරනවා.
+- **Shift-reload service worker එක පනිනවා,** development වලට DevTools (Application → Service workers) “Update on reload” සහ “Skip waiting” දෙනවා.
 
 **උදාහරණය**
 
@@ -606,9 +606,9 @@ A shop assistant who keeps giving out last year’s price list because nobody br
 
 **How it works**
 
-- **Only a byte-different sw.js installs a new worker,:** and only the new worker replaces precached files.
-- **Fixes::** generate the precache list with revisions at build time (Workbox), so any changed file changes sw.js; or serve HTML network first.
-- **A worker that serves its own old HTML:** can trap users until the worker itself changes.
+- **Only a byte-different sw.js installs a new worker,** and only the new worker replaces precached files.
+- **Fixes:** generate the precache list with revisions at build time (Workbox), so any changed file changes sw.js; or serve HTML network first.
+- **A worker that serves its own old HTML** can trap users until the worker itself changes.
 
 **Example**
 
@@ -624,9 +624,9 @@ precacheAndRoute([{ url: "/index.html", revision: "383676" }, …]);
 
 **මෙය වැඩ කරන හැටි**
 
-- **අලුත් worker එකක් install කරන්නේ byte-different sw.js එකක් විතරයි,:** pre-cache කරපු files replace කරන්නේත් අලුත් worker එක විතරයි.
-- **විසඳුම්::** build කරද්දී revisions එක්ක precache list එක generate කරන්න (Workbox), එතකොට වෙනස් වුණු ඕනම file එකක් sw.js වෙනස් කරනවා; නැත්නම් HTML network first විදිහට දෙන්න.
-- **තමන්ගේම පරණ HTML දෙන worker එකකට:** worker එකම වෙනස් වෙනකම් users හිර කරන්න පුළුවන්.
+- **අලුත් worker එකක් install කරන්නේ byte-different sw.js එකක් විතරයි,** pre-cache කරපු files replace කරන්නේත් අලුත් worker එක විතරයි.
+- **විසඳුම්:** build කරද්දී revisions එක්ක precache list එක generate කරන්න (Workbox), එතකොට වෙනස් වුණු ඕනම file එකක් sw.js වෙනස් කරනවා; නැත්නම් HTML network first විදිහට දෙන්න.
+- **තමන්ගේම පරණ HTML දෙන worker එකකට** worker එකම වෙනස් වෙනකම් users හිර කරන්න පුළුවන්.
 
 **උදාහරණය**
 
@@ -678,8 +678,8 @@ Phone line එක වැටිලා, උදව්කාරයාගේ shelf �
 
 **How it works**
 
-- **If the promise given to respondWith() rejects,:** the request fails as a network error.
-- **The fix::** precache an offline.html and return it from a .catch() for navigations (step 6), or use Workbox’s offline fallback recipe.
+- **If the promise given to respondWith() rejects,** the request fails as a network error.
+- **The fix:** precache an offline.html and return it from a .catch() for navigations (step 6), or use Workbox’s offline fallback recipe.
 
 **Example**
 
@@ -695,8 +695,8 @@ event.respondWith(fetch(event.request).catch(() => caches.match("/offline.html")
 
 **මෙය වැඩ කරන හැටි**
 
-- **respondWith() එකට දුන්න promise එක reject වුණොත්,:** request එක network error එකක් විදිහට fail වෙනවා.
-- **විසඳුම::** offline.html එකක් pre-cache කරලා navigations වලට .catch() එකකින් ඒක return කරන්න (පියවර 6), නැත්නම් Workbox එකේ offline fallback recipe එක පාවිච්චි කරන්න.
+- **respondWith() එකට දුන්න promise එක reject වුණොත්,** request එක network error එකක් විදිහට fail වෙනවා.
+- **විසඳුම:** offline.html එකක් pre-cache කරලා navigations වලට .catch() එකකින් ඒක return කරන්න (පියවර 6), නැත්නම් Workbox එකේ offline fallback recipe එක පාවිච්චි කරන්න.
 
 **උදාහරණය**
 

@@ -33,7 +33,7 @@ function Block({ block }: { block: ExplanationBlock }) {
                 aria-hidden="true"
                 className="absolute top-[0.7em] left-0 size-1 rounded-full bg-graphite"
               />
-              {item.term && <span className="font-medium text-paper">{item.term}: </span>}
+              {item.term && <span className="font-medium text-paper">{item.term} </span>}
               {item.text}
             </li>
           ))}

@@ -125,6 +125,18 @@ describe.each(Object.values(modules))("module $id", (learningModule) => {
     }
   });
 
+  it.each(LOCALES)("ends no %s list heading in doubled punctuation", (locale) => {
+    for (const [stepId, step] of Object.entries(text.locales[locale].steps)) {
+      for (const { body, example } of Object.values(step.explanation)) {
+        for (const block of [...body, ...example]) {
+          if (block.type !== "list") continue;
+          for (const { term } of block.items)
+            expect(term ?? "", stepId).not.toMatch(/[.,:;?!]{2}$/);
+        }
+      }
+    }
+  });
+
   it("has a text in every language for every badge the scene shows", () => {
     const used = new Set<string>();
     for (const step of allSteps) {
