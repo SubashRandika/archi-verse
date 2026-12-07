@@ -42,9 +42,9 @@ A restaurant menu that lists every dish, what’s in it, and what it costs, so n
 
 **How it works**
 
-- **What it is:** (OpenAPI 3.1.1): “a standard, programming language-agnostic interface description for HTTP APIs”, readable by people and machines without the source code.
-- **The main parts::** info (title, version), servers, paths with one operation per method (operationId, parameters, requestBody, responses), components (reusable schemas, responses, parameters, security schemes) and security. YAML or JSON.
-- **Versions::** 2.0 was called Swagger; 3.0 renamed it OpenAPI; 3.1 aligned schemas with JSON Schema 2020-12; 3.2 (2025) adds streaming (“sequential”) media types, including Server-Sent Events, and a querystring parameter. Tools lag behind: check which versions yours support.
+- **What it is** (OpenAPI 3.1.1): “a standard, programming language-agnostic interface description for HTTP APIs”, readable by people and machines without the source code.
+- **The main parts:** info (title, version), servers, paths with one operation per method (operationId, parameters, requestBody, responses), components (reusable schemas, responses, parameters, security schemes) and security. YAML or JSON.
+- **Versions:** 2.0 was called Swagger; 3.0 renamed it OpenAPI; 3.1 aligned schemas with JSON Schema 2020-12; 3.2 (2025) adds streaming (“sequential”) media types, including Server-Sent Events, and a querystring parameter. Tools lag behind: check which versions yours support.
 
 **Example**
 
@@ -62,9 +62,9 @@ paths:
 
 **මෙය වැඩ කරන හැටි**
 
-- **මේ මොකක්ද:** (OpenAPI 3.1.1): “a standard, programming language-agnostic interface description for HTTP APIs”. Source code එක නැතුවම මිනිස්සුන්ටයි machines වලටයි කියවන්න පුළුවන්.
-- **ප්‍රධාන කොටස්::** info (title, version), servers, එක method එකකට එක operation එක බැගින් paths (operationId, parameters, requestBody, responses), components (ආයෙ ආයෙ පාවිච්චි කරන schemas, responses, parameters, security schemes) සහ security. YAML හරි JSON හරි.
-- **Versions::** 2.0 එකට කිව්වේ Swagger කියලා; 3.0 එකෙන් නම OpenAPI කළා; 3.1 එකෙන් schemas JSON Schema 2020-12 එක්ක එකට ගැළපුවා; 3.2 (2025) එකෙන් streaming (“sequential”) media types, Server-Sent Events එක්කම, සහ querystring parameter එකක් එකතු කළා. Tools පස්සෙන් එන්නේ: ඔයාගේ tools කොයි versions වලට support කරනවද බලන්න.
+- **මේ මොකක්ද** (OpenAPI 3.1.1): “a standard, programming language-agnostic interface description for HTTP APIs”. Source code එක නැතුවම මිනිස්සුන්ටයි machines වලටයි කියවන්න පුළුවන්.
+- **ප්‍රධාන කොටස්:** info (title, version), servers, එක method එකකට එක operation එක බැගින් paths (operationId, parameters, requestBody, responses), components (ආයෙ ආයෙ පාවිච්චි කරන schemas, responses, parameters, security schemes) සහ security. YAML හරි JSON හරි.
+- **Versions:** 2.0 එකට කිව්වේ Swagger කියලා; 3.0 එකෙන් නම OpenAPI කළා; 3.1 එකෙන් schemas JSON Schema 2020-12 එක්ක එකට ගැළපුවා; 3.2 (2025) එකෙන් streaming (“sequential”) media types, Server-Sent Events එක්කම, සහ querystring parameter එකක් එකතු කළා. Tools පස්සෙන් එන්නේ: ඔයාගේ tools කොයි versions වලට support කරනවද බලන්න.
 
 **උදාහරණය**
 
@@ -112,9 +112,9 @@ Dictionary එකක් වගේ: වචනයක් පැහැදිලි �
 
 **How it works**
 
-- **components/schemas:** holds reusable shapes; $ref: "#/components/schemas/Order" points to one. Change it in one place, and every operation that uses it changes.
-- **Schemas are JSON Schema 2020-12:** (from 3.1): type, required, enum, format, minimum, oneOf with a discriminator, and more.
-- **Two 3.0 → 3.1 changes that matter::** nullable: true becomes a type array (type: [string, "null"]), and a schema’s example becomes examples (a list).
+- **components/schemas** holds reusable shapes; $ref: "#/components/schemas/Order" points to one. Change it in one place, and every operation that uses it changes.
+- **Schemas are JSON Schema 2020-12** (from 3.1): type, required, enum, format, minimum, oneOf with a discriminator, and more.
+- **Two 3.0 → 3.1 changes that matter:** nullable: true becomes a type array (type: [string, "null"]), and a schema’s example becomes examples (a list).
 
 **Example**
 
@@ -132,9 +132,9 @@ Order:
 
 **මෙය වැඩ කරන හැටි**
 
-- **components/schemas:** එකේ ආයෙ ආයෙ පාවිච්චි කරන හැඩ තියෙනවා; $ref: "#/components/schemas/Order" එකෙන් එකකට point කරනවා. එක තැනක වෙනස් කළාම, ඒක පාවිච්චි කරන හැම operation එකක්ම වෙනස් වෙනවා.
-- **Schemas කියන්නේ JSON Schema 2020-12:** (3.1 ඉඳන්): type, required, enum, format, minimum, discriminator එකක් එක්ක oneOf, තව ගොඩක්.
-- **වැදගත් 3.0 → 3.1 වෙනස්කම් දෙකක්::** nullable: true වෙනුවට type array එකක් (type: [string, "null"]), schema එකක example වෙනුවට examples (list එකක්).
+- **components/schemas** එකේ ආයෙ ආයෙ පාවිච්චි කරන හැඩ තියෙනවා; $ref: "#/components/schemas/Order" එකෙන් එකකට point කරනවා. එක තැනක වෙනස් කළාම, ඒක පාවිච්චි කරන හැම operation එකක්ම වෙනස් වෙනවා.
+- **Schemas කියන්නේ JSON Schema 2020-12** (3.1 ඉඳන්): type, required, enum, format, minimum, discriminator එකක් එක්ක oneOf, තව ගොඩක්.
+- **වැදගත් 3.0 → 3.1 වෙනස්කම් දෙකක්:** nullable: true වෙනුවට type array එකක් (type: [string, "null"]), schema එකක example වෙනුවට examples (list එකක්).
 
 **උදාහරණය**
 
@@ -182,9 +182,9 @@ Cookbook එකෙන්ම කෙලින්ම print කරපු recipe card
 
 **How it works**
 
-- **Renderers:** read the document and draw reference docs: Swagger UI, ReDoc and others. Many frameworks serve them for you (FastAPI serves both, at /docs and /redoc).
-- **“Try it”:** sends real requests from the browser, so the docs page needs CORS and auth set up like any other client.
-- **What it can’t fix::** the docs can’t drift from the file, but the file can drift from the code (chapter 3).
+- **Renderers** read the document and draw reference docs: Swagger UI, ReDoc and others. Many frameworks serve them for you (FastAPI serves both, at /docs and /redoc).
+- **“Try it”** sends real requests from the browser, so the docs page needs CORS and auth set up like any other client.
+- **What it can’t fix:** the docs can’t drift from the file, but the file can drift from the code (chapter 3).
 
 **Example**
 
@@ -196,9 +196,9 @@ openapi.yaml ──► Swagger UI / ReDoc ──► https://api.shop.example/doc
 
 **මෙය වැඩ කරන හැටි**
 
-- **Renderers:** document එක කියවලා reference docs අඳිනවා: Swagger UI, ReDoc, තව ඒවා. ගොඩක් frameworks ඔයා වෙනුවෙන් ඒවා serve කරනවා (FastAPI දෙකම serve කරනවා, /docs සහ /redoc වල).
-- **“Try it”:** browser එකේ ඉඳන් ඇත්ත requests යවනවා, ඒ නිසා docs page එකටත් අනිත් ඕනම client කෙනෙක්ට වගේ CORS සහ auth හදන්න ඕනේ.
-- **ඒකට හදන්න බැරි දේ::** docs file එකෙන් ඈත් වෙන්න බැහැ, ඒත් file එක code එකෙන් ඈත් වෙන්න පුළුවන් (පරිච්ඡේදය 3).
+- **Renderers** document එක කියවලා reference docs අඳිනවා: Swagger UI, ReDoc, තව ඒවා. ගොඩක් frameworks ඔයා වෙනුවෙන් ඒවා serve කරනවා (FastAPI දෙකම serve කරනවා, /docs සහ /redoc වල).
+- **“Try it”** browser එකේ ඉඳන් ඇත්ත requests යවනවා, ඒ නිසා docs page එකටත් අනිත් ඕනම client කෙනෙක්ට වගේ CORS සහ auth හදන්න ඕනේ.
+- **ඒකට හදන්න බැරි දේ:** docs file එකෙන් ඈත් වෙන්න බැහැ, ඒත් file එක code එකෙන් ඈත් වෙන්න පුළුවන් (පරිච්ඡේදය 3).
 
 **උදාහරණය**
 
@@ -242,9 +242,9 @@ Type කරන ගමන්ම වැරදි වචනයක් යටින�
 
 **How it works**
 
-- **Generate, don’t hand-write::** openapi-typescript turns a 3.0 or 3.1 document into TypeScript types with no runtime code; openapi-fetch (about 6 kB) is a fetch client typed by them. Full SDK generators (OpenAPI Generator, Orval, and others) also write the calls.
-- **A change in the file becomes a compile error:** in every place that reads the old field, in the pull request that changes it.
-- **Types only check at build time::** the server can still send something else. Read tolerantly (API Versioning) and test the real API (step 8).
+- **Generate, don’t hand-write:** openapi-typescript turns a 3.0 or 3.1 document into TypeScript types with no runtime code; openapi-fetch (about 6 kB) is a fetch client typed by them. Full SDK generators (OpenAPI Generator, Orval, and others) also write the calls.
+- **A change in the file becomes a compile error** in every place that reads the old field, in the pull request that changes it.
+- **Types only check at build time:** the server can still send something else. Read tolerantly (API Versioning) and test the real API (step 8).
 
 **Example**
 
@@ -259,9 +259,9 @@ data.total   // ✗ after the rename: Property 'total' does not exist
 
 **මෙය වැඩ කරන හැටි**
 
-- **අතින් ලියන්නේ නැතුව generate කරන්න::** openapi-typescript එකෙන් 3.0 හරි 3.1 හරි document එකක් runtime code නැති TypeScript types බවට හරවනවා; openapi-fetch (6 kB විතර) කියන්නේ ඒ types වලින් type කරපු fetch client එකක්. සම්පූර්ණ SDK generators (OpenAPI Generator, Orval, තව ඒවා) calls පවා ලියනවා.
-- **File එකේ වෙනසක් compile error එකක් වෙනවා:** පරණ field එක කියවන හැම තැනකම, ඒක වෙනස් කරන pull request එකේමයි.
-- **Types check කරන්නේ build time එකේ විතරයි::** server එකට තාමත් වෙන දෙයක් එවන්න පුළුවන්. ඉවසීමෙන් කියවන්න (API Versioning), ඇත්ත API එක test කරන්න (step 8).
+- **අතින් ලියන්නේ නැතුව generate කරන්න:** openapi-typescript එකෙන් 3.0 හරි 3.1 හරි document එකක් runtime code නැති TypeScript types බවට හරවනවා; openapi-fetch (6 kB විතර) කියන්නේ ඒ types වලින් type කරපු fetch client එකක්. සම්පූර්ණ SDK generators (OpenAPI Generator, Orval, තව ඒවා) calls පවා ලියනවා.
+- **File එකේ වෙනසක් compile error එකක් වෙනවා** පරණ field එක කියවන හැම තැනකම, ඒක වෙනස් කරන pull request එකේමයි.
+- **Types check කරන්නේ build time එකේ විතරයි:** server එකට තාමත් වෙන දෙයක් එවන්න පුළුවන්. ඉවසීමෙන් කියවන්න (API Versioning), ඇත්ත API එක test කරන්න (step 8).
 
 **උදාහරණය**
 
@@ -306,9 +306,9 @@ A cardboard model of a house: you can try the rooms before the builders start.
 
 **How it works**
 
-- **A mock server:** answers from the document: its examples, or data generated from the schemas. Prism does both (prism mock openapi.yaml), and can also run as a validation proxy in front of the real API.
-- **Front end and back end work in parallel:** against the agreed file, and the front end’s tests can use the same examples (for instance in a Mock Service Worker handler).
-- **Limits::** a mock knows the shape, not the behaviour: no business rules, no state, and only the cases the examples show (scenario “Mocks only show the happy path”).
+- **A mock server** answers from the document: its examples, or data generated from the schemas. Prism does both (prism mock openapi.yaml), and can also run as a validation proxy in front of the real API.
+- **Front end and back end work in parallel** against the agreed file, and the front end’s tests can use the same examples (for instance in a Mock Service Worker handler).
+- **Limits:** a mock knows the shape, not the behaviour: no business rules, no state, and only the cases the examples show (scenario “Mocks only show the happy path”).
 
 **Example**
 
@@ -321,9 +321,9 @@ GET http://127.0.0.1:4010/orders/1042 → 200 (the example from components/examp
 
 **මෙය වැඩ කරන හැටි**
 
-- **Mock server එකක්:** document එකෙන් උත්තර දෙනවා: ඒකේ examples, නැත්නම් schemas වලින් generate කරපු data. Prism දෙකම කරනවා (prism mock openapi.yaml), ඇත්ත API එක ඉස්සරහා validation proxy එකක් විදිහටත් run කරන්න පුළුවන්.
-- **Front end එකයි back end එකයි එකටම වැඩ කරනවා:** එකඟ වුණු file එකට අනුව, front end එකේ tests වලටත් එම examples පාවිච්චි කරන්න පුළුවන් (උදාහරණයක් විදිහට Mock Service Worker handler එකක).
-- **සීමා::** mock එක දන්නේ හැඩය, හැසිරීම නෙවෙයි: business rules නැහැ, state නැහැ, examples පෙන්නන cases විතරයි (scenario “Mocks පෙන්නන්නේ හොඳ පැත්ත විතරයි”).
+- **Mock server එකක්** document එකෙන් උත්තර දෙනවා: ඒකේ examples, නැත්නම් schemas වලින් generate කරපු data. Prism දෙකම කරනවා (prism mock openapi.yaml), ඇත්ත API එක ඉස්සරහා validation proxy එකක් විදිහටත් run කරන්න පුළුවන්.
+- **Front end එකයි back end එකයි එකටම වැඩ කරනවා** එකඟ වුණු file එකට අනුව, front end එකේ tests වලටත් එම examples පාවිච්චි කරන්න පුළුවන් (උදාහරණයක් විදිහට Mock Service Worker handler එකක).
+- **සීමා:** mock එක දන්නේ හැඩය, හැසිරීම නෙවෙයි: business rules නැහැ, state නැහැ, examples පෙන්නන cases විතරයි (scenario “Mocks පෙන්නන්නේ හොඳ පැත්ත විතරයි”).
 
 **උදාහරණය**
 
@@ -366,9 +366,9 @@ A ticket inspector who checks your ticket before you board, not halfway through 
 
 **How it works**
 
-- **Many gateways and frameworks import an OpenAPI document:** and validate requests against it (path, query, headers, body), answering 400 or 422 before your code runs.
-- **One source of rules::** the same enum, required and maxLength drive the docs, the types and this check, so they can’t disagree.
-- **Responses too, in tests::** validating responses in production costs time on every call; most teams check them in contract tests instead (step 8).
+- **Many gateways and frameworks import an OpenAPI document** and validate requests against it (path, query, headers, body), answering 400 or 422 before your code runs.
+- **One source of rules:** the same enum, required and maxLength drive the docs, the types and this check, so they can’t disagree.
+- **Responses too, in tests:** validating responses in production costs time on every call; most teams check them in contract tests instead (step 8).
 
 **Example**
 
@@ -389,9 +389,9 @@ Content-Type: application/problem+json
 
 **මෙය වැඩ කරන හැටි**
 
-- **ගොඩක් gateways සහ frameworks OpenAPI document එකක් import කරලා:** requests ඒකට එරෙහිව validate කරනවා (path, query, headers, body), ඔයාගේ code එක run වෙන්න කලින් 400 හරි 422 හරි උත්තර දෙනවා.
-- **නීති වලට එකම source එකක්::** docs, types, මේ check එක කියන තුනටම එකම enum, required, maxLength, ඒ නිසා ඒවා එකිනෙකට වෙනස් වෙන්න බැහැ.
-- **Responses කරන්නේ tests වල::** production එකේ responses validate කරන එක හැම call එකකටම කාලය ගන්නවා; ගොඩක් teams ඒවා contract tests වල check කරනවා (step 8).
+- **ගොඩක් gateways සහ frameworks OpenAPI document එකක් import කරලා** requests ඒකට එරෙහිව validate කරනවා (path, query, headers, body), ඔයාගේ code එක run වෙන්න කලින් 400 හරි 422 හරි උත්තර දෙනවා.
+- **නීති වලට එකම source එකක්:** docs, types, මේ check එක කියන තුනටම එකම enum, required, maxLength, ඒ නිසා ඒවා එකිනෙකට වෙනස් වෙන්න බැහැ.
+- **Responses කරන්නේ tests වල:** production එකේ responses validate කරන එක හැම call එකකටම කාලය ගන්නවා; ගොඩක් teams ඒවා contract tests වල check කරනවා (step 8).
 
 **උදාහරණය**
 
@@ -444,9 +444,9 @@ List එක හදන්න විදි දෙකක් තියෙනවා. 
 
 **How it works**
 
-- **Design-first::** write and review the document first (in a pull request), lint it for your style rules (Spectral rulesets), then generate mocks and types so teams start in parallel. Risk: the code drifts from the file unless something checks it (step 8).
-- **Code-first::** the framework generates the document from routes and types (FastAPI, NestJS, springdoc and others). It always matches the routes, but the API’s design is only reviewed after it’s built, and details (examples, error responses) are easy to leave out.
-- **Many teams mix them::** design new endpoints first, then generate and diff.
+- **Design-first:** write and review the document first (in a pull request), lint it for your style rules (Spectral rulesets), then generate mocks and types so teams start in parallel. Risk: the code drifts from the file unless something checks it (step 8).
+- **Code-first:** the framework generates the document from routes and types (FastAPI, NestJS, springdoc and others). It always matches the routes, but the API’s design is only reviewed after it’s built, and details (examples, error responses) are easy to leave out.
+- **Many teams mix them:** design new endpoints first, then generate and diff.
 
 **Example**
 
@@ -459,9 +459,9 @@ code-first:    code ──generate──► openapi.yaml ──► docs, types
 
 **මෙය වැඩ කරන හැටි**
 
-- **Design-first::** මුලින්ම document එක ලියලා review කරනවා (pull request එකක), ඔයාගේ style rules වලට lint කරනවා (Spectral rulesets), ඊට පස්සේ mocks සහ types generate කරනවා, teams එකටම පටන් ගන්න. අවදානම: මොකක් හරි check කරන්නේ නැත්නම් code එක file එකෙන් ඈත් වෙනවා (step 8).
-- **Code-first::** framework එක routes සහ types වලින් document එක generate කරනවා (FastAPI, NestJS, springdoc, තව ඒවා). ඒක හැමවෙලේම routes වලට ගැළපෙනවා, ඒත් API එකේ design එක review කරන්නේ හැදුවට පස්සේ, details (examples, error responses) අතඇරෙන්න ලේසියි.
-- **ගොඩක් teams දෙකම මිශ්‍ර කරනවා::** අලුත් endpoints මුලින් design කරනවා, ඊට පස්සේ generate කරලා diff කරනවා.
+- **Design-first:** මුලින්ම document එක ලියලා review කරනවා (pull request එකක), ඔයාගේ style rules වලට lint කරනවා (Spectral rulesets), ඊට පස්සේ mocks සහ types generate කරනවා, teams එකටම පටන් ගන්න. අවදානම: මොකක් හරි check කරන්නේ නැත්නම් code එක file එකෙන් ඈත් වෙනවා (step 8).
+- **Code-first:** framework එක routes සහ types වලින් document එක generate කරනවා (FastAPI, NestJS, springdoc, තව ඒවා). ඒක හැමවෙලේම routes වලට ගැළපෙනවා, ඒත් API එකේ design එක review කරන්නේ හැදුවට පස්සේ, details (examples, error responses) අතඇරෙන්න ලේසියි.
+- **ගොඩක් teams දෙකම මිශ්‍ර කරනවා:** අලුත් endpoints මුලින් design කරනවා, ඊට පස්සේ generate කරලා diff කරනවා.
 
 **උදාහරණය**
 
@@ -504,9 +504,9 @@ A safety inspector who checks the building matches the plan before anyone moves 
 
 **How it works**
 
-- **Contract tests:** check the real API against the document. Schemathesis generates requests from the schemas (including odd values) and checks each answer; Prism’s validation proxy checks real traffic.
-- **Breaking-change diff::** oasdiff compares the document in a pull request with main (oasdiff breaking) and can fail the build; oasdiff changelog lists every change for the release notes. What counts as breaking is the list from API Versioning.
-- **Together:** they keep the file, the code and the clients in step.
+- **Contract tests** check the real API against the document. Schemathesis generates requests from the schemas (including odd values) and checks each answer; Prism’s validation proxy checks real traffic.
+- **Breaking-change diff:** oasdiff compares the document in a pull request with main (oasdiff breaking) and can fail the build; oasdiff changelog lists every change for the release notes. What counts as breaking is the list from API Versioning.
+- **Together** they keep the file, the code and the clients in step.
 
 **Example**
 
@@ -520,9 +520,9 @@ error  [response-property-removed] GET /orders/{orderId}
 
 **මෙය වැඩ කරන හැටි**
 
-- **Contract tests:** ඇත්ත API එක document එකත් එක්ක check කරනවා. Schemathesis schemas වලින් requests generate කරලා (අමුතු values එක්කම) හැම උත්තරයක්ම check කරනවා; Prism ගේ validation proxy එක ඇත්ත traffic check කරනවා.
-- **Breaking-change diff::** oasdiff pull request එකේ document එක main එකත් එක්ක සසඳලා (oasdiff breaking) build එක fail කරන්න පුළුවන්; oasdiff changelog release notes වලට හැම වෙනසක්ම list කරනවා. Breaking කියන්නේ මොනවද කියන එක API Versioning එකේ list එක.
-- **එකට:** ඒවා file එක, code එක, clients තුනම එකට ගැළපෙන්න තියාගන්නවා.
+- **Contract tests** ඇත්ත API එක document එකත් එක්ක check කරනවා. Schemathesis schemas වලින් requests generate කරලා (අමුතු values එක්කම) හැම උත්තරයක්ම check කරනවා; Prism ගේ validation proxy එක ඇත්ත traffic check කරනවා.
+- **Breaking-change diff:** oasdiff pull request එකේ document එක main එකත් එක්ක සසඳලා (oasdiff breaking) build එක fail කරන්න පුළුවන්; oasdiff changelog release notes වලට හැම වෙනසක්ම list කරනවා. Breaking කියන්නේ මොනවද කියන එක API Versioning එකේ list එක.
+- **එකට** ඒවා file එක, code එක, clients තුනම එකට ගැළපෙන්න තියාගන්නවා.
 
 **උදාහරණය**
 
@@ -574,8 +574,8 @@ Practising a song only with the easy verse, then freezing on stage when the hard
 
 **How it works**
 
-- **An example is one point:** among all the values the schema allows. The schema said type: [string, "null"]; generated types make that string | null, and the compiler would have flagged note.trim() if the app had used them.
-- **The fix::** add examples for empty and null cases, or let the mock generate data from the schema (Prism’s dynamic mode).
+- **An example is one point** among all the values the schema allows. The schema said type: [string, "null"]; generated types make that string | null, and the compiler would have flagged note.trim() if the app had used them.
+- **The fix:** add examples for empty and null cases, or let the mock generate data from the schema (Prism’s dynamic mode).
 
 **Example**
 
@@ -591,8 +591,8 @@ order.note.trim()   // TypeError: Cannot read properties of null
 
 **මෙය වැඩ කරන හැටි**
 
-- **Example එකක් කියන්නේ එක point එකක් විතරයි:** schema එක ඉඩ දෙන හැම value එකක් අතරින්ම. Schema එක කිව්වේ type: [string, "null"]; generate කරපු types ඒක string | null කරනවා, app එක ඒවා පාවිච්චි කළා නම් compiler එක note.trim() ගැන කියනවා.
-- **විසඳුම::** හිස් සහ null cases වලටත් examples දාන්න, නැත්නම් mock එකට schema එකෙන් data generate කරන්න දෙන්න (Prism ගේ dynamic mode).
+- **Example එකක් කියන්නේ එක point එකක් විතරයි** schema එක ඉඩ දෙන හැම value එකක් අතරින්ම. Schema එක කිව්වේ type: [string, "null"]; generate කරපු types ඒක string | null කරනවා, app එක ඒවා පාවිච්චි කළා නම් compiler එක note.trim() ගැන කියනවා.
+- **විසඳුම:** හිස් සහ null cases වලටත් examples දාන්න, නැත්නම් mock එකට schema එකෙන් data generate කරන්න දෙන්න (Prism ගේ dynamic mode).
 
 **උදාහරණය**
 
@@ -644,8 +644,8 @@ A shop moves to a new street but keeps the old address on its website: customers
 
 **How it works**
 
-- **Design-first without checks:** lets the code drift. Nothing fails: the build is green, the docs look fine, and only users notice.
-- **Generated types don’t help here::** they come from the file, and the file is now wrong, so the compiler trusts the wrong shape.
+- **Design-first without checks** lets the code drift. Nothing fails: the build is green, the docs look fine, and only users notice.
+- **Generated types don’t help here:** they come from the file, and the file is now wrong, so the compiler trusts the wrong shape.
 
 **Example**
 
@@ -659,8 +659,8 @@ Shop web app:         formatMoney(order.total) → $NaN
 
 **මෙය වැඩ කරන හැටි**
 
-- **Checks නැති design-first:** එකෙන් code එක ඈත් වෙන්න ඉඩ දෙනවා. මුකුත් fail වෙන්නේ නැහැ: build එක කොළ පාටයි, docs හොඳට පේනවා, users ලා විතරයි දකින්නේ.
-- **Generate කරපු types මෙතනදී උදව් කරන්නේ නැහැ::** ඒවා එන්නේ file එකෙන්, දැන් file එක වැරදියි, ඒ නිසා compiler එක වැරදි හැඩය විශ්වාස කරනවා.
+- **Checks නැති design-first** එකෙන් code එක ඈත් වෙන්න ඉඩ දෙනවා. මුකුත් fail වෙන්නේ නැහැ: build එක කොළ පාටයි, docs හොඳට පේනවා, users ලා විතරයි දකින්නේ.
+- **Generate කරපු types මෙතනදී උදව් කරන්නේ නැහැ:** ඒවා එන්නේ file එකෙන්, දැන් file එක වැරදියි, ඒ නිසා compiler එක වැරදි හැඩය විශ්වාස කරනවා.
 
 **උදාහරණය**
 
@@ -704,8 +704,8 @@ Restaurant එක open කරන්න කලින් menu එක කුස්�
 
 **How it works**
 
-- **Checking responses against the document in CI:** (step 8) turns drift into a failing build.
-- **Code-first avoids this kind of drift,:** but not the breaking change itself: the diff check still has to block it.
+- **Checking responses against the document in CI** (step 8) turns drift into a failing build.
+- **Code-first avoids this kind of drift,** but not the breaking change itself: the diff check still has to block it.
 
 **Example**
 
@@ -720,8 +720,8 @@ build blocked
 
 **මෙය වැඩ කරන හැටි**
 
-- **CI එකේ responses document එකත් එක්ක check කරන එක:** (step 8) ඈත් වීම fail වෙන build එකක් බවට හරවනවා.
-- **Code-first මේ වගේ ඈත් වීම වළක්වනවා,:** ඒත් breaking change එක නෙවෙයි: ඒක නවත්තන්න තාමත් diff check එක ඕනේ.
+- **CI එකේ responses document එකත් එක්ක check කරන එක** (step 8) ඈත් වීම fail වෙන build එකක් බවට හරවනවා.
+- **Code-first මේ වගේ ඈත් වීම වළක්වනවා,** ඒත් breaking change එක නෙවෙයි: ඒක නවත්තන්න තාමත් diff check එක ඕනේ.
 
 **උදාහරණය**
 

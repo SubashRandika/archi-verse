@@ -42,9 +42,9 @@ A fridge that won’t open until someone has phoned the dairy to ask if the milk
 
 **How it works**
 
-- **With only max-age,:** a stale copy must be revalidated before it’s used (HTTP Cache-Control, step 3). The visitor who arrives first after expiry pays the whole round trip plus the server’s time.
-- **A 304 saves bytes, not time::** the body doesn’t travel, but the wait is the same.
-- **Who pays::** on a busy site, a few visitors in every max-age period; on a quiet one, almost every visitor.
+- **With only max-age,** a stale copy must be revalidated before it’s used (HTTP Cache-Control, step 3). The visitor who arrives first after expiry pays the whole round trip plus the server’s time.
+- **A 304 saves bytes, not time:** the body doesn’t travel, but the wait is the same.
+- **Who pays:** on a busy site, a few visitors in every max-age period; on a quiet one, almost every visitor.
 
 **Example**
 
@@ -58,9 +58,9 @@ _Waiting for a 304_
 
 **මෙය වැඩ කරන හැටි**
 
-- **max-age විතරක් තියෙද්දී,:** stale copy එකක් පාවිච්චි කරන්න කලින් revalidate කරන්න ඕනේ (HTTP Cache-Control, පියවර 3). Expire වුණාට පස්සේ මුලින්ම එන visitor මුළු round trip එකටයි server එකේ කාලෙටයි ගෙවනවා.
-- **304 එකක් ඉතුරු කරන්නේ bytes, කාලය නෙවෙයි::** body එක යන්නේ නැහැ, හැබැයි බලන් ඉන්න කාලය එකයි.
-- **ගෙවන්නේ කවුද::** busy site එකක, හැම max-age කාලයකම visitors කිහිප දෙනෙක්; quiet site එකක, හැම visitor කෙනෙක්ම වගේ.
+- **max-age විතරක් තියෙද්දී,** stale copy එකක් පාවිච්චි කරන්න කලින් revalidate කරන්න ඕනේ (HTTP Cache-Control, පියවර 3). Expire වුණාට පස්සේ මුලින්ම එන visitor මුළු round trip එකටයි server එකේ කාලෙටයි ගෙවනවා.
+- **304 එකක් ඉතුරු කරන්නේ bytes, කාලය නෙවෙයි:** body එක යන්නේ නැහැ, හැබැයි බලන් ඉන්න කාලය එකයි.
+- **ගෙවන්නේ කවුද:** busy site එකක, හැම max-age කාලයකම visitors කිහිප දෙනෙක්; quiet site එකක, හැම visitor කෙනෙක්ම වගේ.
 
 **උදාහරණය**
 
@@ -104,10 +104,10 @@ Reading yesterday’s newspaper over breakfast while today’s is being delivere
 
 **How it works**
 
-- **stale-while-revalidate=N:** (RFC 5861) lets a cache serve a stale response for up to N seconds after it expires, provided it revalidates it in the background, without blocking.
-- **In the browser, the refresh is for next time::** the response the page gets is the stale one; the background request only updates the stored copy (web.dev). The page doesn’t learn about 35.00 until its next request.
-- **The budget::** max-age plus stale-while-revalidate is the longest a visitor may see an old copy: here 6 minutes.
-- **Support::** Chrome 75, Firefox 68, Safari 14 (MDN). Browsers that don’t support it ignore it and fall back to max-age. RFC 5861 is Informational, not a standard, but it’s widely implemented.
+- **stale-while-revalidate=N** (RFC 5861) lets a cache serve a stale response for up to N seconds after it expires, provided it revalidates it in the background, without blocking.
+- **In the browser, the refresh is for next time:** the response the page gets is the stale one; the background request only updates the stored copy (web.dev). The page doesn’t learn about 35.00 until its next request.
+- **The budget:** max-age plus stale-while-revalidate is the longest a visitor may see an old copy: here 6 minutes.
+- **Support:** Chrome 75, Firefox 68, Safari 14 (MDN). Browsers that don’t support it ignore it and fall back to max-age. RFC 5861 is Informational, not a standard, but it’s widely implemented.
 
 **Example**
 
@@ -130,10 +130,10 @@ _What happens 70 s later_
 
 **මෙය වැඩ කරන හැටි**
 
-- **stale-while-revalidate=N:** (RFC 5861) cache එකකට stale response එකක් expire වුණාට පස්සේ තත්පර N ක් වෙනකම් දෙන්න ඉඩ දෙනවා, block නොකර background එකේ revalidate කරනවා නම්.
-- **Browser එකේ, refresh එක ඊළඟ පාරට::** page එකට ලැබෙන response එක stale එක; background request එක update කරන්නේ තියාගත්තු copy එක විතරයි (web.dev). Page එක 35.00 ගැන දැනගන්නේ ඒකේ ඊළඟ request එකේදී.
-- **Budget එක::** max-age සහ stale-while-revalidate එකතුව තමයි visitor කෙනෙකුට පරණ copy එකක් පේන්න පුළුවන් උපරිම කාලය: මෙතන විනාඩි 6යි.
-- **Support::** Chrome 75, Firefox 68, Safari 14 (MDN). Support නැති browsers ඒක නොසලකා max-age එකට වැටෙනවා. RFC 5861 Informational එකක්, standard එකක් නෙවෙයි, හැබැයි ගොඩක් තැන් වල implement කරලා තියෙනවා.
+- **stale-while-revalidate=N** (RFC 5861) cache එකකට stale response එකක් expire වුණාට පස්සේ තත්පර N ක් වෙනකම් දෙන්න ඉඩ දෙනවා, block නොකර background එකේ revalidate කරනවා නම්.
+- **Browser එකේ, refresh එක ඊළඟ පාරට:** page එකට ලැබෙන response එක stale එක; background request එක update කරන්නේ තියාගත්තු copy එක විතරයි (web.dev). Page එක 35.00 ගැන දැනගන්නේ ඒකේ ඊළඟ request එකේදී.
+- **Budget එක:** max-age සහ stale-while-revalidate එකතුව තමයි visitor කෙනෙකුට පරණ copy එකක් පේන්න පුළුවන් උපරිම කාලය: මෙතන විනාඩි 6යි.
+- **Support:** Chrome 75, Firefox 68, Safari 14 (MDN). Support නැති browsers ඒක නොසලකා max-age එකට වැටෙනවා. RFC 5861 Informational එකක්, standard එකක් නෙවෙයි, හැබැයි ගොඩක් තැන් වල implement කරලා තියෙනවා.
 
 **උදාහරණය**
 
@@ -186,9 +186,9 @@ Yesterday’s newspaper is fine with breakfast; last week’s isn’t.
 
 **How it works**
 
-- **After max-age + stale-while-revalidate,:** the copy is “truly stale” (RFC 5861): the next request blocks and is handled normally.
-- **The window and the traffic decide who waits.:** A background refresh only happens when a request arrives inside the window. On a quiet page, many visits fall outside it; a longer window helps them, at the cost of older content.
-- **Choose both numbers together::** RFC 5861’s example is that with both set to 600, the server must accept a copy up to 20 minutes old.
+- **After max-age + stale-while-revalidate,** the copy is “truly stale” (RFC 5861): the next request blocks and is handled normally.
+- **The window and the traffic decide who waits.** A background refresh only happens when a request arrives inside the window. On a quiet page, many visits fall outside it; a longer window helps them, at the cost of older content.
+- **Choose both numbers together:** RFC 5861’s example is that with both set to 600, the server must accept a copy up to 20 minutes old.
 
 **Example**
 
@@ -204,9 +204,9 @@ Cache-Control: max-age=60, stale-while-revalidate=300
 
 **මෙය වැඩ කරන හැටි**
 
-- **max-age + stale-while-revalidate වලින් පස්සේ,:** copy එක “ඇත්තටම stale” (RFC 5861): ඊළඟ request එක block වෙලා සාමාන්‍ය විදිහට handle වෙනවා.
-- **කවුද බලන් ඉන්නේ කියලා තීරණය කරන්නේ window එකයි traffic එකයි.:** Background refresh එකක් වෙන්නේ window එක ඇතුළේ request එකක් ආවොත් විතරයි. Quiet page එකක, ගොඩක් visits ඒකෙන් පිට වැටෙනවා; දිගු window එකක් ඒ අයට උදව් වෙනවා, පරණ content වල වියදමට.
-- **Numbers දෙකම එකට තෝරන්න::** RFC 5861 එකේ උදාහරණය, දෙකම 600 නම්, server එකට විනාඩි 20ක් පරණ copy එකක් භාර ගන්න වෙනවා.
+- **max-age + stale-while-revalidate වලින් පස්සේ,** copy එක “ඇත්තටම stale” (RFC 5861): ඊළඟ request එක block වෙලා සාමාන්‍ය විදිහට handle වෙනවා.
+- **කවුද බලන් ඉන්නේ කියලා තීරණය කරන්නේ window එකයි traffic එකයි.** Background refresh එකක් වෙන්නේ window එක ඇතුළේ request එකක් ආවොත් විතරයි. Quiet page එකක, ගොඩක් visits ඒකෙන් පිට වැටෙනවා; දිගු window එකක් ඒ අයට උදව් වෙනවා, පරණ content වල වියදමට.
+- **Numbers දෙකම එකට තෝරන්න:** RFC 5861 එකේ උදාහරණය, දෙකම 600 නම්, server එකට විනාඩි 20ක් පරණ copy එකක් භාර ගන්න වෙනවා.
 
 **උදාහරණය**
 
@@ -254,10 +254,10 @@ Kiosk එකේ catalogue copy එක දැන් පරණයි. පෝලි
 
 **How it works**
 
-- **At a CDN the gain multiplies::** every shopper inside the window gets an instant answer, and one revalidation refreshes the copy for all of them.
-- **Asynchronous at the edge::** Cloudflare, for example, serves the first request after expiry stale with status UPDATING, keeps doing so until the origin answers, then serves HIT.
-- **Use max-age with stale-while-revalidate, not s-maxage::** s-maxage forbids shared caches from serving stale (scenario “s-maxage turns it off”). For a longer lifetime at the edge than in browsers, set it in the CDN’s own settings.
-- **The window doesn’t change correctness, only who waits::** content may be up to max-age + stale-while-revalidate old either way.
+- **At a CDN the gain multiplies:** every shopper inside the window gets an instant answer, and one revalidation refreshes the copy for all of them.
+- **Asynchronous at the edge:** Cloudflare, for example, serves the first request after expiry stale with status UPDATING, keeps doing so until the origin answers, then serves HIT.
+- **Use max-age with stale-while-revalidate, not s-maxage:** s-maxage forbids shared caches from serving stale (scenario “s-maxage turns it off”). For a longer lifetime at the edge than in browsers, set it in the CDN’s own settings.
+- **The window doesn’t change correctness, only who waits:** content may be up to max-age + stale-while-revalidate old either way.
 
 **Example**
 
@@ -274,10 +274,10 @@ CDN copy: Cache-Control: max-age=60, stale-while-revalidate=300
 
 **මෙය වැඩ කරන හැටි**
 
-- **CDN එකකදී වාසිය ගුණ වෙනවා::** window එක ඇතුළේ හැම shopper කෙනෙකුටම එතනම උත්තරයක් ලැබෙනවා, එක revalidation එකක් ඒ හැමෝටම copy එක refresh කරනවා.
-- **Edge එකේ asynchronous::** උදාහරණයක් විදිහට Cloudflare expire වුණාට පස්සේ එන පළවෙනි request එකට UPDATING status එකත් එක්ක stale දෙනවා, origin එක උත්තර දෙනකම් ඒ විදිහටම කරනවා, ඊට පස්සේ HIT දෙනවා.
-- **s-maxage නෙවෙයි, stale-while-revalidate එක්ක max-age පාවිච්චි කරන්න::** s-maxage shared caches වලට stale දෙන එක තහනම් කරනවා (scenario “s-maxage ඒක නවත්තනවා”). Browsers වලට වඩා edge එකේ දිගු කාලයක් ඕනේ නම්, ඒක CDN එකේම settings වල දාන්න.
-- **Window එක වෙනස් කරන්නේ කවුද බලන් ඉන්නේ කියන එක විතරයි, නිවැරදිභාවය නෙවෙයි::** කොහොම වුණත් content max-age + stale-while-revalidate වෙනකම් පරණ වෙන්න පුළුවන්.
+- **CDN එකකදී වාසිය ගුණ වෙනවා:** window එක ඇතුළේ හැම shopper කෙනෙකුටම එතනම උත්තරයක් ලැබෙනවා, එක revalidation එකක් ඒ හැමෝටම copy එක refresh කරනවා.
+- **Edge එකේ asynchronous:** උදාහරණයක් විදිහට Cloudflare expire වුණාට පස්සේ එන පළවෙනි request එකට UPDATING status එකත් එක්ක stale දෙනවා, origin එක උත්තර දෙනකම් ඒ විදිහටම කරනවා, ඊට පස්සේ HIT දෙනවා.
+- **s-maxage නෙවෙයි, stale-while-revalidate එක්ක max-age පාවිච්චි කරන්න:** s-maxage shared caches වලට stale දෙන එක තහනම් කරනවා (scenario “s-maxage ඒක නවත්තනවා”). Browsers වලට වඩා edge එකේ දිගු කාලයක් ඕනේ නම්, ඒක CDN එකේම settings වල දාන්න.
+- **Window එක වෙනස් කරන්නේ කවුද බලන් ඉන්නේ කියන එක විතරයි, නිවැරදිභාවය නෙවෙයි:** කොහොම වුණත් content max-age + stale-while-revalidate වෙනකම් පරණ වෙන්න පුළුවන්.
 
 **උදාහරණය**
 
@@ -324,10 +324,10 @@ The radio replays yesterday’s weather forecast when the weather station is off
 
 **How it works**
 
-- **stale-if-error=N:** (RFC 5861): when revalidation meets an error, the cache may serve the stale copy for up to N seconds after it expired. Errors here are 500, 502, 503 and 504 (and a server it can’t reach); a 404 is a real answer and replaces the copy.
-- **After N,:** the error goes through. Here: up to 60 + 3600 seconds after the copy was made.
-- **Mostly a CDN feature::** MDN’s browser-compatibility data has no entry for it. Cloudflare documents it, and ignores it when s-maxage, must-revalidate or no-cache apply.
-- **It hides outages from users, not from you::** watch the origin’s errors, or the CDN can quietly serve old content for an hour.
+- **stale-if-error=N** (RFC 5861): when revalidation meets an error, the cache may serve the stale copy for up to N seconds after it expired. Errors here are 500, 502, 503 and 504 (and a server it can’t reach); a 404 is a real answer and replaces the copy.
+- **After N,** the error goes through. Here: up to 60 + 3600 seconds after the copy was made.
+- **Mostly a CDN feature:** MDN’s browser-compatibility data has no entry for it. Cloudflare documents it, and ignores it when s-maxage, must-revalidate or no-cache apply.
+- **It hides outages from users, not from you:** watch the origin’s errors, or the CDN can quietly serve old content for an hour.
 
 **Example**
 
@@ -345,10 +345,10 @@ Age: 900
 
 **මෙය වැඩ කරන හැටි**
 
-- **stale-if-error=N:** (RFC 5861): revalidation එකට error එකක් ආවොත්, cache එකට stale copy එක expire වුණාට පස්සේ තත්පර N ක් වෙනකම් දෙන්න පුළුවන්. මෙතන errors කියන්නේ 500, 502, 503 සහ 504 (සහ යන්න බැරි server එකක්); 404 එකක් ඇත්ත උත්තරයක්, ඒක copy එක replace කරනවා.
-- **N වලින් පස්සේ,:** error එක යනවා. මෙතන: copy එක හැදුවට පස්සේ තත්පර 60 + 3600 වෙනකම්.
-- **ගොඩක්ම CDN feature එකක්::** MDN එකේ browser-compatibility data වල ඒකට entry එකක් නැහැ. Cloudflare ඒක document කරනවා, s-maxage, must-revalidate හරි no-cache හරි තියෙද්දී ඒක නොසලකා හරිනවා.
-- **ඒක outages හංගන්නේ users ලගෙන්, ඔයාගෙන් නෙවෙයි::** origin එකේ errors බලාගෙන ඉන්න, නැත්නම් CDN එක පැයක් තිස්සේ නිහඬව පරණ content දෙන්න පුළුවන්.
+- **stale-if-error=N** (RFC 5861): revalidation එකට error එකක් ආවොත්, cache එකට stale copy එක expire වුණාට පස්සේ තත්පර N ක් වෙනකම් දෙන්න පුළුවන්. මෙතන errors කියන්නේ 500, 502, 503 සහ 504 (සහ යන්න බැරි server එකක්); 404 එකක් ඇත්ත උත්තරයක්, ඒක copy එක replace කරනවා.
+- **N වලින් පස්සේ,** error එක යනවා. මෙතන: copy එක හැදුවට පස්සේ තත්පර 60 + 3600 වෙනකම්.
+- **ගොඩක්ම CDN feature එකක්:** MDN එකේ browser-compatibility data වල ඒකට entry එකක් නැහැ. Cloudflare ඒක document කරනවා, s-maxage, must-revalidate හරි no-cache හරි තියෙද්දී ඒක නොසලකා හරිනවා.
+- **ඒක outages හංගන්නේ users ලගෙන්, ඔයාගෙන් නෙවෙයි:** origin එකේ errors බලාගෙන ඉන්න, නැත්නම් CDN එක පැයක් තිස්සේ නිහඬව පරණ content දෙන්න පුළුවන්.
 
 **උදාහරණය**
 
@@ -398,9 +398,9 @@ Page එකේ card එකට කලින් පාර පෙන්නපු �
 
 **How it works**
 
-- **SWR:** is named after the HTTP directive: it “first returns the data from cache (stale), then sends the request (revalidate), and finally comes with the up-to-date data again”. It revalidates on focus by default and dedupes identical requests within 2 seconds.
-- **TanStack Query:** treats cached data as stale by default (staleTime: 0) and refetches stale queries in the background when a component mounts, the window is refocused or the network reconnects. Unused queries are dropped after 5 minutes (gcTime).
-- **The difference from the HTTP directive::** the library updates the page on the same visit; the browser’s HTTP cache only updates its stored copy for next time.
+- **SWR** is named after the HTTP directive: it “first returns the data from cache (stale), then sends the request (revalidate), and finally comes with the up-to-date data again”. It revalidates on focus by default and dedupes identical requests within 2 seconds.
+- **TanStack Query** treats cached data as stale by default (staleTime: 0) and refetches stale queries in the background when a component mounts, the window is refocused or the network reconnects. Unused queries are dropped after 5 minutes (gcTime).
+- **The difference from the HTTP directive:** the library updates the page on the same visit; the browser’s HTTP cache only updates its stored copy for next time.
 
 **Example**
 
@@ -420,9 +420,9 @@ const { data } = useQuery({
 
 **මෙය වැඩ කරන හැටි**
 
-- **SWR:** නම ලැබුණේ HTTP directive එකෙන්: ඒක “first returns the data from cache (stale), then sends the request (revalidate), and finally comes with the up-to-date data again”. Default විදිහට focus වෙද්දී revalidate කරනවා, තත්පර 2ක් ඇතුළේ එකම requests dedupe කරනවා.
-- **TanStack Query:** default විදිහට cache කරපු data stale කියලා සලකනවා (staleTime: 0), component එකක් mount වෙද්දී, window එක ආයෙ focus වෙද්දී හරි network එක reconnect වෙද්දී හරි stale queries background එකේ refetch කරනවා. පාවිච්චි නොකරන queries විනාඩි 5කට පස්සේ අයින් කරනවා (gcTime).
-- **HTTP directive එකෙන් වෙනස::** library එක page එක එකම visit එකේදී update කරනවා; browser එකේ HTTP cache එක update කරන්නේ ඊළඟ පාරට තියාගත්තු copy එක විතරයි.
+- **SWR** නම ලැබුණේ HTTP directive එකෙන්: ඒක “first returns the data from cache (stale), then sends the request (revalidate), and finally comes with the up-to-date data again”. Default විදිහට focus වෙද්දී revalidate කරනවා, තත්පර 2ක් ඇතුළේ එකම requests dedupe කරනවා.
+- **TanStack Query** default විදිහට cache කරපු data stale කියලා සලකනවා (staleTime: 0), component එකක් mount වෙද්දී, window එක ආයෙ focus වෙද්දී හරි network එක reconnect වෙද්දී හරි stale queries background එකේ refetch කරනවා. පාවිච්චි නොකරන queries විනාඩි 5කට පස්සේ අයින් කරනවා (gcTime).
+- **HTTP directive එකෙන් වෙනස:** library එක page එක එකම visit එකේදී update කරනවා; browser එකේ HTTP cache එක update කරන්නේ ඊළඟ පාරට තියාගත්තු copy එක විතරයි.
 
 **උදාහරණය**
 
@@ -472,9 +472,9 @@ Card එක අලුත් copy එකක් ඉල්ලනවා, හැබ�
 
 **How it works**
 
-- **fetch() uses the HTTP cache by default,:** so a library’s refetch can be answered from a fresh HTTP copy without reaching the network. The library’s staleTime and the server’s max-age add up.
-- **Pick one place to tune freshness::** for data a library manages, send no-cache (with an ETag, so most checks are a small 304) and set staleTime in the app; or pass { cache: "no-cache" } to fetch() in the query function.
-- **In DevTools,:** a refetch answered from the HTTP cache shows “(disk cache)” or “(memory cache)” in Chrome’s Size column.
+- **fetch() uses the HTTP cache by default,** so a library’s refetch can be answered from a fresh HTTP copy without reaching the network. The library’s staleTime and the server’s max-age add up.
+- **Pick one place to tune freshness:** for data a library manages, send no-cache (with an ETag, so most checks are a small 304) and set staleTime in the app; or pass { cache: "no-cache" } to fetch() in the query function.
+- **In DevTools,** a refetch answered from the HTTP cache shows “(disk cache)” or “(memory cache)” in Chrome’s Size column.
 
 **Example**
 
@@ -490,9 +490,9 @@ queryFn: () => fetch("/api/products/42", { cache: "no-cache" }).then((r) => r.js
 
 **මෙය වැඩ කරන හැටි**
 
-- **fetch() default විදිහට HTTP cache එක පාවිච්චි කරනවා,:** ඒ නිසා library එකක refetch එකකට network එකට නොගිහින් fresh HTTP copy එකකින් උත්තර ලැබෙන්න පුළුවන්. Library එකේ staleTime එකයි server එකේ max-age එකයි එකතු වෙනවා.
-- **Freshness tune කරන්න එක තැනක් තෝරන්න::** library එකක් manage කරන data වලට no-cache යවන්න (ETag එකක් එක්ක, එතකොට ගොඩක් checks පොඩි 304 එකක්) සහ app එකේ staleTime දාන්න; නැත්නම් query function එකේ fetch() එකට { cache: "no-cache" } දෙන්න.
-- **DevTools වල,:** HTTP cache එකෙන් උත්තර දුන්න refetch එකක Chrome එකේ Size column එකේ “(disk cache)” හරි “(memory cache)” හරි පේනවා.
+- **fetch() default විදිහට HTTP cache එක පාවිච්චි කරනවා,** ඒ නිසා library එකක refetch එකකට network එකට නොගිහින් fresh HTTP copy එකකින් උත්තර ලැබෙන්න පුළුවන්. Library එකේ staleTime එකයි server එකේ max-age එකයි එකතු වෙනවා.
+- **Freshness tune කරන්න එක තැනක් තෝරන්න:** library එකක් manage කරන data වලට no-cache යවන්න (ETag එකක් එක්ක, එතකොට ගොඩක් checks පොඩි 304 එකක්) සහ app එකේ staleTime දාන්න; නැත්නම් query function එකේ fetch() එකට { cache: "no-cache" } දෙන්න.
+- **DevTools වල,** HTTP cache එකෙන් උත්තර දුන්න refetch එකක Chrome එකේ Size column එකේ “(disk cache)” හරි “(memory cache)” හරි පේනවා.
 
 **උදාහරණය**
 
@@ -538,10 +538,10 @@ Print කරපු menu එකක් සතියක් පරණ වෙන්�
 
 **How it works**
 
-- **Ask “how old may this be?”:** and set max-age + stale-while-revalidate to that. Good fits: descriptions, images, headlines, recommendations, weather.
-- **Poor fits::** prices at checkout, stock levels, balances, anything a user has just changed. Use no-cache with an ETag, or keep the window short and confirm on the server (scenario “A price that’s too stale”).
-- **Personal data:** still needs private; stale-while-revalidate doesn’t change who may store a copy.
-- **In a service worker,:** the same strategy is Workbox’s StaleWhileRevalidate: you control the cache and can tell the page when a newer copy arrives (the Service Worker Cache module).
+- **Ask “how old may this be?”** and set max-age + stale-while-revalidate to that. Good fits: descriptions, images, headlines, recommendations, weather.
+- **Poor fits:** prices at checkout, stock levels, balances, anything a user has just changed. Use no-cache with an ETag, or keep the window short and confirm on the server (scenario “A price that’s too stale”).
+- **Personal data** still needs private; stale-while-revalidate doesn’t change who may store a copy.
+- **In a service worker,** the same strategy is Workbox’s StaleWhileRevalidate: you control the cache and can tell the page when a newer copy arrives (the Service Worker Cache module).
 
 **Example**
 
@@ -558,10 +558,10 @@ ETag: "p12"
 
 **මෙය වැඩ කරන හැටි**
 
-- **“මේක කොච්චර පරණ වෙන්න පුළුවන්ද?” කියලා අහන්න:** සහ max-age + stale-while-revalidate ඒකට දාන්න. හොඳට ගැළපෙන ඒවා: descriptions, images, headlines, recommendations, කාලගුණය.
-- **නොගැළපෙන ඒවා::** checkout එකේ මිල, stock levels, balances, user කෙනෙක් දැන් වෙනස් කරපු ඕනම දෙයක්. ETag එකක් එක්ක no-cache පාවිච්චි කරන්න, නැත්නම් window එක කෙටි කරලා server එකේ confirm කරන්න (scenario “ගොඩක් පරණ මිලක්”).
-- **පෞද්ගලික data වලට:** තාමත් private ඕනේ; copy එකක් තියාගන්න පුළුවන් කාටද කියන එක stale-while-revalidate වෙනස් කරන්නේ නැහැ.
-- **Service worker එකක,:** එකම strategy එක Workbox එකේ StaleWhileRevalidate: cache එක ඔයාගේ පාලනයේ, අලුත් copy එකක් ආවාම page එකට කියන්නත් පුළුවන් (Service Worker Cache module එක).
+- **“මේක කොච්චර පරණ වෙන්න පුළුවන්ද?” කියලා අහන්න** සහ max-age + stale-while-revalidate ඒකට දාන්න. හොඳට ගැළපෙන ඒවා: descriptions, images, headlines, recommendations, කාලගුණය.
+- **නොගැළපෙන ඒවා:** checkout එකේ මිල, stock levels, balances, user කෙනෙක් දැන් වෙනස් කරපු ඕනම දෙයක්. ETag එකක් එක්ක no-cache පාවිච්චි කරන්න, නැත්නම් window එක කෙටි කරලා server එකේ confirm කරන්න (scenario “ගොඩක් පරණ මිලක්”).
+- **පෞද්ගලික data වලට** තාමත් private ඕනේ; copy එකක් තියාගන්න පුළුවන් කාටද කියන එක stale-while-revalidate වෙනස් කරන්නේ නැහැ.
+- **Service worker එකක,** එකම strategy එක Workbox එකේ StaleWhileRevalidate: cache එක ඔයාගේ පාලනයේ, අලුත් copy එකක් ආවාම page එකට කියන්නත් පුළුවන් (Service Worker Cache module එක).
 
 **උදාහරණය**
 
@@ -616,9 +616,9 @@ A café rule that says “throw the pot away the minute it’s old”: everyone 
 
 **How it works**
 
-- **s-maxage carries proxy-revalidate’s meaning::** a shared cache must not reuse a stale copy without revalidating it, and RFC 9111 §4.2.4 forbids serving stale when that applies.
-- **Cloudflare lists:** s-maxage, must-revalidate, proxy-revalidate and no-cache as directives that turn stale serving off (EXPIRED instead of UPDATING).
-- **The fix::** max-age=60, stale-while-revalidate=300, and the CDN’s own settings for a longer edge lifetime.
+- **s-maxage carries proxy-revalidate’s meaning:** a shared cache must not reuse a stale copy without revalidating it, and RFC 9111 §4.2.4 forbids serving stale when that applies.
+- **Cloudflare lists** s-maxage, must-revalidate, proxy-revalidate and no-cache as directives that turn stale serving off (EXPIRED instead of UPDATING).
+- **The fix:** max-age=60, stale-while-revalidate=300, and the CDN’s own settings for a longer edge lifetime.
 
 **Example**
 
@@ -631,9 +631,9 @@ Cache-Control: max-age=60, stale-while-revalidate=300    ← works
 
 **මෙය වැඩ කරන හැටි**
 
-- **s-maxage එකට proxy-revalidate එකේ තේරුමත් තියෙනවා::** shared cache එකකට stale copy එකක් revalidate නොකර ආයෙ පාවිච්චි කරන්න බැහැ, ඒක අදාළ වෙද්දී RFC 9111 §4.2.4 stale දෙන එක තහනම් කරනවා.
-- **Cloudflare list කරනවා:** s-maxage, must-revalidate, proxy-revalidate සහ no-cache stale දෙන එක නවත්තන directives විදිහට (UPDATING වෙනුවට EXPIRED).
-- **විසඳුම::** max-age=60, stale-while-revalidate=300, සහ දිගු edge කාලයකට CDN එකේම settings.
+- **s-maxage එකට proxy-revalidate එකේ තේරුමත් තියෙනවා:** shared cache එකකට stale copy එකක් revalidate නොකර ආයෙ පාවිච්චි කරන්න බැහැ, ඒක අදාළ වෙද්දී RFC 9111 §4.2.4 stale දෙන එක තහනම් කරනවා.
+- **Cloudflare list කරනවා** s-maxage, must-revalidate, proxy-revalidate සහ no-cache stale දෙන එක නවත්තන directives විදිහට (UPDATING වෙනුවට EXPIRED).
+- **විසඳුම:** max-age=60, stale-while-revalidate=300, සහ දිගු edge කාලයකට CDN එකේම settings.
 
 **උදාහරණය**
 
@@ -682,8 +682,8 @@ Shelf එකේ තිබ්බ මිල tag එක ඊයේ එකක්. Til
 
 **How it works**
 
-- **A day-long window on a price:** lets any visitor see a price up to 25 hours old.
-- **The server must always use its own current price at checkout:** (it does here), and the page should show the price it will charge: a short or no window on prices, no-cache, or a “price changed” message when the checkout answer differs.
+- **A day-long window on a price** lets any visitor see a price up to 25 hours old.
+- **The server must always use its own current price at checkout** (it does here), and the page should show the price it will charge: a short or no window on prices, no-cache, or a “price changed” message when the checkout answer differs.
 
 **Example**
 
@@ -698,8 +698,8 @@ POST /api/checkout (never cached)   charged 45.00
 
 **මෙය වැඩ කරන හැටි**
 
-- **මිලකට දවසක window එකක්:** ඕනම visitor කෙනෙකුට පැය 25ක් පරණ මිලක් බලන්න ඉඩ දෙනවා.
-- **Checkout එකේදී server එක හැමවෙලේම තමන්ගේම දැනට තියෙන මිල පාවිච්චි කරන්න ඕනේ:** (මෙතන ඒක කරනවා), page එකත් අය කරන මිලම පෙන්නන්න ඕනේ: මිල වලට කෙටි window එකක් හරි window එකක් නැති එක හරි, no-cache, නැත්නම් checkout උත්තරය වෙනස් නම් “මිල වෙනස් වුණා” message එකක්.
+- **මිලකට දවසක window එකක්** ඕනම visitor කෙනෙකුට පැය 25ක් පරණ මිලක් බලන්න ඉඩ දෙනවා.
+- **Checkout එකේදී server එක හැමවෙලේම තමන්ගේම දැනට තියෙන මිල පාවිච්චි කරන්න ඕනේ** (මෙතන ඒක කරනවා), page එකත් අය කරන මිලම පෙන්නන්න ඕනේ: මිල වලට කෙටි window එකක් හරි window එකක් නැති එක හරි, no-cache, නැත්නම් checkout උත්තරය වෙනස් නම් “මිල වෙනස් වුණා” message එකක්.
 
 **උදාහරණය**
 

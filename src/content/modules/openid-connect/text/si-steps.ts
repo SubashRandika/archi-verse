@@ -1,4 +1,4 @@
-import { code, list, p, step } from "../../text-blocks";
+import { code, leadInList as list, p, step } from "../../text-blocks";
 import type { StepCopy } from "../../types";
 import { exampleCode, tokenChecks, twoTokens } from "./shared";
 

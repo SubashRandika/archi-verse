@@ -47,7 +47,7 @@ function render(learningModule, text, title) {
       else if (block.type === "callout") push(`> ${block.text}`, "");
       else if (block.type === "list") {
         for (const item of block.items) {
-          push(item.term ? `- **${item.term}:** ${item.text}` : `- ${item.text}`);
+          push(item.term ? `- **${item.term}** ${item.text}` : `- ${item.text}`);
         }
         push("");
       } else if (block.type === "code") {

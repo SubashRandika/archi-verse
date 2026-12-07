@@ -1,4 +1,4 @@
-import { code, list, p, step } from "../../text-blocks";
+import { code, leadInList as list, p, step } from "../../text-blocks";
 import type { StepCopy } from "../../types";
 import { exampleCode } from "./shared";
 
@@ -37,7 +37,7 @@ export const enSteps: Readonly<Record<string, StepCopy>> = {
             "Plural collections (/orders), an id for one item (/orders/1042), and nesting for ownership (/orders/1042/items), kept to one level. Ids are opaque to the client.",
           ],
           [
-            "Maturity",
+            "Maturity:",
             "this is level 1 of the Richardson Maturity Model (resources); the action style, one URL that takes every kind of call, is level 0.",
           ],
         ),

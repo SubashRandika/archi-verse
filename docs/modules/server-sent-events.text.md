@@ -108,11 +108,11 @@ Radio station එකක් phone line එකකින් calls අරගෙන �
 
 Each event is a few field: value lines, then a blank line:
 
-- **data::** the content; several data: lines are joined with a newline.
-- **event::** names the event, for addEventListener("status", …); without it the event is a message event (onmessage).
-- **id::** sets the page’s last event id (step 4).
-- **retry::** sets the reconnection time in milliseconds (step 3).
-- **::** a line starting with a colon is a comment and is ignored (step 5).
+- **data:** the content; several data: lines are joined with a newline.
+- **event:** names the event, for addEventListener("status", …); without it the event is a message event (onmessage).
+- **id:** sets the page’s last event id (step 4).
+- **retry:** sets the reconnection time in milliseconds (step 3).
+- **:** a line starting with a colon is a comment and is ignored (step 5).
 
 Sending is separate: the Courier’s update is an ordinary request, answered at once. The stream only carries the server’s events.
 
@@ -136,11 +136,11 @@ source.addEventListener("eta", (e) => setEta(JSON.parse(e.data).eta));
 
 හැම event එකක්ම field: value lines කිහිපයක්, ඊට පස්සේ හිස් line එකක්:
 
-- **data::** content එක; data: lines කිහිපයක් තිබ්බොත් newline එකකින් එකතු කරනවා.
-- **event::** event එකට නමක් දෙනවා, addEventListener("status", …) වලට; ඒක නැත්නම් event එක message event එකක් (onmessage).
-- **id::** page එකේ අන්තිම event id එක දානවා (පියවර 4).
-- **retry::** reconnection time එක milliseconds වලින් දානවා (පියවර 3).
-- **::** colon එකකින් පටන් ගන්න line එකක් comment එකක්, ඒක නොසලකනවා (පියවර 5).
+- **data:** content එක; data: lines කිහිපයක් තිබ්බොත් newline එකකින් එකතු කරනවා.
+- **event:** event එකට නමක් දෙනවා, addEventListener("status", …) වලට; ඒක නැත්නම් event එක message event එකක් (onmessage).
+- **id:** page එකේ අන්තිම event id එක දානවා (පියවර 4).
+- **retry:** reconnection time එක milliseconds වලින් දානවා (පියවර 3).
+- **:** colon එකකින් පටන් ගන්න line එකක් comment එකක්, ඒක නොසලකනවා (පියවර 5).
 
 යවන එක වෙනමයි: Courier ගේ update එක සාමාන්‍ය request එකක්, එවෙලේම උත්තරයක් එනවා. Stream එක ගෙනියන්නේ server එකේ events විතරයි.
 

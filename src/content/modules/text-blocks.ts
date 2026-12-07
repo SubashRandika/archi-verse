@@ -6,12 +6,32 @@ export const p = (text: string): ExplanationBlock => ({ type: "paragraph", text 
 
 export const callout = (text: string): ExplanationBlock => ({ type: "callout", text });
 
-export const list = (...items: (string | [term: string, text: string])[]): ExplanationBlock => ({
+type ListInput = string | [term: string, text: string];
+
+/**
+ * A list whose headings run into their sentence, so they're shown exactly as written:
+ * `["A service", "lists methods."]` reads "A service lists methods."
+ */
+export const leadInList = (...items: ListInput[]): ExplanationBlock => ({
   type: "list",
   items: items.map((item) =>
     typeof item === "string" ? { text: item } : { term: item[0], text: item[1] },
   ),
 });
+
+/** Ends a heading with a colon, unless it already ends in punctuation. */
+const withColon = (term: string) => (/[.,:;?!]$/.test(term) ? term : `${term}:`);
+
+/**
+ * A list whose headings stand apart from their text: `["Safe methods", "GET and HEAD."]` reads
+ * "Safe methods: GET and HEAD."
+ */
+export const list = (...items: ListInput[]): ExplanationBlock =>
+  leadInList(
+    ...items.map((item): ListInput =>
+      typeof item === "string" ? item : [withColon(item[0]), item[1]],
+    ),
+  );
 
 export const code = (
   language: CodeLanguage,

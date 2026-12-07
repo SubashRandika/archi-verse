@@ -42,9 +42,9 @@ Post office එකේ number දාපු form එකක් වගේ: ඔයා
 
 **How it works**
 
-- **A service:** lists methods (rpc GetOrder(GetOrderRequest) returns (Order)); messages list fields, each with a type and a field number. A method can return a stream of messages.
-- **Code generation::** protoc (or Buf) with a plugin per language writes message classes, client stubs and server interfaces: TypeScript for the web app, Swift or Kotlin for the mobile app, Go or Java for the services. One contract, many languages.
-- **Numbers, not names, go over the wire::** renaming a field is safe; changing or reusing its number is not (scenario “A field number reused”). Numbers 1–15 take one byte to encode, so use them for the most common fields.
+- **A service** lists methods (rpc GetOrder(GetOrderRequest) returns (Order)); messages list fields, each with a type and a field number. A method can return a stream of messages.
+- **Code generation:** protoc (or Buf) with a plugin per language writes message classes, client stubs and server interfaces: TypeScript for the web app, Swift or Kotlin for the mobile app, Go or Java for the services. One contract, many languages.
+- **Numbers, not names, go over the wire:** renaming a field is safe; changing or reusing its number is not (scenario “A field number reused”). Numbers 1–15 take one byte to encode, so use them for the most common fields.
 
 **Example**
 
@@ -60,9 +60,9 @@ message Order { int64 id = 1; Status status = 2; string note = 3; int64 total_ce
 
 **මෙය වැඩ කරන හැටි**
 
-- **Service එකක:** methods list කරනවා (rpc GetOrder(GetOrderRequest) returns (Order)); messages වල fields තියෙනවා, හැම එකකටම type එකකුයි field number එකකුයි. Method එකකට messages වල stream එකක් return කරන්නත් පුළුවන්.
-- **Code generation::** protoc (හරි Buf) භාෂාවකට එක plugin එක බැගින් message classes, client stubs සහ server interfaces ලියනවා: web app එකට TypeScript, mobile app එකට Swift හරි Kotlin, services වලට Go හරි Java. එක contract එකක්, භාෂා ගොඩක්.
-- **Wire එකේ යන්නේ numbers, names නෙවෙයි::** field එකක නම වෙනස් කරන එක safe; ඒකේ number එක වෙනස් කරන එක හරි ආයෙ පාවිච්චි කරන එක හරි safe නැහැ (scenario “Field number එකක් ආයෙ පාවිච්චි කළා”). Numbers 1–15 encode කරන්න එක byte එකයි යන්නේ, ඒ නිසා ඒවා වැඩිපුරම යන fields වලට දෙන්න.
+- **Service එකක** methods list කරනවා (rpc GetOrder(GetOrderRequest) returns (Order)); messages වල fields තියෙනවා, හැම එකකටම type එකකුයි field number එකකුයි. Method එකකට messages වල stream එකක් return කරන්නත් පුළුවන්.
+- **Code generation:** protoc (හරි Buf) භාෂාවකට එක plugin එක බැගින් message classes, client stubs සහ server interfaces ලියනවා: web app එකට TypeScript, mobile app එකට Swift හරි Kotlin, services වලට Go හරි Java. එක contract එකක්, භාෂා ගොඩක්.
+- **Wire එකේ යන්නේ numbers, names නෙවෙයි:** field එකක නම වෙනස් කරන එක safe; ඒකේ number එක වෙනස් කරන එක හරි ආයෙ පාවිච්චි කරන එක හරි safe නැහැ (scenario “Field number එකක් ආයෙ පාවිච්චි කළා”). Numbers 1–15 encode කරන්න එක byte එකයි යන්නේ, ඒ නිසා ඒවා වැඩිපුරම යන fields වලට දෙන්න.
 
 **උදාහරණය**
 
@@ -108,9 +108,9 @@ Form එක දන්න දෙන්නෙක් අතර යවන කෙට�
 
 **How it works**
 
-- **The call is HTTP/2::** POST /shop.v1.OrderService/GetOrder with content-type: application/grpc+proto, te: trailers and, optionally, grpc-timeout.
-- **Each message is length-prefixed::** 1 byte “compressed?” flag, 4 bytes big-endian length, then the protobuf bytes. Protobuf writes each field as a tag (field_number << 3 | type) and a value: 08 92 08 is field 1 = 1042.
-- **The status comes in trailers::** HTTP status is 200, then the message, then trailers with grpc-status (0 = OK) and grpc-message. An immediate error can be “trailers-only”.
+- **The call is HTTP/2:** POST /shop.v1.OrderService/GetOrder with content-type: application/grpc+proto, te: trailers and, optionally, grpc-timeout.
+- **Each message is length-prefixed:** 1 byte “compressed?” flag, 4 bytes big-endian length, then the protobuf bytes. Protobuf writes each field as a tag (field_number << 3 | type) and a value: 08 92 08 is field 1 = 1042.
+- **The status comes in trailers:** HTTP status is 200, then the message, then trailers with grpc-status (0 = OK) and grpc-message. An immediate error can be “trailers-only”.
 
 **Example**
 
@@ -131,9 +131,9 @@ grpc-status: 0                       ← trailers
 
 **මෙය වැඩ කරන හැටි**
 
-- **Call එක HTTP/2::** POST /shop.v1.OrderService/GetOrder, content-type: application/grpc+proto, te: trailers සහ ඕන නම් grpc-timeout එක්ක.
-- **හැම message එකක්ම length-prefixed::** “compressed ද?” flag එකට byte 1ක්, big-endian length එකට bytes 4ක්, ඊට පස්සේ protobuf bytes. Protobuf හැම field එකක්ම ලියන්නේ tag එකක් (field_number << 3 | type) සහ value එකක් විදිහට: 08 92 08 කියන්නේ field 1 = 1042.
-- **Status එක එන්නේ trailers වල::** HTTP status එක 200, ඊට පස්සේ message එක, ඊට පස්සේ grpc-status (0 = OK) සහ grpc-message තියෙන trailers. ක්ෂණික error එකක් “trailers-only” වෙන්න පුළුවන්.
+- **Call එක HTTP/2:** POST /shop.v1.OrderService/GetOrder, content-type: application/grpc+proto, te: trailers සහ ඕන නම් grpc-timeout එක්ක.
+- **හැම message එකක්ම length-prefixed:** “compressed ද?” flag එකට byte 1ක්, big-endian length එකට bytes 4ක්, ඊට පස්සේ protobuf bytes. Protobuf හැම field එකක්ම ලියන්නේ tag එකක් (field_number << 3 | type) සහ value එකක් විදිහට: 08 92 08 කියන්නේ field 1 = 1042.
+- **Status එක එන්නේ trailers වල:** HTTP status එක 200, ඊට පස්සේ message එක, ඊට පස්සේ grpc-status (0 = OK) සහ grpc-message තියෙන trailers. ක්ෂණික error එකක් “trailers-only” වෙන්න පුළුවන්.
 
 **උදාහරණය**
 
@@ -186,9 +186,9 @@ An interpreter who repeats your question to the chef, then reads the chef’s re
 
 **How it works**
 
-- **Why::** browsers don’t expose HTTP/2 framing to JavaScript, and “developers cannot access HTTP trailers via the Fetch API or XHR” (MDN). gRPC’s status lives in trailers.
-- **The gRPC-Web protocol:** keeps gRPC’s framing but works over any HTTP version: content-type: application/grpc-web+proto, X-User-Agent instead of User-Agent, and trailers sent as a last message whose first byte is 0x80. A text mode (application/grpc-web-text) base64-encodes the body.
-- **Who translates::** Envoy’s gRPC-Web filter is the usual proxy. Some servers answer gRPC-Web themselves: ASP.NET Core (a middleware), Connect for Node and connect-go.
+- **Why:** browsers don’t expose HTTP/2 framing to JavaScript, and “developers cannot access HTTP trailers via the Fetch API or XHR” (MDN). gRPC’s status lives in trailers.
+- **The gRPC-Web protocol** keeps gRPC’s framing but works over any HTTP version: content-type: application/grpc-web+proto, X-User-Agent instead of User-Agent, and trailers sent as a last message whose first byte is 0x80. A text mode (application/grpc-web-text) base64-encodes the body.
+- **Who translates:** Envoy’s gRPC-Web filter is the usual proxy. Some servers answer gRPC-Web themselves: ASP.NET Core (a middleware), Connect for Node and connect-go.
 
 **Example**
 
@@ -208,9 +208,9 @@ content-type: application/grpc-web+proto
 
 **මෙය වැඩ කරන හැටි**
 
-- **ඇයි::** browsers JavaScript වලට HTTP/2 framing පෙන්නන්නේ නැහැ, “developers cannot access HTTP trailers via the Fetch API or XHR” (MDN). gRPC එකේ status එක තියෙන්නේ trailers වල.
-- **gRPC-Web protocol එක:** gRPC framing එක තියාගන්නවා, ඒත් ඕනම HTTP version එකක වැඩ කරනවා: content-type: application/grpc-web+proto, User-Agent වෙනුවට X-User-Agent, trailers යවන්නේ පළවෙනි byte එක 0x80 වෙන අන්තිම message එකක් විදිහට. Text mode එකක් (application/grpc-web-text) body එක base64 කරනවා.
-- **Translate කරන්නේ කවුද::** සාමාන්‍යයෙන් proxy එක Envoy එකේ gRPC-Web filter එක. සමහර servers gRPC-Web වලට තනියම උත්තර දෙනවා: ASP.NET Core (middleware එකක්), Connect for Node සහ connect-go.
+- **ඇයි:** browsers JavaScript වලට HTTP/2 framing පෙන්නන්නේ නැහැ, “developers cannot access HTTP trailers via the Fetch API or XHR” (MDN). gRPC එකේ status එක තියෙන්නේ trailers වල.
+- **gRPC-Web protocol එක** gRPC framing එක තියාගන්නවා, ඒත් ඕනම HTTP version එකක වැඩ කරනවා: content-type: application/grpc-web+proto, User-Agent වෙනුවට X-User-Agent, trailers යවන්නේ පළවෙනි byte එක 0x80 වෙන අන්තිම message එකක් විදිහට. Text mode එකක් (application/grpc-web-text) body එක base64 කරනවා.
+- **Translate කරන්නේ කවුද:** සාමාන්‍යයෙන් proxy එක Envoy එකේ gRPC-Web filter එක. සමහර servers gRPC-Web වලට තනියම උත්තර දෙනවා: ASP.NET Core (middleware එකක්), Connect for Node සහ connect-go.
 
 **උදාහරණය**
 
@@ -260,9 +260,9 @@ Asking at the door whether you can come in with your bag, before you walk in.
 
 **How it works**
 
-- **A preflight is unavoidable::** the content type application/grpc-web+proto and the headers x-grpc-web, x-user-agent and grpc-timeout aren’t “simple”, so every cross-origin call needs an OPTIONS check first (cached for Access-Control-Max-Age).
-- **Allow and expose::** the proxy must allow those request headers and expose grpc-status and grpc-message; otherwise JavaScript can’t read them when they arrive as headers (a trailers-only error).
-- **Same origin avoids it::** serving the API under the same origin (shop.example/api) skips preflights altogether.
+- **A preflight is unavoidable:** the content type application/grpc-web+proto and the headers x-grpc-web, x-user-agent and grpc-timeout aren’t “simple”, so every cross-origin call needs an OPTIONS check first (cached for Access-Control-Max-Age).
+- **Allow and expose:** the proxy must allow those request headers and expose grpc-status and grpc-message; otherwise JavaScript can’t read them when they arrive as headers (a trailers-only error).
+- **Same origin avoids it:** serving the API under the same origin (shop.example/api) skips preflights altogether.
 
 **Example**
 
@@ -279,9 +279,9 @@ cors:
 
 **මෙය වැඩ කරන හැටි**
 
-- **Preflight එක මඟහරින්න බැහැ::** application/grpc-web+proto content type එකයි x-grpc-web, x-user-agent, grpc-timeout headers උයි “simple” නැහැ, ඒ නිසා හැම cross-origin call එකකටම මුලින් OPTIONS check එකක් ඕනේ (Access-Control-Max-Age එකට cache වෙනවා).
-- **Allow කරන්න, expose කරන්න::** proxy එක ඒ request headers allow කරලා grpc-status සහ grpc-message expose කරන්න ඕනේ; නැත්නම් ඒවා headers විදිහට ආවොත් (trailers-only error එකක්) JavaScript වලට කියවන්න බැහැ.
-- **එකම origin එකෙන් ඒක මඟහරින්න පුළුවන්::** API එක එකම origin එක යටතේ serve කළොත් (shop.example/api) preflights මුකුත්ම නැහැ.
+- **Preflight එක මඟහරින්න බැහැ:** application/grpc-web+proto content type එකයි x-grpc-web, x-user-agent, grpc-timeout headers උයි “simple” නැහැ, ඒ නිසා හැම cross-origin call එකකටම මුලින් OPTIONS check එකක් ඕනේ (Access-Control-Max-Age එකට cache වෙනවා).
+- **Allow කරන්න, expose කරන්න:** proxy එක ඒ request headers allow කරලා grpc-status සහ grpc-message expose කරන්න ඕනේ; නැත්නම් ඒවා headers විදිහට ආවොත් (trailers-only error එකක්) JavaScript වලට කියවන්න බැහැ.
+- **එකම origin එකෙන් ඒක මඟහරින්න පුළුවන්:** API එක එකම origin එක යටතේ serve කළොත් (shop.example/api) preflights මුකුත්ම නැහැ.
 
 **උදාහරණය**
 
@@ -328,9 +328,9 @@ Waiter ට “විනාඩි දහයෙන් ලෑස්ති නැත
 
 **How it works**
 
-- **Read grpc-status, not the HTTP status::** errors arrive with HTTP 200 and a code: 3 INVALID_ARGUMENT, 4 DEADLINE_EXCEEDED, 5 NOT_FOUND, 14 UNAVAILABLE, 16 UNAUTHENTICATED, and so on. Generated clients turn them into errors for you.
-- **Deadlines::** gRPC sets none by default, so a call can wait forever; always set one (grpc-timeout: 500m). When it passes, the client fails with DEADLINE_EXCEEDED and the server cancels the call; long work should check for cancellation and stop.
-- **Retries::** there’s no fixed list of retryable codes. UNAVAILABLE is usually temporary (retry with backoff, as in Retry and Exponential Backoff); DEADLINE_EXCEEDED on a write may mean it actually happened, so retry only idempotent calls.
+- **Read grpc-status, not the HTTP status:** errors arrive with HTTP 200 and a code: 3 INVALID_ARGUMENT, 4 DEADLINE_EXCEEDED, 5 NOT_FOUND, 14 UNAVAILABLE, 16 UNAUTHENTICATED, and so on. Generated clients turn them into errors for you.
+- **Deadlines:** gRPC sets none by default, so a call can wait forever; always set one (grpc-timeout: 500m). When it passes, the client fails with DEADLINE_EXCEEDED and the server cancels the call; long work should check for cancellation and stop.
+- **Retries:** there’s no fixed list of retryable codes. UNAVAILABLE is usually temporary (retry with backoff, as in Retry and Exponential Backoff); DEADLINE_EXCEEDED on a write may mean it actually happened, so retry only idempotent calls.
 
 **Example**
 
@@ -347,9 +347,9 @@ grpc-message: order 9999 not found      ← trailers-only: no message, just the 
 
 **මෙය වැඩ කරන හැටි**
 
-- **HTTP status එක නෙවෙයි, grpc-status එක කියවන්න::** errors එන්නේ HTTP 200 එක්ක code එකක් එක්ක: 3 INVALID_ARGUMENT, 4 DEADLINE_EXCEEDED, 5 NOT_FOUND, 14 UNAVAILABLE, 16 UNAUTHENTICATED, ඔහොම. Generate කරපු clients ඒවා ඔයා වෙනුවෙන් errors කරනවා.
-- **Deadlines::** gRPC default විදිහට කිසිම deadline එකක් දාන්නේ නැහැ, ඒ නිසා call එකක් සදහටම බලාගෙන ඉන්න පුළුවන්; හැමවෙලේම එකක් දාන්න (grpc-timeout: 500m). ඒක පැනලා ගියාම client එක DEADLINE_EXCEEDED එක්ක fail වෙනවා, server එක call එක cancel කරනවා; දිගු වැඩ cancellation check කරලා නවතින්න ඕනේ.
-- **Retries::** retry කරන්න පුළුවන් codes වල ස්ථිර list එකක් නැහැ. UNAVAILABLE සාමාන්‍යයෙන් තාවකාලිකයි (Retry and Exponential Backoff එකේ වගේ backoff එක්ක retry කරන්න); write එකක DEADLINE_EXCEEDED කියන්නේ ඒක ඇත්තටම වුණා වෙන්නත් පුළුවන්, ඒ නිසා idempotent calls විතරක් retry කරන්න.
+- **HTTP status එක නෙවෙයි, grpc-status එක කියවන්න:** errors එන්නේ HTTP 200 එක්ක code එකක් එක්ක: 3 INVALID_ARGUMENT, 4 DEADLINE_EXCEEDED, 5 NOT_FOUND, 14 UNAVAILABLE, 16 UNAUTHENTICATED, ඔහොම. Generate කරපු clients ඒවා ඔයා වෙනුවෙන් errors කරනවා.
+- **Deadlines:** gRPC default විදිහට කිසිම deadline එකක් දාන්නේ නැහැ, ඒ නිසා call එකක් සදහටම බලාගෙන ඉන්න පුළුවන්; හැමවෙලේම එකක් දාන්න (grpc-timeout: 500m). ඒක පැනලා ගියාම client එක DEADLINE_EXCEEDED එක්ක fail වෙනවා, server එක call එක cancel කරනවා; දිගු වැඩ cancellation check කරලා නවතින්න ඕනේ.
+- **Retries:** retry කරන්න පුළුවන් codes වල ස්ථිර list එකක් නැහැ. UNAVAILABLE සාමාන්‍යයෙන් තාවකාලිකයි (Retry and Exponential Backoff එකේ වගේ backoff එක්ක retry කරන්න); write එකක DEADLINE_EXCEEDED කියන්නේ ඒක ඇත්තටම වුණා වෙන්නත් පුළුවන්, ඒ නිසා idempotent calls විතරක් retry කරන්න.
 
 **උදාහරණය**
 
@@ -396,9 +396,9 @@ A parcel tracking text message, instead of phoning the courier every hour.
 
 **How it works**
 
-- **returns (stream OrderUpdate)::** one request, many messages in one response, each length-prefixed; the trailers end it. Cancelling the call closes the stream.
-- **What the browser can’t do::** client streaming and two-way streaming aren’t supported by gRPC-Web clients. Use WebSockets for two-way messages in the browser, or separate calls.
-- **Client modes matter::** the official grpc-web client streams only in grpcwebtext mode (base64 bodies); its binary mode is unary only. Compare Server-Sent Events, which also streams one way over HTTP.
+- **returns (stream OrderUpdate):** one request, many messages in one response, each length-prefixed; the trailers end it. Cancelling the call closes the stream.
+- **What the browser can’t do:** client streaming and two-way streaming aren’t supported by gRPC-Web clients. Use WebSockets for two-way messages in the browser, or separate calls.
+- **Client modes matter:** the official grpc-web client streams only in grpcwebtext mode (base64 bodies); its binary mode is unary only. Compare Server-Sent Events, which also streams one way over HTTP.
 
 **Example**
 
@@ -415,9 +415,9 @@ for await (const update of stream) render(update.status);   // SHIPPED, DELIVERE
 
 **මෙය වැඩ කරන හැටි**
 
-- **returns (stream OrderUpdate)::** එක request එකක්, එක response එකක messages ගොඩක්, හැම එකක්ම length-prefixed; trailers වලින් ඒක ඉවර කරනවා. Call එක cancel කළොත් stream එක වැහෙනවා.
-- **Browser එකට කරන්න බැරි දේ::** client streaming සහ two-way streaming gRPC-Web clients support කරන්නේ නැහැ. Browser එකේ two-way messages වලට WebSockets පාවිච්චි කරන්න, නැත්නම් වෙන වෙනම calls.
-- **Client modes වැදගත්::** official grpc-web client එක stream කරන්නේ grpcwebtext mode එකේ විතරයි (base64 bodies); ඒකේ binary mode එක unary විතරයි. HTTP හරහා එක පැත්තකට stream කරන Server-Sent Events එක්ක සසඳලා බලන්න.
+- **returns (stream OrderUpdate):** එක request එකක්, එක response එකක messages ගොඩක්, හැම එකක්ම length-prefixed; trailers වලින් ඒක ඉවර කරනවා. Call එක cancel කළොත් stream එක වැහෙනවා.
+- **Browser එකට කරන්න බැරි දේ:** client streaming සහ two-way streaming gRPC-Web clients support කරන්නේ නැහැ. Browser එකේ two-way messages වලට WebSockets පාවිච්චි කරන්න, නැත්නම් වෙන වෙනම calls.
+- **Client modes වැදගත්:** official grpc-web client එක stream කරන්නේ grpcwebtext mode එකේ විතරයි (base64 bodies); ඒකේ binary mode එක unary විතරයි. HTTP හරහා එක පැත්තකට stream කරන Server-Sent Events එක්ක සසඳලා බලන්න.
 
 **උදාහරණය**
 
@@ -466,9 +466,9 @@ Two colleagues on a call who don’t hang up between questions.
 
 **How it works**
 
-- **Translate once, at the edge::** only browser calls need gRPC-Web. Behind the proxy, services speak native gRPC, including client and two-way streaming.
-- **Deadline propagation::** a service that calls another passes on the time left, converted to a timeout so clock differences don’t matter. Java and Go do it automatically; C++ needs it switched on.
-- **One connection, many calls::** HTTP/2 multiplexes calls as streams. Because connections live long, a connection-level (L4) load balancer can pin all of a client’s calls to one server; gRPC usually needs request-level (L7) balancing.
+- **Translate once, at the edge:** only browser calls need gRPC-Web. Behind the proxy, services speak native gRPC, including client and two-way streaming.
+- **Deadline propagation:** a service that calls another passes on the time left, converted to a timeout so clock differences don’t matter. Java and Go do it automatically; C++ needs it switched on.
+- **One connection, many calls:** HTTP/2 multiplexes calls as streams. Because connections live long, a connection-level (L4) load balancer can pin all of a client’s calls to one server; gRPC usually needs request-level (L7) balancing.
 
 **Example**
 
@@ -481,9 +481,9 @@ mobile app ──grpc-timeout: 500m──► Orders ──grpc-timeout: 420m─�
 
 **මෙය වැඩ කරන හැටි**
 
-- **Edge එකේදී එක පාරක් translate කරන්න::** gRPC-Web ඕනේ browser calls වලට විතරයි. Proxy එකට පිටිපස්සෙන් services native gRPC කතා කරනවා, client සහ two-way streaming එක්කම.
-- **Deadline propagation::** වෙන service එකකට call කරන service එකක් ඉතුරු වෙලාව ඉස්සරහට දෙනවා, clocks වල වෙනස්කම් ප්‍රශ්නයක් නොවෙන්න timeout එකක් විදිහට. Java සහ Go ඒක automatic කරනවා; C++ වල ඒක on කරන්න ඕනේ.
-- **එක connection එකක්, calls ගොඩක්::** HTTP/2 calls streams විදිහට multiplex කරනවා. Connections ගොඩ කාලයක් තියෙන නිසා, connection-level (L4) load balancer එකක් client කෙනෙක්ගේ calls ඔක්කොම එක server එකකට සිර කරන්න පුළුවන්; gRPC වලට සාමාන්‍යයෙන් request-level (L7) balancing ඕනේ.
+- **Edge එකේදී එක පාරක් translate කරන්න:** gRPC-Web ඕනේ browser calls වලට විතරයි. Proxy එකට පිටිපස්සෙන් services native gRPC කතා කරනවා, client සහ two-way streaming එක්කම.
+- **Deadline propagation:** වෙන service එකකට call කරන service එකක් ඉතුරු වෙලාව ඉස්සරහට දෙනවා, clocks වල වෙනස්කම් ප්‍රශ්නයක් නොවෙන්න timeout එකක් විදිහට. Java සහ Go ඒක automatic කරනවා; C++ වල ඒක on කරන්න ඕනේ.
+- **එක connection එකක්, calls ගොඩක්:** HTTP/2 calls streams විදිහට multiplex කරනවා. Connections ගොඩ කාලයක් තියෙන නිසා, connection-level (L4) load balancer එකක් client කෙනෙක්ගේ calls ඔක්කොම එක server එකකට සිර කරන්න පුළුවන්; gRPC වලට සාමාන්‍යයෙන් request-level (L7) balancing ඕනේ.
 
 **උදාහරණය**
 
@@ -526,9 +526,9 @@ Seal කරපු envelope එකක් වගේ: post එකට නියම�
 
 **How it works**
 
-- **Generated, typed clients:** (protoc-gen-grpc-web, or protobuf-es with Connect) give every method and field a type; a changed contract fails the build, as with OpenAPI.
-- **Debugging::** binary payloads are unreadable in the network panel. Use a gRPC-Web DevTools extension, the text mode, or the Connect protocol’s JSON (@connectrpc/connect-web speaks Connect and gRPC-Web; Connect recommends JSON in browsers).
-- **When to choose it::** gRPC-Web fits when the backend is already gRPC and you want one contract for every client. REST or GraphQL fit public APIs, HTTP caching and tools that expect JSON. The Connect protocol sits in between: the same .proto, plain JSON over HTTP/1.1, real HTTP status codes and GET for calls without side effects.
+- **Generated, typed clients** (protoc-gen-grpc-web, or protobuf-es with Connect) give every method and field a type; a changed contract fails the build, as with OpenAPI.
+- **Debugging:** binary payloads are unreadable in the network panel. Use a gRPC-Web DevTools extension, the text mode, or the Connect protocol’s JSON (@connectrpc/connect-web speaks Connect and gRPC-Web; Connect recommends JSON in browsers).
+- **When to choose it:** gRPC-Web fits when the backend is already gRPC and you want one contract for every client. REST or GraphQL fit public APIs, HTTP caching and tools that expect JSON. The Connect protocol sits in between: the same .proto, plain JSON over HTTP/1.1, real HTTP status codes and GET for calls without side effects.
 
 **Example**
 
@@ -543,9 +543,9 @@ const order = await client.getOrder({ orderId: 1042n });   // typed: order.statu
 
 **මෙය වැඩ කරන හැටි**
 
-- **Generate කරපු, typed clients:** (protoc-gen-grpc-web, නැත්නම් Connect එක්ක protobuf-es) හැම method එකකටම field එකකටම type එකක් දෙනවා; contract එක වෙනස් වුණොත් OpenAPI වල වගේම build එක fail වෙනවා.
-- **Debugging::** binary payloads network panel එකේ කියවන්න බැහැ. gRPC-Web DevTools extension එකක්, text mode එක, නැත්නම් Connect protocol එකේ JSON පාවිච්චි කරන්න (@connectrpc/connect-web Connect සහ gRPC-Web දෙකම කතා කරනවා; browsers වල JSON පාවිච්චි කරන්න Connect recommend කරනවා).
-- **ඒක තෝරන්නේ කවදද::** backend එක දැනටමත් gRPC නම්, හැම client කෙනෙක්ටම එක contract එකක් ඕන නම් gRPC-Web ගැළපෙනවා. Public APIs, HTTP caching, JSON බලාපොරොත්තු වෙන tools වලට REST හරි GraphQL හරි ගැළපෙනවා. Connect protocol එක තියෙන්නේ මැද්දේ: එකම .proto එක, HTTP/1.1 හරහා සාමාන්‍ය JSON, ඇත්ත HTTP status codes, side effects නැති calls වලට GET.
+- **Generate කරපු, typed clients** (protoc-gen-grpc-web, නැත්නම් Connect එක්ක protobuf-es) හැම method එකකටම field එකකටම type එකක් දෙනවා; contract එක වෙනස් වුණොත් OpenAPI වල වගේම build එක fail වෙනවා.
+- **Debugging:** binary payloads network panel එකේ කියවන්න බැහැ. gRPC-Web DevTools extension එකක්, text mode එක, නැත්නම් Connect protocol එකේ JSON පාවිච්චි කරන්න (@connectrpc/connect-web Connect සහ gRPC-Web දෙකම කතා කරනවා; browsers වල JSON පාවිච්චි කරන්න Connect recommend කරනවා).
+- **ඒක තෝරන්නේ කවදද:** backend එක දැනටමත් gRPC නම්, හැම client කෙනෙක්ටම එක contract එකක් ඕන නම් gRPC-Web ගැළපෙනවා. Public APIs, HTTP caching, JSON බලාපොරොත්තු වෙන tools වලට REST හරි GraphQL හරි ගැළපෙනවා. Connect protocol එක තියෙන්නේ මැද්දේ: එකම .proto එක, HTTP/1.1 හරහා සාමාන්‍ය JSON, ඇත්ත HTTP status codes, side effects නැති calls වලට GET.
 
 **උදාහරණය**
 
@@ -598,9 +598,9 @@ Browser එක කෙලින්ම කුස්සියට ඇවිදගෙ
 
 **How it works**
 
-- **Without a proxy,:** nothing answers the preflight, so the POST is never sent.
-- **Even on the same origin,:** a gRPC server SHOULD answer a content type that doesn’t begin with application/grpc with 415 (gRPC over HTTP/2), and the browser couldn’t read the trailers anyway.
-- **The fix::** a proxy, or a server that speaks gRPC-Web itself.
+- **Without a proxy,** nothing answers the preflight, so the POST is never sent.
+- **Even on the same origin,** a gRPC server SHOULD answer a content type that doesn’t begin with application/grpc with 415 (gRPC over HTTP/2), and the browser couldn’t read the trailers anyway.
+- **The fix:** a proxy, or a server that speaks gRPC-Web itself.
 
 **Example**
 
@@ -616,9 +616,9 @@ Same origin or not: a gRPC server SHOULD answer application/grpc-web+proto with 
 
 **මෙය වැඩ කරන හැටි**
 
-- **Proxy එකක් නැතුව,:** preflight එකට කිසිම දෙයක් උත්තර දෙන්නේ නැහැ, ඒ නිසා POST එක කවදාවත් යන්නේ නැහැ.
-- **එකම origin එකේ වුණත්,:** application/grpc වලින් පටන් ගන්නේ නැති content type එකකට gRPC server එකක් 415 එක්ක උත්තර දෙන්න SHOULD (gRPC over HTTP/2), කොහොමත් browser එකට trailers කියවන්න බැහැ.
-- **විසඳුම::** proxy එකක්, නැත්නම් තනියම gRPC-Web කතා කරන server එකක්.
+- **Proxy එකක් නැතුව,** preflight එකට කිසිම දෙයක් උත්තර දෙන්නේ නැහැ, ඒ නිසා POST එක කවදාවත් යන්නේ නැහැ.
+- **එකම origin එකේ වුණත්,** application/grpc වලින් පටන් ගන්නේ නැති content type එකකට gRPC server එකක් 415 එක්ක උත්තර දෙන්න SHOULD (gRPC over HTTP/2), කොහොමත් browser එකට trailers කියවන්න බැහැ.
+- **විසඳුම:** proxy එකක්, නැත්නම් තනියම gRPC-Web කතා කරන server එකක්.
 
 **උදාහරණය**
 
@@ -670,8 +670,8 @@ Reusing an old phone number: friends who still have it saved call the new owner 
 
 **How it works**
 
-- **The wire format only carries numbers and types;:** both fields are strings, so the old app decodes the coupon silently as a note.
-- **The proto3 guide lists the risks::** data corruption and leaked personal data. Mobile apps make it worse: old versions stay installed for months.
+- **The wire format only carries numbers and types;** both fields are strings, so the old app decodes the coupon silently as a note.
+- **The proto3 guide lists the risks:** data corruption and leaked personal data. Mobile apps make it worse: old versions stay installed for months.
 
 **Example**
 
@@ -688,8 +688,8 @@ message Order {
 
 **මෙය වැඩ කරන හැටි**
 
-- **Wire format එකේ යන්නේ numbers සහ types විතරයි;:** fields දෙකම strings, ඒ නිසා පරණ app එක coupon එක නිශ්ශබ්දව note එකක් විදිහට decode කරනවා.
-- **proto3 guide එකේ අවදානම් list කරලා තියෙනවා::** data corruption සහ personal data leak වෙන එක. Mobile apps නිසා ඒක තවත් නරක වෙනවා: පරණ versions මාස ගාණක් install වෙලා තියෙනවා.
+- **Wire format එකේ යන්නේ numbers සහ types විතරයි;** fields දෙකම strings, ඒ නිසා පරණ app එක coupon එක නිශ්ශබ්දව note එකක් විදිහට decode කරනවා.
+- **proto3 guide එකේ අවදානම් list කරලා තියෙනවා:** data corruption සහ personal data leak වෙන එක. Mobile apps නිසා ඒක තවත් නරක වෙනවා: පරණ versions මාස ගාණක් install වෙලා තියෙනවා.
 
 **උදාහරණය**
 
@@ -736,8 +736,8 @@ Retiring an old phone number for good and giving the new service a fresh one: no
 
 **How it works**
 
-- **Deleting a field means reserving its number:** (and name, for JSON). Unknown fields are skipped by old readers, which is what makes adding fields safe.
-- **A breaking-change check in CI:** (buf breaking) catches reuse before it ships, as oasdiff does for OpenAPI.
+- **Deleting a field means reserving its number** (and name, for JSON). Unknown fields are skipped by old readers, which is what makes adding fields safe.
+- **A breaking-change check in CI** (buf breaking) catches reuse before it ships, as oasdiff does for OpenAPI.
 
 **Example**
 
@@ -756,8 +756,8 @@ message Order {
 
 **මෙය වැඩ කරන හැටි**
 
-- **Field එකක් අයින් කරනවා කියන්නේ ඒකේ number එක reserve කරන එක:** (JSON වලට නමත්). පරණ readers නොදන්න fields මඟහරිනවා, fields එකතු කරන එක safe වෙන්නේ ඒ නිසා.
-- **CI එකේ breaking-change check එකක්:** (buf breaking) OpenAPI වලට oasdiff වගේම, ship වෙන්න කලින් ආයෙ පාවිච්චිය අල්ලනවා.
+- **Field එකක් අයින් කරනවා කියන්නේ ඒකේ number එක reserve කරන එක** (JSON වලට නමත්). පරණ readers නොදන්න fields මඟහරිනවා, fields එකතු කරන එක safe වෙන්නේ ඒ නිසා.
+- **CI එකේ breaking-change check එකක්** (buf breaking) OpenAPI වලට oasdiff වගේම, ship වෙන්න කලින් ආයෙ පාවිච්චිය අල්ලනවා.
 
 **උදාහරණය**
 

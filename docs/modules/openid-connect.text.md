@@ -42,10 +42,10 @@ Hotel room card එකකින් දොරවල් ඇරෙනවා, හැ
 
 **How it works**
 
-- **OpenID Connect is an identity layer on top of OAuth 2.0 (Core §1.3)::** the Relying Party (RP, the client) asks the OpenID Provider (OP, the authorization server) to authenticate the user, and gets an ID token with claims about that sign-in, usually with an access token.
-- **Ask for it with scope=openid::** OpenID Connect requests MUST contain it (§3.1.2.1).
-- **An access token isn’t a sign-in.:** It’s meant for an API, may not say who the user is, and might have been issued to another app. Treating “I got a token” as “the user logged in” is the classic OAuth mistake that OpenID Connect fixes.
-- **Not always needed::** RFC 10017 §7.1: a first-party app can use OpenID Connect to sign in and then a plain session cookie, without access tokens between its own front end and back end.
+- **OpenID Connect is an identity layer on top of OAuth 2.0 (Core §1.3):** the Relying Party (RP, the client) asks the OpenID Provider (OP, the authorization server) to authenticate the user, and gets an ID token with claims about that sign-in, usually with an access token.
+- **Ask for it with scope=openid:** OpenID Connect requests MUST contain it (§3.1.2.1).
+- **An access token isn’t a sign-in.** It’s meant for an API, may not say who the user is, and might have been issued to another app. Treating “I got a token” as “the user logged in” is the classic OAuth mistake that OpenID Connect fixes.
+- **Not always needed:** RFC 10017 §7.1: a first-party app can use OpenID Connect to sign in and then a plain session cookie, without access tokens between its own front end and back end.
 
 **Example**
 
@@ -58,10 +58,10 @@ OpenID Connect: ID token     → Price Tracker  (who signed in, and when)
 
 **මෙය වැඩ කරන හැටි**
 
-- **OpenID Connect කියන්නේ OAuth 2.0 උඩින් තියෙන identity layer එකක් (Core §1.3)::** Relying Party එක (RP, client එක) user ව authenticate කරන්න කියලා OpenID Provider ගෙන් (OP, authorization server එක) ඉල්ලනවා. ඒ sign-in එක ගැන claims තියෙන ID token එකක් ලැබෙනවා, බොහෝ විට access token එකකුත් එක්ක.
-- **ඒක ඉල්ලන්නේ scope=openid එකෙන්::** OpenID Connect requests වල ඒක තියෙන්නම ඕනේ (MUST) (§3.1.2.1).
-- **Access token එකක් කියන්නේ sign-in එකක් නෙවෙයි.:** ඒක හදලා තියෙන්නේ API එකකට, user කවුද කියලා ඒකේ නැති වෙන්න පුළුවන්, වෙන app එකකට දීපු එකක් වෙන්නත් පුළුවන්. “මට token එකක් ලැබුණා” කියන එක “user login වුණා” කියලා හිතන එක තමයි OpenID Connect හදන පරණ OAuth වැරැද්ද.
-- **හැම වෙලේම ඕනේ නැහැ::** RFC 10017 §7.1: first-party app එකකට OpenID Connect වලින් sign in වෙලා, ඊට පස්සේ සාමාන්‍ය session cookie එකක් පාවිච්චි කරන්න පුළුවන්, තමන්ගේම front end එකයි back end එකයි අතර access tokens නැතුව.
+- **OpenID Connect කියන්නේ OAuth 2.0 උඩින් තියෙන identity layer එකක් (Core §1.3):** Relying Party එක (RP, client එක) user ව authenticate කරන්න කියලා OpenID Provider ගෙන් (OP, authorization server එක) ඉල්ලනවා. ඒ sign-in එක ගැන claims තියෙන ID token එකක් ලැබෙනවා, බොහෝ විට access token එකකුත් එක්ක.
+- **ඒක ඉල්ලන්නේ scope=openid එකෙන්:** OpenID Connect requests වල ඒක තියෙන්නම ඕනේ (MUST) (§3.1.2.1).
+- **Access token එකක් කියන්නේ sign-in එකක් නෙවෙයි.** ඒක හදලා තියෙන්නේ API එකකට, user කවුද කියලා ඒකේ නැති වෙන්න පුළුවන්, වෙන app එකකට දීපු එකක් වෙන්නත් පුළුවන්. “මට token එකක් ලැබුණා” කියන එක “user login වුණා” කියලා හිතන එක තමයි OpenID Connect හදන පරණ OAuth වැරැද්ද.
+- **හැම වෙලේම ඕනේ නැහැ:** RFC 10017 §7.1: first-party app එකකට OpenID Connect වලින් sign in වෙලා, ඊට පස්සේ සාමාන්‍ය session cookie එකක් පාවිච්චි කරන්න පුළුවන්, තමන්ගේම front end එකයි back end එකයි අතර access tokens නැතුව.
 
 **උදාහරණය**
 
@@ -104,10 +104,10 @@ Email එකක තියෙන number එකක් විශ්වාස කර
 
 **How it works**
 
-- **The configuration:** lives at the issuer URL + /.well-known/openid-configuration (Discovery §4). It lists the issuer, authorization_endpoint, token_endpoint, userinfo_endpoint, jwks_uri, and the supported scopes and algorithms (§3).
-- **Its issuer MUST be identical:** to the URL it was fetched from, and to the iss in every ID token (§4.3).
-- **jwks_uri:** returns the provider’s public signing keys (a JWK Set), each with a kid. Providers rotate keys; clients cache the set and fetch it again when a token names a kid they don’t know.
-- **Libraries do this for you:** (openid-client, Spring Security, ASP.NET Core): you configure the issuer URL and they read the rest.
+- **The configuration** lives at the issuer URL + /.well-known/openid-configuration (Discovery §4). It lists the issuer, authorization_endpoint, token_endpoint, userinfo_endpoint, jwks_uri, and the supported scopes and algorithms (§3).
+- **Its issuer MUST be identical** to the URL it was fetched from, and to the iss in every ID token (§4.3).
+- **jwks_uri** returns the provider’s public signing keys (a JWK Set), each with a kid. Providers rotate keys; clients cache the set and fetch it again when a token names a kid they don’t know.
+- **Libraries do this for you** (openid-client, Spring Security, ASP.NET Core): you configure the issuer URL and they read the rest.
 
 **Example**
 
@@ -132,10 +132,10 @@ Content-Type: application/json
 
 **මෙය වැඩ කරන හැටි**
 
-- **Configuration එක:** තියෙන්නේ issuer URL එක + /.well-known/openid-configuration වල (Discovery §4). ඒකේ issuer, authorization_endpoint, token_endpoint, userinfo_endpoint, jwks_uri, සහ support කරන scopes සහ algorithms තියෙනවා (§3).
-- **ඒකේ issuer එක හරියටම එකම වෙන්න ඕනේ (MUST):** ඒක ගත්තු URL එකටයි, හැම ID token එකකම iss එකටයි (§4.3).
-- **jwks_uri:** එකෙන් provider ගේ public signing keys එනවා (JWK Set එකක්), හැම එකකටම kid එකක් එක්ක. Providers ලා keys මාරු කරනවා; clients ඒ set එක cache කරගෙන, තමන් නොදන්න kid එකක් token එකක තිබ්බොත් ආයෙත් ගන්නවා.
-- **Libraries ඔයා වෙනුවෙන් මේක කරනවා:** (openid-client, Spring Security, ASP.NET Core): ඔයා issuer URL එක දෙනවා, ඉතුරු ටික ඒවා කියවගන්නවා.
+- **Configuration එක** තියෙන්නේ issuer URL එක + /.well-known/openid-configuration වල (Discovery §4). ඒකේ issuer, authorization_endpoint, token_endpoint, userinfo_endpoint, jwks_uri, සහ support කරන scopes සහ algorithms තියෙනවා (§3).
+- **ඒකේ issuer එක හරියටම එකම වෙන්න ඕනේ (MUST)** ඒක ගත්තු URL එකටයි, හැම ID token එකකම iss එකටයි (§4.3).
+- **jwks_uri** එකෙන් provider ගේ public signing keys එනවා (JWK Set එකක්), හැම එකකටම kid එකක් එක්ක. Providers ලා keys මාරු කරනවා; clients ඒ set එක cache කරගෙන, තමන් නොදන්න kid එකක් token එකක තිබ්බොත් ආයෙත් ගන්නවා.
+- **Libraries ඔයා වෙනුවෙන් මේක කරනවා** (openid-client, Spring Security, ASP.NET Core): ඔයා issuer URL එක දෙනවා, ඉතුරු ටික ඒවා කියවගන්නවා.
 
 **උදාහරණය**
 
@@ -192,10 +192,10 @@ Price Tracker ඔයාව note එකක් එක්ක front desk එකට �
 
 **How it works**
 
-- **The same authorization code flow as OAuth (Core §3.1.2.1),:** plus openid in the scope. profile and email ask for those claims (§5.4).
-- **nonce (§2, §15.5.2)::** a random value bound to the browser session, for example the hash of a value in an HttpOnly cookie. The provider copies it into the ID token, and the RP checks it, so a token from another sign-in can’t be replayed. It also protects against CSRF (RFC 9700 §2.1).
-- **state and PKCE:** work as in the OAuth 2.0 module; RFC 9700 §2.1.1 recommends PKCE for confidential clients too.
-- **Useful extras::** prompt=login (log in again), prompt=none (no screens: fail if not already signed in) and max_age (how old the login may be; auth_time then comes back in the ID token).
+- **The same authorization code flow as OAuth (Core §3.1.2.1),** plus openid in the scope. profile and email ask for those claims (§5.4).
+- **nonce (§2, §15.5.2):** a random value bound to the browser session, for example the hash of a value in an HttpOnly cookie. The provider copies it into the ID token, and the RP checks it, so a token from another sign-in can’t be replayed. It also protects against CSRF (RFC 9700 §2.1).
+- **state and PKCE** work as in the OAuth 2.0 module; RFC 9700 §2.1.1 recommends PKCE for confidential clients too.
+- **Useful extras:** prompt=login (log in again), prompt=none (no screens: fail if not already signed in) and max_age (how old the login may be; auth_time then comes back in the ID token).
 
 **Example**
 
@@ -214,10 +214,10 @@ Host: accounts.shop.example
 
 **මෙය වැඩ කරන හැටි**
 
-- **OAuth වල authorization code flow එකමයි (Core §3.1.2.1),:** scope එකට openid එකතු වෙනවා. profile සහ email වලින් ඒ claims ඉල්ලනවා (§5.4).
-- **nonce (§2, §15.5.2)::** browser session එකට බැඳුණු random value එකක්, උදාහරණයක් විදිහට HttpOnly cookie එකක තියෙන value එකක hash එක. Provider ඒක ID token එකට copy කරනවා, RP එක ඒක check කරනවා, ඒ නිසා වෙන sign-in එකක token එකක් replay කරන්න බැහැ. CSRF වලිනුත් ආරක්ෂා කරනවා (RFC 9700 §2.1).
-- **state සහ PKCE:** වැඩ කරන්නේ OAuth 2.0 module එකේ වගේමයි; RFC 9700 §2.1.1 confidential clients වලටත් PKCE නිර්දේශ කරනවා.
-- **ප්‍රයෝජනවත් තව දේවල්::** prompt=login (ආයෙත් login වෙන්න), prompt=none (screens නැහැ: දැනටමත් sign in වෙලා නැත්නම් fail වෙනවා) සහ max_age (login එක කොච්චර පරණ වෙන්න පුළුවන්ද; එතකොට auth_time එක ID token එකේ එනවා).
+- **OAuth වල authorization code flow එකමයි (Core §3.1.2.1),** scope එකට openid එකතු වෙනවා. profile සහ email වලින් ඒ claims ඉල්ලනවා (§5.4).
+- **nonce (§2, §15.5.2):** browser session එකට බැඳුණු random value එකක්, උදාහරණයක් විදිහට HttpOnly cookie එකක තියෙන value එකක hash එක. Provider ඒක ID token එකට copy කරනවා, RP එක ඒක check කරනවා, ඒ නිසා වෙන sign-in එකක token එකක් replay කරන්න බැහැ. CSRF වලිනුත් ආරක්ෂා කරනවා (RFC 9700 §2.1).
+- **state සහ PKCE** වැඩ කරන්නේ OAuth 2.0 module එකේ වගේමයි; RFC 9700 §2.1.1 confidential clients වලටත් PKCE නිර්දේශ කරනවා.
+- **ප්‍රයෝජනවත් තව දේවල්:** prompt=login (ආයෙත් login වෙන්න), prompt=none (screens නැහැ: දැනටමත් sign in වෙලා නැත්නම් fail වෙනවා) සහ max_age (login එක කොච්චර පරණ වෙන්න පුළුවන්ද; එතකොට auth_time එක ID token එකේ එනවා).
 
 **උදාහරණය**
 
@@ -266,10 +266,10 @@ Conference එකක desk එකෙන් ඔයාගේ නම තියෙන
 
 **How it works**
 
-- **The token request:** is the OAuth one (RFC 6749 §4.1.3), with client authentication.
-- **The token response:** adds id_token (Core §3.1.3.3), a JWT signed by the provider.
-- **The ID token is for the RP only::** its aud is the RP’s client_id. It isn’t sent to APIs (scenario “The ID token sent to the API”).
-- **Its exp isn’t the end of the session (§2)::** it only limits how long the token may be accepted for signing in. The RP keeps its own session (step 7).
+- **The token request** is the OAuth one (RFC 6749 §4.1.3), with client authentication.
+- **The token response** adds id_token (Core §3.1.3.3), a JWT signed by the provider.
+- **The ID token is for the RP only:** its aud is the RP’s client_id. It isn’t sent to APIs (scenario “The ID token sent to the API”).
+- **Its exp isn’t the end of the session (§2):** it only limits how long the token may be accepted for signing in. The RP keeps its own session (step 7).
 
 **Example**
 
@@ -286,10 +286,10 @@ Cache-Control: no-store
 
 **මෙය වැඩ කරන හැටි**
 
-- **Token request එක:** OAuth එකේ එකමයි (RFC 6749 §4.1.3), client authentication එක්ක.
-- **Token response එකට:** id_token එකතු වෙනවා (Core §3.1.3.3), provider අත්සන් කරපු JWT එකක්.
-- **ID token එක RP එකට විතරයි::** ඒකේ aud එක RP එකේ client_id එක. ඒක APIs වලට යවන්නේ නැහැ (scenario “ID token එක API එකට යවනවා”).
-- **ඒකේ exp එක session එකේ අවසානය නෙවෙයි (§2)::** sign in වෙන්න ඒ token එක කොච්චර වෙලා පිළිගන්නවද කියන එක විතරයි ඒකෙන් සීමා වෙන්නේ. RP එක තමන්ගේම session එකක් තියාගන්නවා (පියවර 7).
+- **Token request එක** OAuth එකේ එකමයි (RFC 6749 §4.1.3), client authentication එක්ක.
+- **Token response එකට** id_token එකතු වෙනවා (Core §3.1.3.3), provider අත්සන් කරපු JWT එකක්.
+- **ID token එක RP එකට විතරයි:** ඒකේ aud එක RP එකේ client_id එක. ඒක APIs වලට යවන්නේ නැහැ (scenario “ID token එක API එකට යවනවා”).
+- **ඒකේ exp එක session එකේ අවසානය නෙවෙයි (§2):** sign in වෙන්න ඒ token එක කොච්චර වෙලා පිළිගන්නවද කියන එක විතරයි ඒකෙන් සීමා වෙන්නේ. RP එක තමන්ගේම session එකක් තියාගන්නවා (පියවර 7).
 
 **උදාහරණය**
 
@@ -336,12 +336,12 @@ Name card එක විශ්වාස කරන්න කලින් Price Tra
 
 **How it works**
 
-- **iss:** MUST exactly match the issuer from Discovery (Core §3.1.3.7).
-- **aud:** MUST contain the RP’s client_id; a token with extra audiences the RP doesn’t trust MUST be rejected.
-- **exp::** the current time MUST be before it. A few minutes’ leeway for clock differences is allowed (§2).
-- **nonce::** if one was sent, it MUST be present and the same.
-- **The signature:** is checked with the key whose kid matches, from the issuer’s JWKS. A nuance: an ID token received straight from the token endpoint over TLS MAY be trusted without this check; any other MUST be checked, and libraries usually check every one.
-- **auth_time and acr:** say when and how the user logged in, for apps that need a recent or strong login.
+- **iss** MUST exactly match the issuer from Discovery (Core §3.1.3.7).
+- **aud** MUST contain the RP’s client_id; a token with extra audiences the RP doesn’t trust MUST be rejected.
+- **exp:** the current time MUST be before it. A few minutes’ leeway for clock differences is allowed (§2).
+- **nonce:** if one was sent, it MUST be present and the same.
+- **The signature** is checked with the key whose kid matches, from the issuer’s JWKS. A nuance: an ID token received straight from the token endpoint over TLS MAY be trusted without this check; any other MUST be checked, and libraries usually check every one.
+- **auth_time and acr** say when and how the user logged in, for apps that need a recent or strong login.
 
 **Example**
 
@@ -358,12 +358,12 @@ sub     24400320                             → this is the user
 
 **මෙය වැඩ කරන හැටි**
 
-- **iss:** Discovery එකේ issuer එකට හරියටම ගැළපෙන්න ඕනේ (MUST) (Core §3.1.3.7).
-- **aud:** එකේ RP එකේ client_id එක තියෙන්නම ඕනේ (MUST); RP එක විශ්වාස නොකරන වෙනත් audiences තියෙන token එකක් ප්‍රතික්ෂේප කරන්නම ඕනේ (MUST).
-- **exp::** දැන් වෙලාව ඊට කලින් වෙන්න ඕනේ (MUST). ඔරලෝසු වල වෙනස්කම් වලට විනාඩි කීපයක ඉඩක් දෙන්න පුළුවන් (§2).
-- **nonce::** එකක් යැව්වා නම්, ඒක තියෙන්නම ඕනේ, ඒකම වෙන්නත් ඕනේ (MUST).
-- **Signature එක:** check කරන්නේ issuer ගේ JWKS එකේ kid එක ගැළපෙන key එකෙන්. පොඩි දෙයක්: token endpoint එකෙන් TLS හරහා කෙලින්ම ලැබුණු ID token එකක් මේ check එක නැතුව විශ්වාස කරන්න පුළුවන් (MAY); අනිත් ඕනම එකක් check කරන්නම ඕනේ (MUST), libraries සාමාන්‍යයෙන් හැම එකක්ම check කරනවා.
-- **auth_time සහ acr:** වලින් user login වුණේ කවදද, කොහොමද කියලා කියනවා, අලුත් නැත්නම් ශක්තිමත් login එකක් ඕන apps වලට.
+- **iss** Discovery එකේ issuer එකට හරියටම ගැළපෙන්න ඕනේ (MUST) (Core §3.1.3.7).
+- **aud** එකේ RP එකේ client_id එක තියෙන්නම ඕනේ (MUST); RP එක විශ්වාස නොකරන වෙනත් audiences තියෙන token එකක් ප්‍රතික්ෂේප කරන්නම ඕනේ (MUST).
+- **exp:** දැන් වෙලාව ඊට කලින් වෙන්න ඕනේ (MUST). ඔරලෝසු වල වෙනස්කම් වලට විනාඩි කීපයක ඉඩක් දෙන්න පුළුවන් (§2).
+- **nonce:** එකක් යැව්වා නම්, ඒක තියෙන්නම ඕනේ, ඒකම වෙන්නත් ඕනේ (MUST).
+- **Signature එක** check කරන්නේ issuer ගේ JWKS එකේ kid එක ගැළපෙන key එකෙන්. පොඩි දෙයක්: token endpoint එකෙන් TLS හරහා කෙලින්ම ලැබුණු ID token එකක් මේ check එක නැතුව විශ්වාස කරන්න පුළුවන් (MAY); අනිත් ඕනම එකක් check කරන්නම ඕනේ (MUST), libraries සාමාන්‍යයෙන් හැම එකක්ම check කරනවා.
+- **auth_time සහ acr** වලින් user login වුණේ කවදද, කොහොමද කියලා කියනවා, අලුත් නැත්නම් ශක්තිමත් login එකක් ඕන apps වලට.
 
 **උදාහරණය**
 
@@ -410,10 +410,10 @@ Library card number එකෙන් ඒ ඔයා කියලා ඔප්ප�
 
 **How it works**
 
-- **UserInfo is an OAuth-protected resource (Core §5.3)::** a GET with Authorization: Bearer, over TLS.
-- **Which claims:** depends on the scopes (§5.4): profile (name, picture, locale, …), email (email, email_verified), address, phone. In the code flow they come from UserInfo; providers may also put some into the ID token.
-- **The sub MUST match:** the ID token’s; if it doesn’t, the response MUST NOT be used (§5.3.2).
-- **email_verified:** says whether the provider checked the address. It matters in the scenario “Matching accounts by email”.
+- **UserInfo is an OAuth-protected resource (Core §5.3):** a GET with Authorization: Bearer, over TLS.
+- **Which claims** depends on the scopes (§5.4): profile (name, picture, locale, …), email (email, email_verified), address, phone. In the code flow they come from UserInfo; providers may also put some into the ID token.
+- **The sub MUST match** the ID token’s; if it doesn’t, the response MUST NOT be used (§5.3.2).
+- **email_verified** says whether the provider checked the address. It matters in the scenario “Matching accounts by email”.
 
 **Example**
 
@@ -433,10 +433,10 @@ Content-Type: application/json
 
 **මෙය වැඩ කරන හැටි**
 
-- **UserInfo කියන්නේ OAuth වලින් ආරක්ෂා කරපු resource එකක් (Core §5.3)::** TLS හරහා, Authorization: Bearer එක්ක GET එකක්.
-- **මොන claims ද:** කියන එක scopes මත තීරණය වෙනවා (§5.4): profile (name, picture, locale, …), email (email, email_verified), address, phone. Code flow එකේ ඒවා එන්නේ UserInfo එකෙන්; providers ලාට සමහර ඒවා ID token එකටත් දාන්න පුළුවන්.
-- **sub එක ID token එකේ එකට ගැළපෙන්නම ඕනේ (MUST);:** නැත්නම් response එක පාවිච්චි කරන්න බැහැ (MUST NOT) (§5.3.2).
-- **email_verified:** එකෙන් කියනවා provider ඒ address එක check කළාද කියලා. “Email එකෙන් accounts ගළපනවා” scenario එකේදී ඒක වැදගත් වෙනවා.
+- **UserInfo කියන්නේ OAuth වලින් ආරක්ෂා කරපු resource එකක් (Core §5.3):** TLS හරහා, Authorization: Bearer එක්ක GET එකක්.
+- **මොන claims ද** කියන එක scopes මත තීරණය වෙනවා (§5.4): profile (name, picture, locale, …), email (email, email_verified), address, phone. Code flow එකේ ඒවා එන්නේ UserInfo එකෙන්; providers ලාට සමහර ඒවා ID token එකටත් දාන්න පුළුවන්.
+- **sub එක ID token එකේ එකට ගැළපෙන්නම ඕනේ (MUST);** නැත්නම් response එක පාවිච්චි කරන්න බැහැ (MUST NOT) (§5.3.2).
+- **email_verified** එකෙන් කියනවා provider ඒ address එක check කළාද කියලා. “Email එකෙන් accounts ගළපනවා” scenario එකේදී ඒක වැදගත් වෙනවා.
 
 **උදාහරණය**
 
@@ -488,9 +488,9 @@ Price Tracker ඔයාව ලියාගන්නේ “කඩේ desk එක 
 
 **How it works**
 
-- **iss + sub together are the only stable identifier (Core §5.7).:** sub is unique and never reassigned within its issuer (§2); emails, phone numbers and usernames can change or be reused, and MUST NOT be used as unique identifiers.
-- **Linking providers:** (Ana using Other Login too) is a separate, deliberate step: while she’s signed in, she signs in with the second provider, and the RP stores both pairs.
-- **The RP’s own session::** after the sign-in, the server sets an HttpOnly, Secure, SameSite session cookie and keeps the tokens on the server (RFC 10017 §6.1.2.4, the BFF pattern). The ID token’s exp doesn’t end this session.
+- **iss + sub together are the only stable identifier (Core §5.7).** sub is unique and never reassigned within its issuer (§2); emails, phone numbers and usernames can change or be reused, and MUST NOT be used as unique identifiers.
+- **Linking providers** (Ana using Other Login too) is a separate, deliberate step: while she’s signed in, she signs in with the second provider, and the RP stores both pairs.
+- **The RP’s own session:** after the sign-in, the server sets an HttpOnly, Secure, SameSite session cookie and keeps the tokens on the server (RFC 10017 §6.1.2.4, the BFF pattern). The ID token’s exp doesn’t end this session.
 
 **Example**
 
@@ -507,9 +507,9 @@ CREATE TABLE user_logins (
 
 **මෙය වැඩ කරන හැටි**
 
-- **iss + sub දෙකම එකට තමයි එකම ස්ථාවර identifier එක (Core §5.7).:** sub එක ඒකේ issuer ඇතුළේ unique, කවදාවත් වෙන කෙනෙක්ට දෙන්නේ නැහැ (§2); emails, phone numbers සහ usernames වෙනස් වෙන්න, ආයෙත් පාවිච්චි වෙන්න පුළුවන්, ඒවා unique identifiers විදිහට පාවිච්චි කරන්නම බැහැ (MUST NOT).
-- **Providers ලා link කරන එක:** (Ana Other Login එකත් පාවිච්චි කරන එක) වෙනම, හිතලා කරන පියවරක්: sign in වෙලා ඉන්න ගමන් එයා දෙවෙනි provider ගෙනුත් sign in වෙනවා, RP එක pairs දෙකම තියාගන්නවා.
-- **RP එකේම session එක::** sign in වුණාට පස්සේ server එක HttpOnly, Secure, SameSite session cookie එකක් set කරලා tokens server එකේ තියාගන්නවා (RFC 10017 §6.1.2.4, BFF pattern එක). ID token එකේ exp එකෙන් මේ session එක ඉවර වෙන්නේ නැහැ.
+- **iss + sub දෙකම එකට තමයි එකම ස්ථාවර identifier එක (Core §5.7).** sub එක ඒකේ issuer ඇතුළේ unique, කවදාවත් වෙන කෙනෙක්ට දෙන්නේ නැහැ (§2); emails, phone numbers සහ usernames වෙනස් වෙන්න, ආයෙත් පාවිච්චි වෙන්න පුළුවන්, ඒවා unique identifiers විදිහට පාවිච්චි කරන්නම බැහැ (MUST NOT).
+- **Providers ලා link කරන එක** (Ana Other Login එකත් පාවිච්චි කරන එක) වෙනම, හිතලා කරන පියවරක්: sign in වෙලා ඉන්න ගමන් එයා දෙවෙනි provider ගෙනුත් sign in වෙනවා, RP එක pairs දෙකම තියාගන්නවා.
+- **RP එකේම session එක:** sign in වුණාට පස්සේ server එක HttpOnly, Secure, SameSite session cookie එකක් set කරලා tokens server එකේ තියාගන්නවා (RFC 10017 §6.1.2.4, BFF pattern එක). ID token එකේ exp එකෙන් මේ session එක ඉවර වෙන්නේ නැහැ.
 
 **උදාහරණය**
 
@@ -556,10 +556,10 @@ Visitor badge එක reception එකට ආපහු දෙනවා වගේ,
 
 **How it works**
 
-- **Two sessions::** the RP’s and the provider’s. Ending only the RP’s leaves Ana signed in at Shop Accounts, so the next “Sign in” finishes without a password.
-- **RP-initiated logout (RP-Initiated Logout §2)::** redirect to end_session_endpoint with id_token_hint (RECOMMENDED), post_logout_redirect_uri (registered in advance) and state.
-- **Back-channel logout (Back-Channel Logout §2)::** the provider POSTs a logout token to the RP’s registered URI. It’s a signed JWT with iss, aud, iat, exp, jti, an events claim, and sub or sid (or both). It MUST NOT contain a nonce, so it can’t pass as an ID token. The RP validates it and ends the matching sessions.
-- **Front-channel logout:** (hidden iframes) relies on third-party cookies, which browsers increasingly block; back-channel works server to server.
+- **Two sessions:** the RP’s and the provider’s. Ending only the RP’s leaves Ana signed in at Shop Accounts, so the next “Sign in” finishes without a password.
+- **RP-initiated logout (RP-Initiated Logout §2):** redirect to end_session_endpoint with id_token_hint (RECOMMENDED), post_logout_redirect_uri (registered in advance) and state.
+- **Back-channel logout (Back-Channel Logout §2):** the provider POSTs a logout token to the RP’s registered URI. It’s a signed JWT with iss, aud, iat, exp, jti, an events claim, and sub or sid (or both). It MUST NOT contain a nonce, so it can’t pass as an ID token. The RP validates it and ends the matching sessions.
+- **Front-channel logout** (hidden iframes) relies on third-party cookies, which browsers increasingly block; back-channel works server to server.
 
 **Example**
 
@@ -581,10 +581,10 @@ logout_token=eyJhbGciOi…
 
 **මෙය වැඩ කරන හැටි**
 
-- **Sessions දෙකක්::** RP එකේ එකයි provider ගේ එකයි. RP එකේ එක විතරක් ඉවර කළොත් Ana තාමත් Shop Accounts එකේ sign in වෙලා, ඒ නිසා ඊළඟ “Sign in” එක password එකක් නැතුව ඉවර වෙනවා.
-- **RP-initiated logout (RP-Initiated Logout §2)::** id_token_hint (RECOMMENDED), post_logout_redirect_uri (කලින් register කරපු) සහ state එක්ක end_session_endpoint එකට redirect කරනවා.
-- **Back-channel logout (Back-Channel Logout §2)::** provider RP එකේ register කරපු URI එකට logout token එකක් POST කරනවා. ඒක iss, aud, iat, exp, jti, events claim එකක්, සහ sub නැත්නම් sid (නැත්නම් දෙකම) තියෙන signed JWT එකක්. ඒකේ nonce එකක් තියෙන්න බැහැ (MUST NOT), ඒ නිසා ඒක ID token එකක් විදිහට පෙන්නන්න බැහැ. RP එක ඒක validate කරලා ගැළපෙන sessions ඉවර කරනවා.
-- **Front-channel logout:** (hidden iframes) රඳා පවතින්නේ third-party cookies මත, browsers දැන් දැන් ඒවා block කරනවා; back-channel වැඩ කරන්නේ server එකෙන් server එකට.
+- **Sessions දෙකක්:** RP එකේ එකයි provider ගේ එකයි. RP එකේ එක විතරක් ඉවර කළොත් Ana තාමත් Shop Accounts එකේ sign in වෙලා, ඒ නිසා ඊළඟ “Sign in” එක password එකක් නැතුව ඉවර වෙනවා.
+- **RP-initiated logout (RP-Initiated Logout §2):** id_token_hint (RECOMMENDED), post_logout_redirect_uri (කලින් register කරපු) සහ state එක්ක end_session_endpoint එකට redirect කරනවා.
+- **Back-channel logout (Back-Channel Logout §2):** provider RP එකේ register කරපු URI එකට logout token එකක් POST කරනවා. ඒක iss, aud, iat, exp, jti, events claim එකක්, සහ sub නැත්නම් sid (නැත්නම් දෙකම) තියෙන signed JWT එකක්. ඒකේ nonce එකක් තියෙන්න බැහැ (MUST NOT), ඒ නිසා ඒක ID token එකක් විදිහට පෙන්නන්න බැහැ. RP එක ඒක validate කරලා ගැළපෙන sessions ඉවර කරනවා.
+- **Front-channel logout** (hidden iframes) රඳා පවතින්නේ third-party cookies මත, browsers දැන් දැන් ඒවා block කරනවා; back-channel වැඩ කරන්නේ server එකෙන් server එකට.
 
 **උදාහරණය**
 
@@ -644,9 +644,9 @@ ID එක බලන්නේ නැතුව, හරි නම කියන ඕ�
 
 **How it works**
 
-- **Emails MUST NOT be used as unique identifiers (Core §5.7);:** only iss + sub are stable. Real account takeovers have happened this way, when apps trusted unverified email claims.
-- **Key accounts by iss + sub,:** and never link accounts automatically by email.
-- **If you do link,:** require email_verified: true from a provider you trust for that domain, and make the user sign in to the existing account first.
+- **Emails MUST NOT be used as unique identifiers (Core §5.7);** only iss + sub are stable. Real account takeovers have happened this way, when apps trusted unverified email claims.
+- **Key accounts by iss + sub,** and never link accounts automatically by email.
+- **If you do link,** require email_verified: true from a provider you trust for that domain, and make the user sign in to the existing account first.
 
 **Example**
 
@@ -663,9 +663,9 @@ SELECT user_id FROM user_logins
 
 **මෙය වැඩ කරන හැටි**
 
-- **Emails unique identifiers විදිහට පාවිච්චි කරන්නම බැහැ (MUST NOT) (Core §5.7);:** ස්ථාවර iss + sub විතරයි. Verify නොකරපු email claims apps විශ්වාස කරපු නිසා ඇත්තටම accounts හොරකම් වෙලා තියෙනවා.
-- **Accounts තියාගන්න iss + sub වලින්,:** කවදාවත් email එකෙන් ඉබේම accounts link කරන්න එපා.
-- **Link කරනවා නම්,:** ඒ domain එකට ඔයා විශ්වාස කරන provider කෙනෙක්ගෙන් email_verified: true තියෙන්න ඕනේ, user මුලින්ම තියෙන account එකට sign in වෙන්නත් ඕනේ.
+- **Emails unique identifiers විදිහට පාවිච්චි කරන්නම බැහැ (MUST NOT) (Core §5.7);** ස්ථාවර iss + sub විතරයි. Verify නොකරපු email claims apps විශ්වාස කරපු නිසා ඇත්තටම accounts හොරකම් වෙලා තියෙනවා.
+- **Accounts තියාගන්න iss + sub වලින්,** කවදාවත් email එකෙන් ඉබේම accounts link කරන්න එපා.
+- **Link කරනවා නම්,** ඒ domain එකට ඔයා විශ්වාස කරන provider කෙනෙක්ගෙන් email_verified: true තියෙන්න ඕනේ, user මුලින්ම තියෙන account එකට sign in වෙන්නත් ඕනේ.
 
 **උදාහරණය**
 
@@ -718,9 +718,9 @@ Cinema එකේ passport එක පෙන්නනවා වගේ: ඒක ඇ�
 
 **How it works**
 
-- **The ID token is for the RP:** (aud = client_id, Core §2); APIs take access tokens.
-- **Why APIs MUST check the audience (RFC 9700 §2.3)::** an API that checks only the signature and iss would accept this token, and any other token from the same provider.
-- **The fix::** send the access token to APIs, and use the ID token only to sign the user in.
+- **The ID token is for the RP** (aud = client_id, Core §2); APIs take access tokens.
+- **Why APIs MUST check the audience (RFC 9700 §2.3):** an API that checks only the signature and iss would accept this token, and any other token from the same provider.
+- **The fix:** send the access token to APIs, and use the ID token only to sign the user in.
 
 **Example**
 
@@ -738,9 +738,9 @@ WWW-Authenticate: Bearer error="invalid_token",
 
 **මෙය වැඩ කරන හැටි**
 
-- **ID token එක RP එකට:** (aud = client_id, Core §2); APIs ගන්නේ access tokens.
-- **APIs audience එක check කරන්නම ඕනේ ඇයි (MUST) (RFC 9700 §2.3)::** signature එකයි iss එකයි විතරක් check කරන API එකක් මේ token එකත්, ඒ provider ගේ වෙන ඕනම token එකකුත් පිළිගන්නවා.
-- **විසඳුම::** APIs වලට access token එක යවන්න, ID token එක user ව sign in කරන්න විතරක් පාවිච්චි කරන්න.
+- **ID token එක RP එකට** (aud = client_id, Core §2); APIs ගන්නේ access tokens.
+- **APIs audience එක check කරන්නම ඕනේ ඇයි (MUST) (RFC 9700 §2.3):** signature එකයි iss එකයි විතරක් check කරන API එකක් මේ token එකත්, ඒ provider ගේ වෙන ඕනම token එකකුත් පිළිගන්නවා.
+- **විසඳුම:** APIs වලට access token එක යවන්න, ID token එක user ව sign in කරන්න විතරක් පාවිච්චි කරන්න.
 
 **උදාහරණය**
 

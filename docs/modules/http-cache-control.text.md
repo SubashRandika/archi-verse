@@ -42,9 +42,9 @@ Going to the library every evening for the same book, because you always give it
 
 **How it works**
 
-- **Cache-Control:** is the response header that tells every cache on the way what it may do with this response: store it or not, for how long, and who may share it (RFC 9111).
-- **no-store:** really means nothing is kept: every visit costs a full round trip and the whole body, for the shopper and for the server.
-- **No header isn’t the same as “don’t cache”.:** A response without Cache-Control can still be stored and reused for a while: heuristic caching. RFC 9111 suggests at most about 10% of the time since Last-Modified, so a file last changed a year ago may be reused for weeks. Always send an explicit Cache-Control.
+- **Cache-Control** is the response header that tells every cache on the way what it may do with this response: store it or not, for how long, and who may share it (RFC 9111).
+- **no-store** really means nothing is kept: every visit costs a full round trip and the whole body, for the shopper and for the server.
+- **No header isn’t the same as “don’t cache”.** A response without Cache-Control can still be stored and reused for a while: heuristic caching. RFC 9111 suggests at most about 10% of the time since Last-Modified, so a file last changed a year ago may be reused for weeks. Always send an explicit Cache-Control.
 
 **Example**
 
@@ -62,9 +62,9 @@ Cache-Control: no-store
 
 **මෙය වැඩ කරන හැටි**
 
-- **Cache-Control:** කියන්නේ පාරේ තියෙන හැම cache එකකටම මේ response එකට කරන්න පුළුවන් දේ කියන response header එක: තියාගන්නවද නැද්ද, කොච්චර කල්ද, කාටද share කරන්න පුළුවන් (RFC 9111).
-- **no-store:** කියන්නේ ඇත්තටම මුකුත් තියාගන්නේ නැහැ: හැම visit එකකටම මුළු round trip එකක් සහ මුළු body එකම යනවා, shopper ටත් server එකටත්.
-- **Header එකක් නැති එක “cache කරන්න එපා” කියන එක නෙවෙයි.:** Cache-Control නැති response එකක් වුණත් ටික කාලයක් තියාගෙන ආයෙ පාවිච්චි කරන්න පුළුවන්: heuristic caching. RFC 9111 යෝජනා කරන්නේ Last-Modified එකේ ඉඳන් ගිය කාලෙන් 10% වගේ උපරිමයක්, ඒ නිසා අවුරුද්දකට කලින් වෙනස් කරපු file එකක් සති ගාණකට ආයෙ පාවිච්චි වෙන්න පුළුවන්. හැමවෙලේම පැහැදිලි Cache-Control එකක් යවන්න.
+- **Cache-Control** කියන්නේ පාරේ තියෙන හැම cache එකකටම මේ response එකට කරන්න පුළුවන් දේ කියන response header එක: තියාගන්නවද නැද්ද, කොච්චර කල්ද, කාටද share කරන්න පුළුවන් (RFC 9111).
+- **no-store** කියන්නේ ඇත්තටම මුකුත් තියාගන්නේ නැහැ: හැම visit එකකටම මුළු round trip එකක් සහ මුළු body එකම යනවා, shopper ටත් server එකටත්.
+- **Header එකක් නැති එක “cache කරන්න එපා” කියන එක නෙවෙයි.** Cache-Control නැති response එකක් වුණත් ටික කාලයක් තියාගෙන ආයෙ පාවිච්චි කරන්න පුළුවන්: heuristic caching. RFC 9111 යෝජනා කරන්නේ Last-Modified එකේ ඉඳන් ගිය කාලෙන් 10% වගේ උපරිමයක්, ඒ නිසා අවුරුද්දකට කලින් වෙනස් කරපු file එකක් සති ගාණකට ආයෙ පාවිච්චි වෙන්න පුළුවන්. හැමවෙලේම පැහැදිලි Cache-Control එකක් යවන්න.
 
 **උදාහරණය**
 
@@ -112,10 +112,10 @@ Milk with a “best before” date: until then, you just take it from the fridge
 
 **How it works**
 
-- **A private cache:** belongs to one user: the browser’s HTTP cache.
-- **Fresh vs stale::** a stored response is fresh while its age is below max-age seconds, and may be reused without asking the server. After that it’s stale (step 3).
-- **Zero requests::** a fresh hit sends nothing at all, which is faster than any server. The other side of it: until the copy goes stale, the server can’t take it back.
-- **Expires:** is the older way to say the same thing with a date; when both are present, max-age wins.
+- **A private cache** belongs to one user: the browser’s HTTP cache.
+- **Fresh vs stale:** a stored response is fresh while its age is below max-age seconds, and may be reused without asking the server. After that it’s stale (step 3).
+- **Zero requests:** a fresh hit sends nothing at all, which is faster than any server. The other side of it: until the copy goes stale, the server can’t take it back.
+- **Expires** is the older way to say the same thing with a date; when both are present, max-age wins.
 
 **Example**
 
@@ -138,10 +138,10 @@ _The copy’s life_
 
 **මෙය වැඩ කරන හැටි**
 
-- **Private cache එකක්:** අයිති එක user කෙනෙකුට: browser එකේ HTTP cache එක.
-- **Fresh ද stale ද::** තියාගත්තු response එකක් fresh, ඒකේ age එක max-age තත්පර වලට අඩු වෙනකම්, server එකෙන් අහන්නේ නැතුව ආයෙ පාවිච්චි කරන්න පුළුවන්. ඊට පස්සේ ඒක stale (පියවර 3).
-- **Requests බිංදුවයි::** fresh hit එකක් කිසිම දෙයක් යවන්නේ නැහැ, ඒක ඕනම server එකකට වඩා ඉක්මනයි. අනිත් පැත්ත: copy එක stale වෙනකම්, server එකට ඒක ආපහු ගන්න බැහැ.
-- **Expires:** කියන්නේ දවසකින් එකම දේ කියන පරණ ක්‍රමය; දෙකම තියෙනවා නම්, දිනන්නේ max-age.
+- **Private cache එකක්** අයිති එක user කෙනෙකුට: browser එකේ HTTP cache එක.
+- **Fresh ද stale ද:** තියාගත්තු response එකක් fresh, ඒකේ age එක max-age තත්පර වලට අඩු වෙනකම්, server එකෙන් අහන්නේ නැතුව ආයෙ පාවිච්චි කරන්න පුළුවන්. ඊට පස්සේ ඒක stale (පියවර 3).
+- **Requests බිංදුවයි:** fresh hit එකක් කිසිම දෙයක් යවන්නේ නැහැ, ඒක ඕනම server එකකට වඩා ඉක්මනයි. අනිත් පැත්ත: copy එක stale වෙනකම්, server එකට ඒක ආපහු ගන්න බැහැ.
+- **Expires** කියන්නේ දවසකින් එකම දේ කියන පරණ ක්‍රමය; දෙකම තියෙනවා නම්, දිනන්නේ max-age.
 
 **උදාහරණය**
 
@@ -194,10 +194,10 @@ Phoning the cinema to ask whether the times in your old flyer are still right, i
 
 **How it works**
 
-- **Revalidation::** a stale copy with a validator (ETag or Last-Modified) becomes a conditional request (If-None-Match, If-Modified-Since). See HTTP Protocol, step 3.
-- **A 304 freshens the stored response::** its headers update the stored ones, so the new max-age starts again from now. Only headers travel, not the body.
-- **must-revalidate::** caches may sometimes serve a stale copy (for example when the server can’t be reached). must-revalidate forbids that: if the check fails, the cache answers with an error (usually 504) instead.
-- **Serving stale on purpose:** while checking in the background is stale-while-revalidate, its own module.
+- **Revalidation:** a stale copy with a validator (ETag or Last-Modified) becomes a conditional request (If-None-Match, If-Modified-Since). See HTTP Protocol, step 3.
+- **A 304 freshens the stored response:** its headers update the stored ones, so the new max-age starts again from now. Only headers travel, not the body.
+- **must-revalidate:** caches may sometimes serve a stale copy (for example when the server can’t be reached). must-revalidate forbids that: if the check fails, the cache answers with an error (usually 504) instead.
+- **Serving stale on purpose** while checking in the background is stale-while-revalidate, its own module.
 
 **Example**
 
@@ -214,10 +214,10 @@ ETag: "v7"
 
 **මෙය වැඩ කරන හැටි**
 
-- **Revalidation::** validator එකක් (ETag හරි Last-Modified හරි) තියෙන stale copy එකක් conditional request එකක් වෙනවා (If-None-Match, If-Modified-Since). HTTP Protocol, පියවර 3 බලන්න.
-- **304 එකක් තියාගත්තු response එක fresh කරනවා::** ඒකේ headers තියාගත්තු ඒවා update කරනවා, ඒ නිසා අලුත් max-age එක දැන් ඉඳන් ආයෙ පටන් ගන්නවා. යන්නේ headers විතරයි, body එක නෙවෙයි.
-- **must-revalidate::** සමහර වෙලාවට caches stale copy එකක් දෙන්න පුළුවන් (උදාහරණයක් විදිහට server එකට යන්න බැරි වෙලාවට). must-revalidate ඒක තහනම් කරනවා: check එක fail වුණොත්, cache එක ඒ වෙනුවට error එකකින් (සාමාන්‍යයෙන් 504) උත්තර දෙනවා.
-- **හිතාමතාම stale දෙන එක:** background එකේ check කරන ගමන් කියන්නේ stale-while-revalidate, ඒක වෙනම module එකක්.
+- **Revalidation:** validator එකක් (ETag හරි Last-Modified හරි) තියෙන stale copy එකක් conditional request එකක් වෙනවා (If-None-Match, If-Modified-Since). HTTP Protocol, පියවර 3 බලන්න.
+- **304 එකක් තියාගත්තු response එක fresh කරනවා:** ඒකේ headers තියාගත්තු ඒවා update කරනවා, ඒ නිසා අලුත් max-age එක දැන් ඉඳන් ආයෙ පටන් ගන්නවා. යන්නේ headers විතරයි, body එක නෙවෙයි.
+- **must-revalidate:** සමහර වෙලාවට caches stale copy එකක් දෙන්න පුළුවන් (උදාහරණයක් විදිහට server එකට යන්න බැරි වෙලාවට). must-revalidate ඒක තහනම් කරනවා: check එක fail වුණොත්, cache එක ඒ වෙනුවට error එකකින් (සාමාන්‍යයෙන් 504) උත්තර දෙනවා.
+- **හිතාමතාම stale දෙන එක** background එකේ check කරන ගමන් කියන්නේ stale-while-revalidate, ඒක වෙනම module එකක්.
 
 **උදාහරණය**
 
@@ -266,11 +266,11 @@ A newsstand: the newspaper is printed once, and everyone on your street buys the
 
 **How it works**
 
-- **A shared cache:** stores responses for many users: a CDN, a reverse proxy. A response with max-age is already shareable; public is only needed in special cases, such as a response to a request with Authorization.
-- **s-maxage:** gives shared caches their own lifetime, overriding max-age for them only: here the CDN keeps the product 10 minutes, browsers 1 minute. It also means a stale copy at the CDN must be checked before reuse.
-- **Age:** says how long the copy has been in shared caches. The phone’s browser counts it: with max-age=60 and Age: 42, its copy is fresh for only 18 more seconds.
-- **The cache key:** is the URL (and method). Vary adds request headers to it: Vary: Accept-Language keeps the English and Sinhala versions apart. Avoid Vary: User-Agent (thousands of variants, so almost no hits).
-- **More at the CDN::** identical requests arriving together may be collapsed into one; CDN-Cache-Control (RFC 9213) sets a lifetime for CDNs only; a CDN can usually be purged on demand (CDN Caching, Cache Invalidation). A successful POST, PUT or DELETE to a URL makes caches on the way drop their copy of it.
+- **A shared cache** stores responses for many users: a CDN, a reverse proxy. A response with max-age is already shareable; public is only needed in special cases, such as a response to a request with Authorization.
+- **s-maxage** gives shared caches their own lifetime, overriding max-age for them only: here the CDN keeps the product 10 minutes, browsers 1 minute. It also means a stale copy at the CDN must be checked before reuse.
+- **Age** says how long the copy has been in shared caches. The phone’s browser counts it: with max-age=60 and Age: 42, its copy is fresh for only 18 more seconds.
+- **The cache key** is the URL (and method). Vary adds request headers to it: Vary: Accept-Language keeps the English and Sinhala versions apart. Avoid Vary: User-Agent (thousands of variants, so almost no hits).
+- **More at the CDN:** identical requests arriving together may be collapsed into one; CDN-Cache-Control (RFC 9213) sets a lifetime for CDNs only; a CDN can usually be purged on demand (CDN Caching, Cache Invalidation). A successful POST, PUT or DELETE to a URL makes caches on the way drop their copy of it.
 
 **Example**
 
@@ -289,11 +289,11 @@ Age: 42
 
 **මෙය වැඩ කරන හැටි**
 
-- **Shared cache එකක්:** users ගොඩකට responses තියාගන්නවා: CDN එකක්, reverse proxy එකක්. max-age තියෙන response එකක් දැනටමත් share කරන්න පුළුවන්; public ඕනේ විශේෂ අවස්ථා වලට විතරයි, Authorization තියෙන request එකකට එන response එකක් වගේ.
-- **s-maxage:** shared caches වලට තමන්ගේම කාලයක් දෙනවා, ඒවට විතරක් max-age override කරලා: මෙතන CDN එක product එක විනාඩි 10ක් තියාගන්නවා, browsers විනාඩි 1ක්. ඒ වගේම CDN එකේ stale copy එකක් ආයෙ පාවිච්චි කරන්න කලින් check කරන්න ඕනේ.
-- **Age:** කියන්නේ copy එක shared caches වල කොච්චර කල් තිබුණද කියලා. Phone එකේ browser එක ඒක ගණන් කරනවා: max-age=60 සහ Age: 42 එක්ක, ඒකේ copy එක fresh තව තත්පර 18ක් විතරයි.
-- **Cache key එක:** URL එක (සහ method එක). Vary ඒකට request headers එකතු කරනවා: Vary: Accept-Language English සහ සිංහල versions වෙන් කරලා තියනවා. Vary: User-Agent එපා (variants දහස් ගාණක්, ඒ නිසා hits නැති තරම්).
-- **CDN එකේ තව දේවල්::** එකම වෙලාවට එන එකම requests එකක් කරන්න පුළුවන්; CDN-Cache-Control (RFC 9213) CDNs වලට විතරක් කාලයක් දෙනවා; සාමාන්‍යයෙන් CDN එකක් ඕන වෙලාවක purge කරන්න පුළුවන් (CDN Caching, Cache Invalidation). URL එකකට සාර්ථක POST, PUT හරි DELETE හරි ආවොත්, පාරේ තියෙන caches ඒකේ copy එක අයින් කරනවා.
+- **Shared cache එකක්** users ගොඩකට responses තියාගන්නවා: CDN එකක්, reverse proxy එකක්. max-age තියෙන response එකක් දැනටමත් share කරන්න පුළුවන්; public ඕනේ විශේෂ අවස්ථා වලට විතරයි, Authorization තියෙන request එකකට එන response එකක් වගේ.
+- **s-maxage** shared caches වලට තමන්ගේම කාලයක් දෙනවා, ඒවට විතරක් max-age override කරලා: මෙතන CDN එක product එක විනාඩි 10ක් තියාගන්නවා, browsers විනාඩි 1ක්. ඒ වගේම CDN එකේ stale copy එකක් ආයෙ පාවිච්චි කරන්න කලින් check කරන්න ඕනේ.
+- **Age** කියන්නේ copy එක shared caches වල කොච්චර කල් තිබුණද කියලා. Phone එකේ browser එක ඒක ගණන් කරනවා: max-age=60 සහ Age: 42 එක්ක, ඒකේ copy එක fresh තව තත්පර 18ක් විතරයි.
+- **Cache key එක** URL එක (සහ method එක). Vary ඒකට request headers එකතු කරනවා: Vary: Accept-Language English සහ සිංහල versions වෙන් කරලා තියනවා. Vary: User-Agent එපා (variants දහස් ගාණක්, ඒ නිසා hits නැති තරම්).
+- **CDN එකේ තව දේවල්:** එකම වෙලාවට එන එකම requests එකක් කරන්න පුළුවන්; CDN-Cache-Control (RFC 9213) CDNs වලට විතරක් කාලයක් දෙනවා; සාමාන්‍යයෙන් CDN එකක් ඕන වෙලාවක purge කරන්න පුළුවන් (CDN Caching, Cache Invalidation). URL එකකට සාර්ථක POST, PUT හරි DELETE හරි ආවොත්, පාරේ තියෙන caches ඒකේ copy එක අයින් කරනවා.
 
 **උදාහරණය**
 
@@ -342,10 +342,10 @@ A letter with your name on it: the post office delivers it, but doesn’t make c
 
 **How it works**
 
-- **private::** shared caches must not store the response; the browser’s cache may.
-- **Cookies don’t protect you.:** A cookie isn’t part of the cache key, and its presence doesn’t make a response private: without private, a CDN that follows the origin’s headers may store the account page and give it to the next shopper (scenario “Personal data in a shared cache”). Use private rather than Vary: Cookie.
-- **private isn’t secrecy::** it only decides where copies may be stored; the content still needs HTTPS.
-- **A common setting for personal pages::** Cache-Control: no-cache, private (step 6).
+- **private:** shared caches must not store the response; the browser’s cache may.
+- **Cookies don’t protect you.** A cookie isn’t part of the cache key, and its presence doesn’t make a response private: without private, a CDN that follows the origin’s headers may store the account page and give it to the next shopper (scenario “Personal data in a shared cache”). Use private rather than Vary: Cookie.
+- **private isn’t secrecy:** it only decides where copies may be stored; the content still needs HTTPS.
+- **A common setting for personal pages:** Cache-Control: no-cache, private (step 6).
 
 **Example**
 
@@ -363,10 +363,10 @@ Cache-Control: private, max-age=60
 
 **මෙය වැඩ කරන හැටි**
 
-- **private::** shared caches වලට response එක තියාගන්න බැහැ; browser එකේ cache එකට පුළුවන්.
-- **Cookies ඔයාව බේරගන්නේ නැහැ.:** Cookie එකක් cache key එකේ කොටසක් නෙවෙයි, ඒක තියෙන නිසා response එකක් private වෙන්නේත් නැහැ: private නැත්නම්, origin එකේ headers පිළිපදින CDN එකක් account page එක තියාගෙන ඊළඟ shopper ට දෙන්න පුළුවන් (scenario “Shared cache එකක පෞද්ගලික data”). Vary: Cookie වෙනුවට private පාවිච්චි කරන්න.
-- **private කියන්නේ රහස්‍යභාවය නෙවෙයි::** ඒකෙන් තීරණය වෙන්නේ copies තියාගන්න පුළුවන් කොහේද කියන එක විතරයි; content එකට තාමත් HTTPS ඕනේ.
-- **පෞද්ගලික pages වලට පොදු setting එකක්::** Cache-Control: no-cache, private (පියවර 6).
+- **private:** shared caches වලට response එක තියාගන්න බැහැ; browser එකේ cache එකට පුළුවන්.
+- **Cookies ඔයාව බේරගන්නේ නැහැ.** Cookie එකක් cache key එකේ කොටසක් නෙවෙයි, ඒක තියෙන නිසා response එකක් private වෙන්නේත් නැහැ: private නැත්නම්, origin එකේ headers පිළිපදින CDN එකක් account page එක තියාගෙන ඊළඟ shopper ට දෙන්න පුළුවන් (scenario “Shared cache එකක පෞද්ගලික data”). Vary: Cookie වෙනුවට private පාවිච්චි කරන්න.
+- **private කියන්නේ රහස්‍යභාවය නෙවෙයි:** ඒකෙන් තීරණය වෙන්නේ copies තියාගන්න පුළුවන් කොහේද කියන එක විතරයි; content එකට තාමත් HTTPS ඕනේ.
+- **පෞද්ගලික pages වලට පොදු setting එකක්:** Cache-Control: no-cache, private (පියවර 6).
 
 **උදාහරණය**
 
@@ -414,10 +414,10 @@ no-cache කියන්නේ ඔයා තියාගෙන, හැම ගම
 
 **How it works**
 
-- **no-cache doesn’t mean “don’t cache”.:** Caches may store the response but must revalidate it before every reuse. With an ETag, most answers are a tiny 304.
-- **no-store::** no cache may store it. Use it for sensitive data. It has costs: every visit downloads everything, and pages sent with no-store may not get the browser’s back/forward cache.
-- **no-store doesn’t delete:** a copy stored earlier under the same URL; only no-cache makes the browser check every time.
-- **Skip the “kitchen-sink” header:** (no-store, no-cache, max-age=0, must-revalidate, proxy-revalidate): MDN recommends no-cache (with private for personal data) instead.
+- **no-cache doesn’t mean “don’t cache”.** Caches may store the response but must revalidate it before every reuse. With an ETag, most answers are a tiny 304.
+- **no-store:** no cache may store it. Use it for sensitive data. It has costs: every visit downloads everything, and pages sent with no-store may not get the browser’s back/forward cache.
+- **no-store doesn’t delete** a copy stored earlier under the same URL; only no-cache makes the browser check every time.
+- **Skip the “kitchen-sink” header** (no-store, no-cache, max-age=0, must-revalidate, proxy-revalidate): MDN recommends no-cache (with private for personal data) instead.
 
 **Example**
 
@@ -439,10 +439,10 @@ Cache-Control: no-store
 
 **මෙය වැඩ කරන හැටි**
 
-- **no-cache කියන්නේ “cache කරන්න එපා” නෙවෙයි.:** Caches වලට response එක තියාගන්න පුළුවන්, හැබැයි හැම පාරම ආයෙ පාවිච්චි කරන්න කලින් revalidate කරන්න ඕනේ. ETag එකක් තියෙනවා නම්, ගොඩක් උත්තර පොඩි 304 එකක්.
-- **no-store::** කිසිම cache එකකට ඒක තියාගන්න බැහැ. Sensitive data වලට පාවිච්චි කරන්න. ඒකට වියදමක් තියෙනවා: හැම visit එකකටම ඔක්කොම download වෙනවා, no-store එක්ක යවන pages වලට browser එකේ back/forward cache එක නොලැබෙන්න පුළුවන්.
-- **no-store අයින් කරන්නේ නැහැ:** එකම URL එකට කලින් තියාගත්තු copy එකක්; හැම පාරම browser එකට check කරන්න කියන්නේ no-cache විතරයි.
-- **“Kitchen-sink” header එක එපා:** (no-store, no-cache, max-age=0, must-revalidate, proxy-revalidate): MDN ඒ වෙනුවට no-cache (පෞද්ගලික data වලට private එක්ක) recommend කරනවා.
+- **no-cache කියන්නේ “cache කරන්න එපා” නෙවෙයි.** Caches වලට response එක තියාගන්න පුළුවන්, හැබැයි හැම පාරම ආයෙ පාවිච්චි කරන්න කලින් revalidate කරන්න ඕනේ. ETag එකක් තියෙනවා නම්, ගොඩක් උත්තර පොඩි 304 එකක්.
+- **no-store:** කිසිම cache එකකට ඒක තියාගන්න බැහැ. Sensitive data වලට පාවිච්චි කරන්න. ඒකට වියදමක් තියෙනවා: හැම visit එකකටම ඔක්කොම download වෙනවා, no-store එක්ක යවන pages වලට browser එකේ back/forward cache එක නොලැබෙන්න පුළුවන්.
+- **no-store අයින් කරන්නේ නැහැ** එකම URL එකට කලින් තියාගත්තු copy එකක්; හැම පාරම browser එකට check කරන්න කියන්නේ no-cache විතරයි.
+- **“Kitchen-sink” header එක එපා** (no-store, no-cache, max-age=0, must-revalidate, proxy-revalidate): MDN ඒ වෙනුවට no-cache (පෞද්ගලික data වලට private එක්ක) recommend කරනවා.
 
 **උදාහරණය**
 
@@ -496,10 +496,10 @@ A recipe book that says “use the sauce from jar 8c1d”: a new sauce gets a ne
 
 **How it works**
 
-- **Cache busting::** the build puts a content hash in each file name (app.8c1d.js). A changed file gets a new URL, so the old URL can safely be cached for a year: max-age=31536000, immutable.
-- **immutable:** (RFC 8246) says the file won’t change while it’s fresh, so even a reload doesn’t revalidate it. (Chrome stopped revalidating subresources on reload anyway.)
-- **The HTML can’t be renamed,:** so it gets no-cache (plus an ETag): every visit checks it, usually with a 304, and a deploy reaches users on their next visit.
-- **Frameworks do this for you::** Next.js sends public, max-age=31536000, immutable for its hashed files and doesn’t let you override it; Vite’s docs ask for no-cache on the HTML.
+- **Cache busting:** the build puts a content hash in each file name (app.8c1d.js). A changed file gets a new URL, so the old URL can safely be cached for a year: max-age=31536000, immutable.
+- **immutable** (RFC 8246) says the file won’t change while it’s fresh, so even a reload doesn’t revalidate it. (Chrome stopped revalidating subresources on reload anyway.)
+- **The HTML can’t be renamed,** so it gets no-cache (plus an ETag): every visit checks it, usually with a 304, and a deploy reaches users on their next visit.
+- **Frameworks do this for you:** Next.js sends public, max-age=31536000, immutable for its hashed files and doesn’t let you override it; Vite’s docs ask for no-cache on the HTML.
 
 **Example**
 
@@ -521,10 +521,10 @@ Cache-Control: max-age=31536000, immutable
 
 **මෙය වැඩ කරන හැටි**
 
-- **Cache busting::** build එක හැම file නමකටම content hash එකක් දානවා (app.8c1d.js). වෙනස් වුණු file එකකට අලුත් URL එකක්, ඒ නිසා පරණ URL එක අවුරුද්දකට safe විදිහට cache කරන්න පුළුවන්: max-age=31536000, immutable.
-- **immutable:** (RFC 8246) කියන්නේ file එක fresh කාලේ වෙනස් වෙන්නේ නැහැ කියලා, ඒ නිසා reload එකකදීවත් ඒක revalidate වෙන්නේ නැහැ. (Chrome කොහොමත් reload එකේදී subresources revalidate කරන එක නැවැත්තුවා.)
-- **HTML එකේ නම වෙනස් කරන්න බැහැ,:** ඒ නිසා ඒකට no-cache (ETag එකකුත් එක්ක): හැම visit එකකදීම ඒක check වෙනවා, සාමාන්‍යයෙන් 304 එකකින්, deploy එකක් users ලට ලැබෙන්නේ ඊළඟ visit එකේදී.
-- **Frameworks ඔයා වෙනුවෙන් මේක කරනවා::** Next.js ඒකේ hashed files වලට public, max-age=31536000, immutable යවනවා, ඒක override කරන්න දෙන්නෙත් නැහැ; Vite docs HTML එකට no-cache ඉල්ලනවා.
+- **Cache busting:** build එක හැම file නමකටම content hash එකක් දානවා (app.8c1d.js). වෙනස් වුණු file එකකට අලුත් URL එකක්, ඒ නිසා පරණ URL එක අවුරුද්දකට safe විදිහට cache කරන්න පුළුවන්: max-age=31536000, immutable.
+- **immutable** (RFC 8246) කියන්නේ file එක fresh කාලේ වෙනස් වෙන්නේ නැහැ කියලා, ඒ නිසා reload එකකදීවත් ඒක revalidate වෙන්නේ නැහැ. (Chrome කොහොමත් reload එකේදී subresources revalidate කරන එක නැවැත්තුවා.)
+- **HTML එකේ නම වෙනස් කරන්න බැහැ,** ඒ නිසා ඒකට no-cache (ETag එකකුත් එක්ක): හැම visit එකකදීම ඒක check වෙනවා, සාමාන්‍යයෙන් 304 එකකින්, deploy එකක් users ලට ලැබෙන්නේ ඊළඟ visit එකේදී.
+- **Frameworks ඔයා වෙනුවෙන් මේක කරනවා:** Next.js ඒකේ hashed files වලට public, max-age=31536000, immutable යවනවා, ඒක override කරන්න දෙන්නෙත් නැහැ; Vite docs HTML එකට no-cache ඉල්ලනවා.
 
 **උදාහරණය**
 
@@ -576,10 +576,10 @@ Telling your friend “if you’ve got today’s paper, give me that one, otherw
 
 **How it works**
 
-- **fetch() follows the HTTP cache:** by default. Its cache option changes that: no-cache (always revalidate), reload (skip the cache, then store), no-store, and force-cache (use any copy, even stale).
-- **Reload vs force reload::** a reload revalidates the page (Cache-Control: max-age=0 with validators); a force reload asks for everything again (Cache-Control: no-cache, no validators).
-- **DevTools::** Chrome’s Network panel shows “(disk cache)” or “(memory cache)” in the Size column for answers that never left the browser. “Disable cache” lets you test a first visit.
-- **A data library’s cache is a different thing::** TanStack Query and SWR keep answers in memory by their own rules (in TanStack Query, staleTime), on top of the HTTP cache. Know which one you’re tuning.
+- **fetch() follows the HTTP cache** by default. Its cache option changes that: no-cache (always revalidate), reload (skip the cache, then store), no-store, and force-cache (use any copy, even stale).
+- **Reload vs force reload:** a reload revalidates the page (Cache-Control: max-age=0 with validators); a force reload asks for everything again (Cache-Control: no-cache, no validators).
+- **DevTools:** Chrome’s Network panel shows “(disk cache)” or “(memory cache)” in the Size column for answers that never left the browser. “Disable cache” lets you test a first visit.
+- **A data library’s cache is a different thing:** TanStack Query and SWR keep answers in memory by their own rules (in TanStack Query, staleTime), on top of the HTTP cache. Know which one you’re tuning.
 
 **Example**
 
@@ -595,10 +595,10 @@ await fetch("/api/products/42", { cache: "no-cache" });
 
 **මෙය වැඩ කරන හැටි**
 
-- **fetch() default විදිහට HTTP cache එක පිළිපදිනවා.:** ඒකේ cache option එක ඒක වෙනස් කරනවා: no-cache (හැමවෙලේම revalidate), reload (cache එක පනිනවා, ඊට පස්සේ තියාගන්නවා), no-store, සහ force-cache (ඕනම copy එකක්, stale වුණත්).
-- **Reload සහ force reload::** reload එකක් page එක revalidate කරනවා (validators එක්ක Cache-Control: max-age=0); force reload එකක් ආයෙත් ඔක්කොම ඉල්ලනවා (Cache-Control: no-cache, validators නැහැ).
-- **DevTools::** browser එකෙන් පිට නොගිය උත්තර වලට Chrome එකේ Network panel එකේ Size column එකේ “(disk cache)” හරි “(memory cache)” හරි පෙන්නනවා. “Disable cache” එකෙන් පළවෙනි visit එකක් test කරන්න පුළුවන්.
-- **Data library එකක cache එක වෙනම දෙයක්::** TanStack Query සහ SWR උත්තර memory එකේ තියාගන්නේ තමන්ගේම නීති වලට (TanStack Query වල staleTime), HTTP cache එකට උඩින්. ඔයා tune කරන්නේ මොකක්ද කියලා දැනගන්න.
+- **fetch() default විදිහට HTTP cache එක පිළිපදිනවා.** ඒකේ cache option එක ඒක වෙනස් කරනවා: no-cache (හැමවෙලේම revalidate), reload (cache එක පනිනවා, ඊට පස්සේ තියාගන්නවා), no-store, සහ force-cache (ඕනම copy එකක්, stale වුණත්).
+- **Reload සහ force reload:** reload එකක් page එක revalidate කරනවා (validators එක්ක Cache-Control: max-age=0); force reload එකක් ආයෙත් ඔක්කොම ඉල්ලනවා (Cache-Control: no-cache, validators නැහැ).
+- **DevTools:** browser එකෙන් පිට නොගිය උත්තර වලට Chrome එකේ Network panel එකේ Size column එකේ “(disk cache)” හරි “(memory cache)” හරි පෙන්නනවා. “Disable cache” එකෙන් පළවෙනි visit එකක් test කරන්න පුළුවන්.
+- **Data library එකක cache එක වෙනම දෙයක්:** TanStack Query සහ SWR උත්තර memory එකේ තියාගන්නේ තමන්ගේම නීති වලට (TanStack Query වල staleTime), HTTP cache එකට උඩින්. ඔයා tune කරන්නේ මොකක්ද කියලා දැනගන්න.
 
 **උදාහරණය**
 
@@ -652,9 +652,9 @@ An old shopping guide that sends you to a shop counter that closed last week: th
 
 **How it works**
 
-- **A stored response can’t be called back::** the server never hears from that browser until the copy goes stale (Clear-Site-Data: "cache" only reaches a browser that makes some other request).
-- **Lazily loaded chunks fail first,:** because they aren’t in the cache yet; the old main bundle still is, so the page opens. Vite’s docs describe exactly this after a deploy.
-- **Fixes::** no-cache on the HTML (step 7), keeping the previous build’s files online for a while (which also helps tabs left open), and reloading on a failed chunk (vite:preloadError).
+- **A stored response can’t be called back:** the server never hears from that browser until the copy goes stale (Clear-Site-Data: "cache" only reaches a browser that makes some other request).
+- **Lazily loaded chunks fail first,** because they aren’t in the cache yet; the old main bundle still is, so the page opens. Vite’s docs describe exactly this after a deploy.
+- **Fixes:** no-cache on the HTML (step 7), keeping the previous build’s files online for a while (which also helps tabs left open), and reloading on a failed chunk (vite:preloadError).
 
 **Example**
 
@@ -670,9 +670,9 @@ window.addEventListener("vite:preloadError", () => window.location.reload());
 
 **මෙය වැඩ කරන හැටි**
 
-- **තියාගත්තු response එකක් ආපහු ගන්න බැහැ::** copy එක stale වෙනකම් server එකට ඒ browser එකෙන් කිසිම දෙයක් අහන්න ලැබෙන්නේ නැහැ (Clear-Site-Data: "cache" යන්නේ වෙන request එකක් කරන browser එකකට විතරයි).
-- **Lazy load කරන chunks මුලින්ම fail වෙනවා,:** මොකද ඒවා තාම cache එකේ නැහැ; පරණ main bundle එක තාම තියෙනවා, ඒ නිසා page එක open වෙනවා. Vite docs deploy එකකට පස්සේ හරියටම මේක විස්තර කරනවා.
-- **විසඳුම්::** HTML එකට no-cache (පියවර 7), කලින් build එකේ files ටික කාලයක් online තියන එක (open කරලා තියන tabs වලටත් ඒක උදව් වෙනවා), සහ chunk එකක් fail වුණාම reload කරන එක (vite:preloadError).
+- **තියාගත්තු response එකක් ආපහු ගන්න බැහැ:** copy එක stale වෙනකම් server එකට ඒ browser එකෙන් කිසිම දෙයක් අහන්න ලැබෙන්නේ නැහැ (Clear-Site-Data: "cache" යන්නේ වෙන request එකක් කරන browser එකකට විතරයි).
+- **Lazy load කරන chunks මුලින්ම fail වෙනවා,** මොකද ඒවා තාම cache එකේ නැහැ; පරණ main bundle එක තාම තියෙනවා, ඒ නිසා page එක open වෙනවා. Vite docs deploy එකකට පස්සේ හරියටම මේක විස්තර කරනවා.
+- **විසඳුම්:** HTML එකට no-cache (පියවර 7), කලින් build එකේ files ටික කාලයක් online තියන එක (open කරලා තියන tabs වලටත් ඒක උදව් වෙනවා), සහ chunk එකක් fail වුණාම reload කරන එක (vite:preloadError).
 
 **උදාහරණය**
 
@@ -724,8 +724,8 @@ Kiosk එක ඔයාගේ shopping list එකේ copy එකක් catalogue
 
 **How it works**
 
-- **The cache key is the URL;:** the Cookie header isn’t part of it. RFC 9111 only stops shared caches from reusing responses to requests with Authorization (unless the response allows it), not with cookies.
-- **The fix::** private (or no-cache, private) on anything personal, and check what your CDN does with cookies and Set-Cookie by default.
+- **The cache key is the URL;** the Cookie header isn’t part of it. RFC 9111 only stops shared caches from reusing responses to requests with Authorization (unless the response allows it), not with cookies.
+- **The fix:** private (or no-cache, private) on anything personal, and check what your CDN does with cookies and Set-Cookie by default.
 
 **Example**
 
@@ -743,8 +743,8 @@ Fix: Cache-Control: private, max-age=60
 
 **මෙය වැඩ කරන හැටි**
 
-- **Cache key එක URL එක;:** Cookie header එක ඒකේ කොටසක් නෙවෙයි. RFC 9111 shared caches නවත්තන්නේ Authorization තියෙන requests වලට responses ආයෙ පාවිච්චි කරන එක විතරයි (response එක අවසර දෙන්නේ නැත්නම්), cookies තියෙන ඒවා නෙවෙයි.
-- **විසඳුම::** පෞද්ගලික ඕනම දෙයකට private (හරි no-cache, private), සහ ඔයාගේ CDN එක default විදිහට cookies සහ Set-Cookie එක්ක මොකද කරන්නේ කියලා check කරන්න.
+- **Cache key එක URL එක;** Cookie header එක ඒකේ කොටසක් නෙවෙයි. RFC 9111 shared caches නවත්තන්නේ Authorization තියෙන requests වලට responses ආයෙ පාවිච්චි කරන එක විතරයි (response එක අවසර දෙන්නේ නැත්නම්), cookies තියෙන ඒවා නෙවෙයි.
+- **විසඳුම:** පෞද්ගලික ඕනම දෙයකට private (හරි no-cache, private), සහ ඔයාගේ CDN එක default විදිහට cookies සහ Set-Cookie එක්ක මොකද කරන්නේ කියලා check කරන්න.
 
 **උදාහරණය**
 
