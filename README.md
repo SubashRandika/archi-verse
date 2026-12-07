@@ -110,3 +110,6 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
 - [Access Tokens and Refresh Tokens module](docs/modules/access-tokens-and-refresh-tokens.md) —
   objectives and scene notes; text in
   [access-tokens-and-refresh-tokens.text.md](docs/modules/access-tokens-and-refresh-tokens.text.md)
+- [Session and Cookie Authentication module](docs/modules/session-and-cookie-authentication.md) —
+  objectives and scene notes; text in
+  [session-and-cookie-authentication.text.md](docs/modules/session-and-cookie-authentication.text.md)

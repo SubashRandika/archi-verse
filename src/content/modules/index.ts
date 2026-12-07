@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { sessionAndCookieAuthenticationModule } from "./session-and-cookie-authentication/structure";
 import { accessTokensAndRefreshTokensModule } from "./access-tokens-and-refresh-tokens/structure";
 import { jwtModule } from "./jwt/structure";
 import { openidConnectModule } from "./openid-connect/structure";
@@ -32,6 +33,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [sessionAndCookieAuthenticationModule.id]: sessionAndCookieAuthenticationModule,
   [accessTokensAndRefreshTokensModule.id]: accessTokensAndRefreshTokensModule,
   [jwtModule.id]: jwtModule,
   [openidConnectModule.id]: openidConnectModule,

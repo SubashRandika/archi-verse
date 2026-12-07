@@ -39,6 +39,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "session-and-cookie-authentication",
       title: "Session and Cookie Authentication",
+      moduleId: "session-and-cookie-authentication",
       keywords: ["session id"],
     },
     {

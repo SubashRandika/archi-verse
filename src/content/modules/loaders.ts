@@ -9,6 +9,10 @@ import type { LearningModule } from "./types";
  */
 const loaders: Readonly<Record<string, () => Promise<LearningModule>>> = {
   "api-gateway": () => import("./api-gateway/structure").then((m) => m.apiGatewayModule),
+  "session-and-cookie-authentication": () =>
+    import("./session-and-cookie-authentication/structure").then(
+      (m) => m.sessionAndCookieAuthenticationModule,
+    ),
   "access-tokens-and-refresh-tokens": () =>
     import("./access-tokens-and-refresh-tokens/structure").then(
       (m) => m.accessTokensAndRefreshTokensModule,
