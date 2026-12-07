@@ -45,6 +45,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "secure-httponly-and-samesite-cookies",
       title: "Secure, HttpOnly and SameSite Cookies",
+      moduleId: "secure-httponly-and-samesite-cookies",
     },
     {
       id: "role-based-access-control",

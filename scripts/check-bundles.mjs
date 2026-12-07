@@ -49,6 +49,8 @@ const PAGES = {
   "/learn/access-tokens-and-refresh-tokens (module)": "learn/access-tokens-and-refresh-tokens.html",
   "/learn/session-and-cookie-authentication (module)":
     "learn/session-and-cookie-authentication.html",
+  "/learn/secure-httponly-and-samesite-cookies (module)":
+    "learn/secure-httponly-and-samesite-cookies.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
