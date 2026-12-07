@@ -28,6 +28,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "jwt",
       title: "JWT",
+      moduleId: "jwt",
       keywords: ["JSON Web Token", "claims"],
     },
     {
