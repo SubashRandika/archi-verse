@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { secureHttponlyAndSamesiteCookiesText } from "./secure-httponly-and-samesite-cookies/text";
 import { sessionAndCookieAuthenticationText } from "./session-and-cookie-authentication/text";
 import { accessTokensAndRefreshTokensText } from "./access-tokens-and-refresh-tokens/text";
 import { jwtText } from "./jwt/text";
@@ -33,6 +34,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "secure-httponly-and-samesite-cookies": secureHttponlyAndSamesiteCookiesText,
   "session-and-cookie-authentication": sessionAndCookieAuthenticationText,
   "access-tokens-and-refresh-tokens": accessTokensAndRefreshTokensText,
   jwt: jwtText,

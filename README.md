@@ -113,3 +113,6 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
 - [Session and Cookie Authentication module](docs/modules/session-and-cookie-authentication.md) —
   objectives and scene notes; text in
   [session-and-cookie-authentication.text.md](docs/modules/session-and-cookie-authentication.text.md)
+- [Secure, HttpOnly and SameSite Cookies module](docs/modules/secure-httponly-and-samesite-cookies.md)
+  — objectives and scene notes; text in
+  [secure-httponly-and-samesite-cookies.text.md](docs/modules/secure-httponly-and-samesite-cookies.text.md)
