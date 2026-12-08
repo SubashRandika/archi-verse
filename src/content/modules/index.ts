@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { clickjackingModule } from "./clickjacking/structure";
 import { crossOriginResourceSharingModule } from "./cross-origin-resource-sharing/structure";
 import { contentSecurityPolicyModule } from "./content-security-policy/structure";
 import { crossSiteRequestForgeryModule } from "./cross-site-request-forgery/structure";
@@ -38,6 +39,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [clickjackingModule.id]: clickjackingModule,
   [crossOriginResourceSharingModule.id]: crossOriginResourceSharingModule,
   [contentSecurityPolicyModule.id]: contentSecurityPolicyModule,
   [crossSiteRequestForgeryModule.id]: crossSiteRequestForgeryModule,
