@@ -71,6 +71,11 @@ export interface WireChannel {
   broken: number;
   /** 0 idle, 1 lit (a `signal` beat). */
   activity: number;
+  /**
+   * The colour while a step's packets use the connection: "error" from the moment an error
+   * leaves until the next normal packet, otherwise the step's calm colour (see `calmFlow`).
+   */
+  flow: FlowKind;
 }
 
 export interface SceneChannels {
@@ -105,6 +110,19 @@ const GLOW_FADE = 0.25;
 const LOST_AT = 0.5;
 
 const jump = (progress: number) => (progress < 0.5 ? 0 : 1);
+
+/**
+ * A connection's colour in a step while nothing goes wrong: its first normal packet's. One
+ * colour per step, so requests and responses don't make it flicker.
+ */
+function calmFlow(scene: StepScene, connection: string): FlowKind {
+  for (const beat of scene.beats) {
+    if (beat.type === "packet" && beat.connection === connection && beat.flow !== "error") {
+      return beat.flow;
+    }
+  }
+  return "request";
+}
 
 export function stepLabel(index: number) {
   return `step-${index}`;
@@ -150,7 +168,10 @@ export function compileTimeline(
     ]),
   );
   const wires: Record<string, WireChannel> = Object.fromEntries(
-    layout.connections.map((connection) => [connection.id, { activity: 0, open: 0, broken: 0 }]),
+    layout.connections.map((connection) => [
+      connection.id,
+      { activity: 0, open: 0, broken: 0, flow: "request" } satisfies WireChannel,
+    ]),
   );
   const packets: PacketChannel[] = [];
   const spans: StepSpan[] = [];
@@ -208,6 +229,7 @@ export function compileTimeline(
     }
     for (const [id, wire] of Object.entries(wires)) {
       setLink(wire, step.scene.initial?.links?.[id], start);
+      at(wire, { flow: calmFlow(step.scene, id) }, start);
     }
     time += STEP_LEAD_IN;
     let last = time;
@@ -216,7 +238,9 @@ export function compileTimeline(
       switch (beat.type) {
         case "packet": {
           const duration = beat.duration ?? BEAT_DEFAULTS.packet;
-          wireAt(beat.connection, stepIndex);
+          const wire = wireAt(beat.connection, stepIndex);
+          const flow = beat.flow === "error" ? "error" : calmFlow(step.scene, beat.connection);
+          at(wire, { flow }, time);
           const packet: PacketChannel = {
             id: `${stepIndex}:${beatIndex}`,
             connection: beat.connection,

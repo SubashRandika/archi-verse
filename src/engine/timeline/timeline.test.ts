@@ -1,4 +1,4 @@
-import type { SceneLayout, StepScene } from "@/lib/scene-spec";
+import type { Beat, FlowKind, SceneLayout, StepScene } from "@/lib/scene-spec";
 import { badgeOf, compileTimeline, STEP_HOLD, STEP_LEAD_IN } from "./compile";
 import { TimelineController } from "./controller";
 
@@ -247,6 +247,67 @@ describe("compileTimeline: states, stages and signals", () => {
     expect(wire.open).toBe(0);
     timeline.seek(STEP_LEAD_IN + 0.5); // seeking back restores the first step
     expect(wire.open).toBe(1);
+  });
+
+  describe("wire colours", () => {
+    const packet = (flow: FlowKind, reverse = false): Beat => ({
+      type: "packet",
+      connection: "a-b",
+      flow,
+      reverse,
+      duration: 1,
+    });
+    const compileBeats = (...scenes: Beat[][]) => {
+      const { channels, steps, timeline } = compileTimeline(
+        layout,
+        scenes.map((beats) => ({ scene: { focus: ["a"], beats } })),
+      );
+      /** The wire's colour `time` seconds after the first beat of a step could start. */
+      const flowAt = (time: number, step = 0) => {
+        timeline.seek(steps[step]!.start + STEP_LEAD_IN + time);
+        return channels.wires["a-b"]!.flow;
+      };
+      return { flowAt, steps };
+    };
+
+    it("turns a wire red when an error leaves, and keeps it red", () => {
+      const { flowAt } = compileBeats([
+        packet("request"),
+        packet("error", true),
+        { type: "wait", duration: 1 },
+      ]);
+      expect(flowAt(0.5)).toBe("request");
+      expect(flowAt(1.5)).toBe("error");
+      expect(flowAt(2.5)).toBe("error");
+    });
+
+    it("isn't red before the error leaves", () => {
+      const { flowAt } = compileBeats([{ type: "wait", duration: 1 }, packet("error")]);
+      expect(flowAt(0.5)).toBe("request");
+      expect(flowAt(1.5)).toBe("error");
+    });
+
+    it("goes back to its calm colour with the next normal message", () => {
+      const { flowAt } = compileBeats([packet("error"), packet("response"), packet("request")]);
+      expect(flowAt(0.5)).toBe("error");
+      expect(flowAt(1.5)).toBe("response");
+      // One calm colour per step: normal messages don't make the wire flicker.
+      expect(flowAt(2.5)).toBe("response");
+    });
+
+    it("keeps the first normal message's colour while nothing goes wrong", () => {
+      const { flowAt } = compileBeats([packet("request"), packet("response", true)]);
+      expect(flowAt(0.5)).toBe("request");
+      expect(flowAt(1.5)).toBe("request");
+    });
+
+    it("starts each step calm, and restores the colour when seeking back", () => {
+      const { flowAt } = compileBeats([packet("error")], [packet("response")]);
+      expect(flowAt(0.5)).toBe("error");
+      expect(flowAt(-STEP_LEAD_IN + 0.1, 1)).toBe("response");
+      expect(flowAt(0.5, 1)).toBe("response");
+      expect(flowAt(0.5, 0)).toBe("error");
+    });
   });
 
   it("rejects links on unknown connections", () => {
