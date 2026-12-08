@@ -100,6 +100,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "secure-api-communication",
       title: "Secure API Communication",
+      moduleId: "secure-api-communication",
       keywords: ["HTTPS", "TLS"],
     },
     {

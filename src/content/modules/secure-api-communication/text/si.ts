@@ -1,0 +1,286 @@
+import type { LocaleText } from "../../types";
+import { siSteps } from "./si-steps";
+
+/**
+ * Secure API Communication module, Sinhala. SERVER ONLY.
+ * Source: docs/modules/secure-api-communication.md (approved 2026-12-08).
+ */
+export const si: LocaleText = {
+  chapters: {
+    "way-there": "යන පාර",
+    "keep-locked": "හැමදාම lock කරලා",
+    "lock-cant": "Lock එකට බැරි දේ",
+  },
+  scenarios: {
+    "first-visit": {
+      title: "පළවෙනිම visit එක",
+      summary:
+        "මේ shop එකට HTTPS ඕනේ කියලා Ana ගේ browser එක තාම දන්නේ නැහැ. ඒක දැනගන්න attacker ඉඩ දෙන්නෙත් නැහැ.",
+    },
+    "key-in-window": {
+      title: "ජනේලේ එල්ලපු යතුර",
+      summary: "කවුරුහරි රහස් key එකක් page එකේ code එකට දානවා. Page එක open කරන හැමෝටම ඒක කියවන්න පුළුවන්.",
+    },
+  },
+  steps: siSteps,
+  messages: {
+    "plain-request": "ගාණ GET කරනවා, හැමෝටම කියවන්න පුළුවන්",
+    "plain-answer": "ගාණ: 25",
+    "plain-changed": "මඟදී මාරු කරපු ගාණ: 99",
+    hello: "Browser එකේ hello එක: යතුරක් ගැන එකඟ වෙමු",
+    "hello-back": "Shop එකේ hello එක, certificate එකත් එක්ක",
+    "locked-request": "Lock කරපු request එකක්",
+    "locked-answer": "Lock කරපු උත්තරයක්",
+    "fake-badge": "ගෙදර හදපු certificate එකක්",
+    "real-badge": "Shop එකේ ඇත්ත certificate එක",
+    "http-visit": "Shop එකේ page එක GET කරනවා, lock එකක් නැතුව",
+    redirect: "HTTPS එකෙන් ආයෙත් එන්න",
+    "hsts-answer": "Page එකයි නීතියයි: HTTPS විතරයි",
+    "plain-inside": "Orders GET කරනවා, lock එකක් නැතුව",
+    "inside-hello": "Gateway එකේ hello එක, තමන්ගේම certificate එක්ක",
+    "orders-answer": "Ana ගේ orders",
+    "token-url": "Orders GET කරනවා, token එක address එකේ",
+    "token-header": "Orders GET කරනවා, token එක header එකක",
+    "minus-order": "Lamps ඍණ පහකට order එකක්",
+    refused: "400: බැහැ",
+    "ask-1042": "Order 1042 GET කරනවා",
+    "ask-1043": "Order 1043 GET කරනවා",
+    "order-1042": "Ana ගේ order එක",
+    "order-1043": "Ben ගේ order එක",
+    "not-found": "404: හම්බවුණේ නැහැ",
+    "sign-in-page": "Lock එකක් නැති sign-in page එක",
+    password: "කියවන්න පුළුවන්, Ana ගේ password එක",
+    "page-request": "Page එකේ code එක GET කරනවා",
+    "page-with-key": "Key එක ඇතුළේ තියෙන code එක",
+    "key-call": "Key එකෙන් orders ඔක්කොම GET කරනවා",
+    "all-orders": "හැමෝගෙම orders",
+    "server-call": "Gateway එක අලුත් key එකෙන් ඉල්ලනවා",
+    "old-key": "401: මේ key එක වැඩ නැහැ",
+  },
+  components: {
+    browser: {
+      name: "Ana’s browser",
+      kind: "Browser",
+      beginner: {
+        summary: "ලියුම් ලියලා පෙට්ටිය lock කරන Ana.",
+        analogy: "මුලින්ම badge එක ඉල්ලන පරිස්සම් ළමයෙක් වගේ.",
+        jobs: ["පෙට්ටිය lock කරනවා", "Badge එක බලනවා", "පෙට්ටිය ඕන කාටද කියලා මතක තියාගන්නවා"],
+      },
+      advanced: {
+        summary: "යතුරු ගැන එකඟ වෙනවා, certificates බලනවා, HTTPS ඕන sites මතක තියාගන්නවා.",
+        howItWorks:
+          "පළවෙනි request එකට කලින් TLS handshake එකක් කරනවා: server එකත් එක්ක යතුරක් ගැන එකඟ වෙලා, certificate එකේ නම, දින, signature එක බලනවා. මොනවාහරි වැරදි නම් නවතිනවා. HTTPS විතරක් ඉල්ලපු sites list එකකුත් තියාගන්නවා.",
+        responsibilities: [
+          "Certificates බලනවා",
+          "Requests encrypt කරනවා",
+          "HSTS අහනවා",
+          "Mixed content block කරනවා",
+        ],
+        inputs: ["Ana open කරන addresses", "Certificates සහ උත්තර"],
+        outputs: ["Encrypt කරපු requests"],
+        technologies: ["Chrome", "Edge", "Firefox", "Safari"],
+        examples: ["ගාණ: 25 ✓", "badge: බොරු"],
+        advantages: ["මේ ඔක්කොම තමන්ම කරනවා"],
+        limitations: ["Page එකේ code එකේ තියෙන රහසක් හංගන්න බැහැ"],
+      },
+      talksTo: ["Café Wi-Fi"],
+    },
+    wifi: {
+      name: "Café Wi-Fi",
+      kind: "Network",
+      beginner: {
+        summary: "තැපැල් මාමා. සමහරවිට දඟ කෙනෙක්.",
+        analogy: "ඔයාගේ ලියුම ගෙනියන නාඳුනන කෙනෙක් වගේ.",
+        jobs: ["හැමදේම ගෙනියනවා", "මඟදී බලන්නත් පුළුවන්"],
+      },
+      advanced: {
+        summary: "මඟ තියෙන ඕනම network එකක්. ඒක අහගෙන ඉන්නවා, මාරු කරනවා කියලා හිතන්න.",
+        howItWorks:
+          "දෙපැත්තටම packets යවනවා. ඒක කරගෙන යන කෙනාට, ඒකේ ඉන්න කෙනාට, ඒවා copy කරන්න, මාරු කරන්න, වෙන තැනකට යවන්න පුළුවන්. TLS තිබ්බත් ඒක පුළුවන්, හැබැයි පේන්නේ server එකේ නමයි කියවන්න බැරි bytes ටිකයි විතරයි.",
+        responsibilities: ["Packets ඉස්සරහට යවනවා"],
+        inputs: ["දෙපැත්තෙන්ම එන packets"],
+        outputs: ["මාරු නොවුණ (කියලා හිතන) packets"],
+        technologies: ["Wi-Fi", "Mobile networks", "Internet providers"],
+        examples: ["17 03 03 01 1a 8e c4 …"],
+        advantages: ["TLS තියෙනවා නම් ඒක විශ්වාස කරන්න ඕනේ නැහැ"],
+        limitations: ["ඔයා යන site එක තාම පේනවා"],
+      },
+      talksTo: ["Ana’s browser", "Shop’s gateway", "Attacker"],
+    },
+    gateway: {
+      name: "Shop’s gateway",
+      kind: "Gateway (shop.example)",
+      beginner: {
+        summary: "පෙට්ටි අරින, shop එකේ ඉස්සරහ දොර.",
+        analogy: "ලියුම් භාරගන්න reception එක වගේ.",
+        jobs: ["Badge එක පෙන්නනවා", "පෙට්ටි අරිනවා", "ලියුම් ඉස්සරහට දෙනවා"],
+      },
+      advanced: {
+        summary: "Certificate එක පෙන්නනවා, TLS ඉවර කරනවා, requests ඇතුළට යවනවා.",
+        howItWorks:
+          "shop.example එකේ private key එක තියෙන්නේ මෙතන. හැම request එකක්ම decrypt කරලා, log කරලා, ඉස්සරහට යවනවා, හොඳම විදිහ තමන්ගේම certificate එකක් තියෙන අලුත් TLS connection එකකින් (mTLS). HSTS header එක යවන්නෙත් මෙතනින්.",
+        responsibilities: [
+          "Private key එක පරිස්සමට තියාගන්නවා",
+          "HSTS යවනවා",
+          "ඇතුළට යද්දී ආයෙත් encrypt කරනවා",
+          "Log එකේ රහස් දාන්නේ නැහැ",
+        ],
+        inputs: ["Encrypt කරපු requests"],
+        outputs: ["Services වලට යන requests", "Encrypt කරපු උත්තර", "Log එකක්"],
+        technologies: ["nginx", "Envoy", "Cloud load balancer එකක්", "CDN එකක්"],
+        examples: ["මෙතන අරිනවා", "log: /orders"],
+        advantages: ["Certificates එක තැනක"],
+        limitations: ["ඔක්කොම කියවනවා, ඒ නිසා attack කරන්න වටින තැනක්"],
+      },
+      talksTo: ["Café Wi-Fi", "Orders service"],
+    },
+    orders: {
+      name: "Orders service",
+      kind: "Service",
+      beginner: {
+        summary: "කියපු දේ කරන්න කලින් හැම ලියුමක්ම කියවන කඩේ මාමා.",
+        analogy: "Bag එක දෙන්න කලින් ඔයාගේ අංකය බලන කෙනෙක් වගේ.",
+        jobs: ["ලියුම තේරුමක් ඇති එකක්ද බලනවා", "පාර්සලේ කාගෙද කියලා බලනවා"],
+      },
+      advanced: {
+        summary: "ආපු දේ බලනවා, කාගෙද කියලා බලනවා, ඕන දේ විතරක් දෙනවා.",
+        howItWorks:
+          "Input එක schema එකකින් parse කරලා, අහන්නේ කවුද කියලා බලලා, record එක එයාගෙ නම් විතරක් ගෙනල්ලා, උත්තරේට fields තෝරනවා. කවුරු එව්වත්, හැම request එකකටම මේක කරනවා.",
+        responsibilities: [
+          "Input එක validate කරනවා",
+          "හැම record එකකටම access බලනවා",
+          "Fields ටිකක් විතරක් දෙනවා",
+        ],
+        inputs: ["Gateway එකෙන් එන requests"],
+        outputs: ["අහන කෙනාට පේන්න පුළුවන් දේ විතරයි"],
+        technologies: ["Next.js", "Express", "Spring", "Zod"],
+        examples: ["1 ඉඳන් 10ට විතරයි", "Ana ගේ ඒවා විතරයි"],
+        advantages: ["Front end එක මොනවා කළත් ආරක්ෂිතයි"],
+        limitations: ["හැම endpoint එකකටම checks ඕනේ, එකක් අමතක වෙන්න ලේසියි"],
+      },
+      talksTo: ["Shop’s gateway"],
+    },
+    attacker: {
+      name: "Attacker",
+      kind: "Café එකේ ඉන්න කෙනෙක්",
+      beginner: {
+        summary: "ඔයාගේ ලියුම් කියවන්න ආස කෙනෙක්.",
+        analogy: "ඉනිමඟක් තියාගෙන එබෙන අල්ලපු ගෙදර කෙනෙක් වගේ.",
+        jobs: ["අහගෙන ඉන්නවා", "Shop එක වගේ රඟපානවා", "අමුතු ලියුම් යවලා බලනවා"],
+      },
+      advanced: {
+        summary: "මුලින් network එකේ අහගෙන ඉන්නවා, ඊට පස්සේ ඕනම කෙනෙක් වගේ API එක call කරනවා.",
+        howItWorks:
+          "TLS නැත්නම්, එකම network එකේ හිටියම ඇති, ඔක්කොම කියවන්නත් මාරු කරන්නත් පුළුවන්. TLS තියෙනවා නම් ඒක බැහැ, ඒ නිසා API එකටම හැරෙනවා: බලාපොරොත්තු නොවන input, අනිත් අයගේ IDs, එහෙ මෙහෙ දාලා තියෙන රහස්.",
+        responsibilities: ["මුකුත් නැහැ: මෙයා shop එකේ නෙවෙයි"],
+        inputs: ["Network එක ගෙනියන දේ", "Shop එක publish කරන දේ"],
+        outputs: ["මාරු කරපු උත්තර", "බලාපොරොත්තු නොවන requests"],
+        technologies: ["ඕනම computer එකක්"],
+        examples: ["කියවනවා: 8f3a", "key එක හම්බවුණා!"],
+        advantages: ["එක වැරැද්දක් ඇති"],
+        limitations: ["TLS කඩන්න බැහැ, ඒ නිසා වෙන පාරක් හොයනවා"],
+      },
+      talksTo: ["Café Wi-Fi", "Shop’s gateway"],
+    },
+  },
+  badges: {
+    reads: "කියවනවා: 8f3a",
+    changes: "25 → 99",
+    "price-99": "ගාණ: 99",
+    "key-agreed": "යතුර: එකඟයි ✓",
+    "only-name": "පේන්නේ: shop.example",
+    "price-25": "ගාණ: 25 ✓",
+    "im-shop": "මම තමයි shop එක!",
+    "not-real": "badge: බොරු",
+    "badge-ok": "badge ✓",
+    "its-shop": "shop එක තමයි ✓",
+    http: "http://",
+    "https-only": "HTTPS විතරයි, අවුරුද්දක්",
+    remembers: "මතකයි: HTTPS",
+    "cant-read": "කියවන්න බැහැ",
+    unlocks: "මෙතන අරිනවා",
+    "no-lock": "මෙතන lock නැහැ",
+    "shows-badge": "badge එක පෙන්නනවා",
+    "checks-badge": "check කළා ✓",
+    "log-token": "log: ?token=8f3a",
+    "log-orders": "log: /orders",
+    "orders-ok": "orders ✓",
+    "locked-too": "මේකත් lock ✓",
+    "minus-five": "−5 lamps: 125ක් දෙනවා!",
+    "one-to-ten": "1 ඉඳන් 10ට විතරයි",
+    "own-order": "order 1042 ✓",
+    "bens-order": "Ben ගේ order එක!",
+    "only-own": "Ana ගේ ඒවා විතරයි",
+    nothing: "404: මුකුත් නැහැ",
+    "in-middle": "මැද ඉන්නවා",
+    "password-read": "password: කියෙව්වා!",
+    "on-list": "list එකේ ✓",
+    "key-in-code": "key එක code එකේ",
+    "found-key": "key එක හම්බවුණා!",
+    "all-orders": "orders ඔක්කොම!",
+    "key-stays": "key එක මෙතන",
+    "old-key": "පරණ key: 401",
+  },
+  glossary: {
+    mitm: {
+      term: "Man in the middle (MITM)",
+      definition: "ඔයයි site එකයි අතර ඉඳලා, යවන දේ කියවන, මාරු කරන කෙනෙක්.",
+    },
+    tls: {
+      term: "TLS",
+      definition: "HTTPS පිටිපස්සේ තියෙන ආරක්ෂාව: පෞද්ගලිකයි, මාරු වෙන්නේ නැහැ, හරි site එකත් එක්කමයි.",
+    },
+    handshake: {
+      term: "Handshake",
+      definition: "TLS connection එකක මුල: යතුරක් ගැන එකඟ වෙලා certificate එක බලන එක.",
+    },
+    certificate: {
+      term: "Certificate",
+      definition: "කොයි key එක කොයි site එකේද කියලා කියන, sign කරපු document එකක්.",
+    },
+    ca: {
+      term: "Certificate authority (CA)",
+      definition: "Certificates sign කරන්න browsers විශ්වාස කරන ආයතනයක්.",
+    },
+    hsts: {
+      term: "HSTS",
+      definition: "මෙතනින් පස්සේ HTTPS එකෙන් විතරක් එන්න කියලා browser එකට කියන header එකක්.",
+    },
+    "tls-termination": {
+      term: "TLS termination",
+      definition: "Encryption එක ඉවර වෙන තැන, ගොඩක් වෙලාවට gateway එකක් හෝ CDN එකක්.",
+    },
+    mtls: {
+      term: "Mutual TLS (mTLS)",
+      definition: "Server එක විතරක් නෙවෙයි, දෙපැත්තම certificate එකක් පෙන්නන TLS.",
+    },
+    "access-log": {
+      term: "Access log",
+      definition: "Server එකකට එන හැම request එකකම list එක, addresses එක්ක.",
+    },
+    "input-validation": {
+      term: "Input validation",
+      definition: "එන දේ පාවිච්චි කරන්න කලින් check කරන එක: type, length, range, format.",
+    },
+    bola: {
+      term: "BOLA",
+      definition: "Broken object level authorization: ID එකෙන් වෙන කෙනෙක්ගේ record එකක් ගන්න පුළුවන් වීම.",
+    },
+    "least-privilege": {
+      term: "Least privilege",
+      definition: "හැමෝටම පුළුවන් එයාලට ඕන දේ විතරයි, ඊට වැඩිය නැහැ.",
+    },
+    "ssl-stripping": {
+      term: "SSL stripping",
+      definition: "Site එකේ HTTPS තිබුණත්, attacker කෙනෙක් එන කෙනාව HTTP එකේම තියාගන්න එක.",
+    },
+    "preload-list": {
+      term: "Preload list",
+      definition: "HTTPS එකෙන් විතරක් යන sites වල, browsers ඇතුළේම තියෙන list එකක්.",
+    },
+    "api-key": {
+      term: "API key",
+      definition: "API එකක් පාවිච්චි කරන්න අවසර තියෙනවා කියලා program එකක් පෙන්නන රහසක්.",
+    },
+  },
+};

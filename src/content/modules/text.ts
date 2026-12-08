@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { secureApiCommunicationText } from "./secure-api-communication/text";
 import { clickjackingText } from "./clickjacking/text";
 import { crossOriginResourceSharingText } from "./cross-origin-resource-sharing/text";
 import { contentSecurityPolicyText } from "./content-security-policy/text";
@@ -39,6 +40,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "secure-api-communication": secureApiCommunicationText,
   clickjacking: clickjackingText,
   "cross-origin-resource-sharing": crossOriginResourceSharingText,
   "content-security-policy": contentSecurityPolicyText,

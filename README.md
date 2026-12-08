@@ -128,3 +128,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [cross-origin-resource-sharing.text.md](docs/modules/cross-origin-resource-sharing.text.md)
 - [Clickjacking module](docs/modules/clickjacking.md) — objectives and scene notes; text in
   [clickjacking.text.md](docs/modules/clickjacking.text.md)
+- [Secure API Communication module](docs/modules/secure-api-communication.md) — objectives and scene
+  notes; text in [secure-api-communication.text.md](docs/modules/secure-api-communication.text.md)
