@@ -106,6 +106,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "software-supply-chain-security",
       title: "Software Supply Chain Security",
+      moduleId: "software-supply-chain-security",
       keywords: ["SBOM", "npm audit", "dependencies"],
     },
   ],
