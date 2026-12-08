@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { crossOriginResourceSharingText } from "./cross-origin-resource-sharing/text";
 import { contentSecurityPolicyText } from "./content-security-policy/text";
 import { crossSiteRequestForgeryText } from "./cross-site-request-forgery/text";
 import { crossSiteScriptingText } from "./cross-site-scripting/text";
@@ -37,6 +38,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "cross-origin-resource-sharing": crossOriginResourceSharingText,
   "content-security-policy": contentSecurityPolicyText,
   "cross-site-request-forgery": crossSiteRequestForgeryText,
   "cross-site-scripting": crossSiteScriptingText,

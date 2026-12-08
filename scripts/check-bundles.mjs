@@ -54,6 +54,7 @@ const PAGES = {
   "/learn/cross-site-scripting (module)": "learn/cross-site-scripting.html",
   "/learn/cross-site-request-forgery (module)": "learn/cross-site-request-forgery.html",
   "/learn/content-security-policy (module)": "learn/content-security-policy.html",
+  "/learn/cross-origin-resource-sharing (module)": "learn/cross-origin-resource-sharing.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
