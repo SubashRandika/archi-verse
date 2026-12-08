@@ -123,3 +123,6 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [cross-site-request-forgery.text.md](docs/modules/cross-site-request-forgery.text.md)
 - [Content Security Policy module](docs/modules/content-security-policy.md) — objectives and scene
   notes; text in [content-security-policy.text.md](docs/modules/content-security-policy.text.md)
+- [Cross-Origin Resource Sharing module](docs/modules/cross-origin-resource-sharing.md) — objectives
+  and scene notes; text in
+  [cross-origin-resource-sharing.text.md](docs/modules/cross-origin-resource-sharing.text.md)

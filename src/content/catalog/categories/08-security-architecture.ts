@@ -88,6 +88,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "cross-origin-resource-sharing",
       title: "Cross-Origin Resource Sharing (CORS)",
+      moduleId: "cross-origin-resource-sharing",
       keywords: ["CORS", "preflight", "same-origin policy"],
     },
     {
