@@ -2,7 +2,7 @@
 
 import { useThree } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import type { FlowKind, SceneLayout } from "@/lib/scene-spec";
+import type { SceneLayout } from "@/lib/scene-spec";
 import { ComponentNode } from "../primitives/component-node";
 import { ConnectionWire, type WireState } from "../primitives/connection-wire";
 import { Packet } from "../primitives/packet";
@@ -15,8 +15,8 @@ export interface SceneViewProps {
   readonly channels?: SceneChannels;
   /** Components shown dimmed (out of focus). */
   readonly dimmed: ReadonlySet<string>;
-  /** Connections carrying a flow in the current step, and which flow. */
-  readonly flows: ReadonlyMap<string, FlowKind>;
+  /** Connections that packets use in the current step. */
+  readonly flowing: ReadonlySet<string>;
   readonly selectedId: string | null;
   readonly hoveredId: string | null;
   /** Ease highlight changes (false for reduced motion). */
@@ -32,7 +32,7 @@ export function SceneView({
   layout,
   channels,
   dimmed,
-  flows,
+  flowing,
   selectedId,
   hoveredId,
   smooth,
@@ -57,7 +57,7 @@ export function SceneView({
   );
 
   const wireState = (id: string, from: string, to: string): WireState =>
-    flows.get(id) ?? (dimmed.has(from) || dimmed.has(to) ? "dimmed" : "idle");
+    flowing.has(id) ? "flowing" : dimmed.has(from) || dimmed.has(to) ? "dimmed" : "idle";
 
   return (
     <>

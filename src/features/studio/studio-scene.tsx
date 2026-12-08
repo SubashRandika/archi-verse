@@ -34,7 +34,7 @@ import { PerfOverlay } from "@/engine/scene/perf-overlay";
 import { type CompiledTimeline, compileTimeline, TimelineController } from "@/engine/timeline";
 import { usePreferencesStore } from "@/features/preferences/preferences-store";
 import { useResolvedTheme } from "@/features/preferences/use-resolved-theme";
-import type { FlowKind, StatusBadge } from "@/lib/scene-spec";
+import type { StatusBadge } from "@/lib/scene-spec";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { StudioSessionState } from "./session-store";
 import {
@@ -91,12 +91,10 @@ export default function StudioScene({ onContextLost }: { onContextLost: () => vo
       learningModule.layout.components.filter((c) => !focus.has(c.id)).map((c) => c.id),
     );
   }, [learningModule, step]);
-  const flows = useMemo(() => {
-    const result = new Map<string, FlowKind>();
+  const flowing = useMemo(() => {
+    const result = new Set<string>();
     for (const beat of step?.scene.beats ?? []) {
-      if (beat.type === "packet" && !result.has(beat.connection)) {
-        result.set(beat.connection, beat.flow);
-      }
+      if (beat.type === "packet") result.add(beat.connection);
     }
     return result;
   }, [step]);
@@ -170,7 +168,7 @@ export default function StudioScene({ onContextLost }: { onContextLost: () => vo
             layout={learningModule.layout}
             channels={compiled.channels}
             dimmed={dimmed}
-            flows={flows}
+            flowing={flowing}
             selectedId={selectedId}
             hoveredId={hoveredId}
             smooth={!reducedMotion}

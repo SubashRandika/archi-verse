@@ -184,8 +184,8 @@ School trip එකට යන්න අම්මලා තාත්තලා ද�
 
 **How it works**
 
-- **One response header:** Access-Control-Allow-Origin. It holds one origin, exactly, or * for everyone.
-- *** is fine for public data:** such as prices or fonts. Not with cookies (step 6).
+- **One response header:** Access-Control-Allow-Origin. It holds one origin, exactly, or \* for everyone.
+- **\* is fine for public data:** such as prices or fonts. Not with cookies (step 6).
 - **It can’t be a list:** with several pages, the API looks up the request’s Origin in its own list, and answers with that one. Then it must also send Vary: Origin (scenario “The mixed-up copy”).
 - **Headers need permission too:** scripts can read only a few of the answer’s headers, unless Access-Control-Expose-Headers names more.
 
@@ -204,8 +204,8 @@ Vary: Origin
 
 **මෙය වැඩ කරන හැටි**
 
-- **එක response header එකක්:** Access-Control-Allow-Origin. ඒකේ තියෙන්නේ හරියටම එක origin එකක්, නැත්නම් හැමෝටම නම් *.
-- **හැමෝටම පේන data වලට * හොඳයි:** ගාණවල්, fonts වගේ. Cookies එක්ක බැහැ (පියවර 6).
+- **එක response header එකක්:** Access-Control-Allow-Origin. ඒකේ තියෙන්නේ හරියටම එක origin එකක්, නැත්නම් හැමෝටම නම් \*.
+- **හැමෝටම පේන data වලට \* හොඳයි:** ගාණවල්, fonts වගේ. Cookies එක්ක බැහැ (පියවර 6).
 - **ඒක list එකක් වෙන්න බැහැ:** pages කීපයක් නම්, API එක request එකේ Origin එක තමන්ගේ list එකේ බලලා, ඒකම උත්තරේ දානවා. එතකොට Vary: Origin කියලත් යවන්න ඕනේ (“මාරු වුණ copy එක” scenario එක).
 - **Headers වලටත් අවසර ඕනේ:** scripts වලට කියවන්න පුළුවන් උත්තරේ headers ටිකක් විතරයි, Access-Control-Expose-Headers එකේ තව ඒවා දැම්මේ නැත්නම්.
 
@@ -409,7 +409,7 @@ Poster එකක් ඕනම කෙනෙක්ට කියවන්න පු
 **How it works**
 
 - **Cookies stay at home by default:** the page has to ask: fetch(url, { credentials: "include" }).
-- **Then the API has to say two things:** the exact origin, not *, and Access-Control-Allow-Credentials: true. Otherwise the page can’t read the answer.
+- **Then the API has to say two things:** the exact origin, not \*, and Access-Control-Allow-Credentials: true. Otherwise the page can’t read the answer.
 - **The request is sent either way:** with the cookie, even if a header is missing. It’s again only the reading that’s blocked.
 - **The cookie’s own rules still count:** api.shop.example is the same site, so SameSite=Lax is fine. On a really different site it would need SameSite=None, and some browsers block that.
 
@@ -429,7 +429,7 @@ Vary: Origin
 **මෙය වැඩ කරන හැටි**
 
 - **Cookies සාමාන්‍යයෙන් යන්නේ නැහැ:** page එක ඉල්ලන්න ඕනේ: fetch(url, { credentials: "include" }).
-- **එතකොට API එක දේවල් දෙකක් කියන්න ඕනේ:** * නෙවෙයි, හරියටම origin එක, සහ Access-Control-Allow-Credentials: true. නැත්නම් page එකට උත්තරේ කියවන්න බැහැ.
+- **එතකොට API එක දේවල් දෙකක් කියන්න ඕනේ:** \* නෙවෙයි, හරියටම origin එක, සහ Access-Control-Allow-Credentials: true. නැත්නම් page එකට උත්තරේ කියවන්න බැහැ.
 - **කොහොම වුණත් request එක යනවා:** header එකක් නැති වුණත්, cookie එකත් එක්කම. මෙතනත් block වෙන්නේ කියවන එක විතරයි.
 - **Cookie එකේම නීති තාම තියෙනවා:** api.shop.example එකම site එක, ඒ නිසා SameSite=Lax හරි. ඇත්තටම වෙන site එකක් නම් SameSite=None ඕනේ, සමහර browsers ඒකත් block කරනවා.
 
@@ -641,7 +641,7 @@ A name badge that’s handed to the next visitor.
 - **The answer differs for each origin:** the API repeats the name of whoever asked, if it’s on its list. A cache doesn’t know that.
 - **The fix:** Vary: Origin tells the cache to keep one copy for each origin.
 - **It’s hard to find:** whether it fails depends on who asked first.
-- **For public data, * is simpler:** one copy fits everyone.
+- **For public data, \* is simpler:** one copy fits everyone.
 
 **Example**
 
@@ -661,7 +661,7 @@ _One line more_
 - **Origin එකෙන් එකට උත්තරේ වෙනස්:** ඇහුවේ කවුද, එයා list එකේ නම්, API එක එයාගේ නම දානවා. Cache එකක් ඒක දන්නේ නැහැ.
 - **විසඳුම:** Vary: Origin කිව්වම cache එක origin එකකට copy එකක් ගානේ තියාගන්නවා.
 - **හොයාගන්න අමාරුයි:** වැරදෙනවද නැද්ද තියෙන්නේ මුලින් ඇහුවේ කවුද කියන එක මත.
-- **හැමෝටම පේන data වලට * ලේසියි:** එක copy එකක් හැමෝටම හරි.
+- **හැමෝටම පේන data වලට \* ලේසියි:** එක copy එකක් හැමෝටම හරි.
 
 **උදාහරණය**
 
@@ -714,7 +714,7 @@ A doorman who lets in everyone who can say their own name.
 
 **How it works**
 
-- *_The same effect as *:*_ the browser doesn’t accept * with cookies. Repeating the Origin header gets around that, and every site may read Ana’s data.
+- **The same effect as \*:** the browser doesn’t accept \* with cookies. Repeating the Origin header gets around that, and every site may read Ana’s data.
 - **It needs a cookie that’s sent across sites:** so SameSite=None. With Lax or Strict, only your own subdomains could do this.
 - **The fix:** compare with a fixed list of whole origins.
 - **Not “ends with shop.example”:** evilshop.example ends like that too. And never allow null.
@@ -733,7 +733,7 @@ const list = ["https://shop.example"]
 
 **මෙය වැඩ කරන හැටි**
 
-- *** දැම්මා වගේම තමයි:** browser එක cookies එක්ක * ගන්නේ නැහැ. Origin header එකම ආපහු දැම්මම ඒක මඟ ඇරෙනවා, හැම site එකකටම Ana ගේ data කියවන්න පුළුවන්.
+- **\* දැම්මා වගේම තමයි:** browser එක cookies එක්ක \* ගන්නේ නැහැ. Origin header එකම ආපහු දැම්මම ඒක මඟ ඇරෙනවා, හැම site එකකටම Ana ගේ data කියවන්න පුළුවන්.
 - **මේකට sites අතර යන cookie එකක් ඕනේ:** ඒ කියන්නේ SameSite=None. Lax හෝ Strict නම් මේක කරන්න පුළුවන් ඔයාගේම subdomains වලට විතරයි.
 - **විසඳුම:** සම්පූර්ණ origins තියෙන, වෙනස් නොවෙන list එකක් එක්ක සංසන්දනය කරන්න.
 - **“shop.example වලින් ඉවරයි” කියලා බලන්න එපා:** evilshop.example ඉවර වෙන්නෙත් එහෙමයි. null වලට කවදාවත් ඉඩ දෙන්න එපා.

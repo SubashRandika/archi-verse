@@ -35,6 +35,8 @@ before writing code. It covers:
    later status leaves them out (the token bucket's tokens: `status(id, tone, badge, used)`).
    A connection that stays open (a WebSocket) is `link(id, "open")`; `"broken"` marks a
    dropped one and `null` closes it. Steps can start with links set through `initial.links`.
+   An `"error"` packet turns its wire red until a normal packet uses that wire or the step ends;
+   wires that are held open keep their steady colour.
 8. **Scenarios**: the failure or alternative paths that teach something the main path cannot,
    and the main step each one branches from.
 9. **The learning sequence**: chapters and steps, each with one idea and one "watch" line.

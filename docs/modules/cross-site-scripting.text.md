@@ -44,7 +44,7 @@ A newsreader who reads out everything on the screen, even “Now go home”, and
 
 - **A page is text:** the browser reads one long string and decides what’s content and what’s code. If a review contains HTML, it looks just like the shop’s own.
 - **Two mistakes make XSS (MDN):** the site takes text that someone else could have written, and puts it in a page without making sure that it can’t run.
-- **It isn’t only about <script>:** in the example, the picture doesn’t exist, so the browser runs its onerror code.
+- **It isn’t only about \<script>:** in the example, the picture doesn’t exist, so the browser runs its onerror code.
 - **The name is misleading (OWASP):** nothing has to cross between sites. The code is put into this one.
 
 **Example**
@@ -67,7 +67,7 @@ _One template, two reviews_
 
 - **Page එකක් කියන්නේ text:** browser එක එක දිග string එකක් කියවලා, content මොකක්ද code මොකක්ද කියලා තීරණය කරනවා. Review එකක HTML තිබුණොත්, ඒක පේන්නෙත් shop එකේම HTML වගේමයි.
 - **XSS වෙන්නේ වැරදි දෙකකින් (MDN):** වෙන කෙනෙක් ලියපු එකක් වෙන්න පුළුවන් text එකක් site එක ගන්නවා, ඒක run වෙන්න බැරි වෙන විදිහට හදන්නේ නැතුව page එකට දානවා.
-- **<script> විතරක් නෙවෙයි:** උදාහරණයේ පින්තූරේ ඇත්තටම නැහැ, ඒ නිසා browser එක ඒකේ onerror code එක run කරනවා.
+- **\<script> විතරක් නෙවෙයි:** උදාහරණයේ පින්තූරේ ඇත්තටම නැහැ, ඒ නිසා browser එක ඒකේ onerror code එක run කරනවා.
 - **නම නොමඟ යවනවා (OWASP):** sites අතර මුකුත් යන්න ඕනේ නැහැ. Code එක දාන්නේ මේ site එකටමයි.
 
 **උදාහරණය**
@@ -396,10 +396,10 @@ A stop sign in a picture book. No car stops for it.
 
 **How it works**
 
-- **Escape when you show it:** this is output encoding. < becomes &lt;, so the browser draws the sign instead of starting a tag.
+- **Escape when you show it:** this is output encoding. < becomes \&lt;, so the browser draws the sign instead of starting a tag.
 - **React does this for you:** everything in { } is shown as text. Most template engines do it too.
 - **Escape everything:** not only what looks suspicious. Protect 99 places and miss one, and you’re still open (OWASP).
-- **The place matters:** HTML, attributes, addresses, CSS and scripts each need their own kind of escaping. Never put other people’s text inside a <script> or <style>.
+- **The place matters:** HTML, attributes, addresses, CSS and scripts each need their own kind of escaping. Never put other people’s text inside a \<script> or \<style>.
 - **Checking input is good, but not enough:** a rating must be 1 to 5, but a review can contain anything.
 
 **Example**
@@ -420,10 +420,10 @@ _From React to Ana’s screen_
 
 **මෙය වැඩ කරන හැටි**
 
-- **පෙන්නද්දී escape කරන්න:** මේකට output encoding කියනවා. < එක &lt; වෙනවා, ඒ නිසා browser එක tag එකක් පටන් ගන්නේ නැතුව ලකුණ විතරක් පෙන්නනවා.
+- **පෙන්නද්දී escape කරන්න:** මේකට output encoding කියනවා. < එක \&lt; වෙනවා, ඒ නිසා browser එක tag එකක් පටන් ගන්නේ නැතුව ලකුණ විතරක් පෙන්නනවා.
 - **React මේක ඔයා වෙනුවෙන් කරනවා:** { } ඇතුළේ තියෙන ඔක්කොම පෙන්නන්නේ text විදිහට. Template engines ගොඩක් මේක කරනවා.
 - **ඔක්කොම escape කරන්න:** සැක හිතෙන ඒවා විතරක් නෙවෙයි. තැන් 99ක් ආරක්ෂා කරලා එකක් මඟ ඇරුණොත්, තාම අනතුරුයි (OWASP).
-- **තැන වැදගත්:** HTML, attributes, addresses, CSS, scripts වලට escape කරන විදිහ වෙනස්. <script> හෝ <style> ඇතුළට අනිත් අයගේ text කවදාවත් දාන්න එපා.
+- **තැන වැදගත්:** HTML, attributes, addresses, CSS, scripts වලට escape කරන විදිහ වෙනස්. \<script> හෝ \<style> ඇතුළට අනිත් අයගේ text කවදාවත් දාන්න එපා.
 - **Input check කරන එක හොඳයි, ඒත් මදි:** rating එකක් 1 ඉඳන් 5 වෙනකම් වෙන්න ඕනේ, හැබැයි review එකක ඕනම දෙයක් තියෙන්න පුළුවන්.
 
 **උදාහරණය**
@@ -600,9 +600,9 @@ Shop එක reviews escape කරන්නේ පෙන්නද්දී නෙ
 
 ### 1. Cleaned too early · කලින් වැඩියි
 
-**Watch:** The shop now escapes reviews when it saves them, and shows them as they are. A new bad review is harmless (“new ones: escaped”). But an old one, saved before, still runs (“old review ran!”). And where the shop does escape what it shows, good text is escaped twice, so a customer’s name looks wrong (“Ben &amp; Co”).
+**Watch:** The shop now escapes reviews when it saves them, and shows them as they are. A new bad review is harmless (“new ones: escaped”). But an old one, saved before, still runs (“old review ran!”). And where the shop does escape what it shows, good text is escaped twice, so a customer’s name looks wrong (“Ben \&amp; Co”).
 
-**බලන්න:** Shop එක දැන් reviews escape කරන්නේ save කරද්දී, පෙන්නන්නේ තියෙන විදිහටම. අලුත් නරක review එකකින් කරදරයක් නැහැ (“අලුත් ඒවා: escape කළා”). හැබැයි කලින් save කරපු පරණ එකක් තාම run වෙනවා (“පරණ එකක් run වුණා!”). Shop එක පෙන්නද්දී escape කරන තැන් වල, හොඳ text එක දෙපාරක් escape වෙනවා, ඒ නිසා customer කෙනෙක්ගේ නම වැරදියට පේනවා (“Ben &amp; Co”).
+**බලන්න:** Shop එක දැන් reviews escape කරන්නේ save කරද්දී, පෙන්නන්නේ තියෙන විදිහටම. අලුත් නරක review එකකින් කරදරයක් නැහැ (“අලුත් ඒවා: escape කළා”). හැබැයි කලින් save කරපු පරණ එකක් තාම run වෙනවා (“පරණ එකක් run වුණා!”). Shop එක පෙන්නද්දී escape කරන තැන් වල, හොඳ text එක දෙපාරක් escape වෙනවා, ඒ නිසා customer කෙනෙක්ගේ නම වැරදියට පේනවා (“Ben \&amp; Co”).
 
 #### Beginner
 
@@ -628,7 +628,7 @@ Robot ගේ උදව්කාරයා දැන් කොළ board එකේ 
 
 - **It’s too early to know:** a review may be shown on a page, in an email, in an app or in a spreadsheet. Each needs its own escaping.
 - **Old data stays dangerous:** rows saved before the change, and imports, were never cleaned.
-- **Good text is escaped twice:** & becomes &amp;, then &amp;amp;, and people see “Ben &amp; Co”.
+- **Good text is escaped twice:** & becomes \&amp;, then \&amp;amp;, and people see “Ben \&amp; Co”.
 - **The fix:** keep what people typed, and escape it as close as possible to where it’s shown (OWASP). Checking the format on the way in, such as a rating from 1 to 5, is still right.
 
 **Example**
@@ -645,7 +645,7 @@ Ben & Co
 
 - **දැනගන්න කලින් වැඩියි:** review එකක් page එකක, email එකක, app එකක, spreadsheet එකක පෙන්නන්න පුළුවන්. හැම එකකටම escape කරන විදිහ වෙනස්.
 - **පරණ data තාම අනතුරුදායකයි:** වෙනස් කරන්න කලින් save කරපු rows, import කරපු ඒවා, clean වුණේ නැහැ.
-- **හොඳ text දෙපාරක් escape වෙනවා:** & එක &amp; වෙලා, ඊට පස්සේ &amp;amp; වෙනවා, පේන්නේ “Ben &amp; Co”.
+- **හොඳ text දෙපාරක් escape වෙනවා:** & එක \&amp; වෙලා, ඊට පස්සේ \&amp;amp; වෙනවා, පේන්නේ “Ben \&amp; Co”.
 - **විසඳුම:** type කරපු විදිහටම තියාගෙන, පෙන්නන තැනට පුළුවන් තරම් කිට්ටුව escape කරන්න (OWASP). ඇතුළට එද්දී format එක check කරන එක, rating එක 1 ඉඳන් 5 වෙනකම්ද කියලා වගේ, තාම හරි.
 
 **උදාහරණය**
@@ -664,15 +664,15 @@ _Words to know:_ Output encoding, Untrusted data · _Message:_ A name that’s e
 
 ## Scenario: The home-made filter · තමන්ම හදපු filter එක
 
-The shop removes <script> itself and misses another way in. A tested library catches it.
+The shop removes \<script> itself and misses another way in. A tested library catches it.
 
-Shop එක <script> තමන්ම අයින් කරනවා, තව පාරක් මඟ ඇරෙනවා. Test කරපු library එකකට ඒක අහුවෙනවා.
+Shop එක \<script> තමන්ම අයින් කරනවා, තව පාරක් මඟ ඇරෙනවා. Test කරපු library එකකට ඒක අහුවෙනවා.
 
 ### 1. The one it missed · මඟ ඇරුණු එක
 
-**Watch:** The shop allows HTML in reviews, and removes <script> itself (“removes <script>”). The next bad review doesn’t use that word, so it passes, and runs (“it ran!”). Then the shop uses a tested library, which keeps the picture and drops the code (“code removed ✓”).
+**Watch:** The shop allows HTML in reviews, and removes \<script> itself (“removes \<script>”). The next bad review doesn’t use that word, so it passes, and runs (“it ran!”). Then the shop uses a tested library, which keeps the picture and drops the code (“code removed ✓”).
 
-**බලන්න:** Shop එක reviews වල HTML වලට ඉඩ දෙනවා, <script> තමන්ම අයින් කරනවා (“<script> අයින් කරනවා”). ඊළඟ නරක review එකේ ඒ වචනේ නැහැ, ඒ නිසා ඒක ඇතුළට ගිහින් run වෙනවා (“run වුණා!”). ඊට පස්සේ shop එක test කරපු library එකක් පාවිච්චි කරනවා, ඒක පින්තූරේ තියලා code එක අයින් කරනවා (“code එක අයින් ✓”).
+**බලන්න:** Shop එක reviews වල HTML වලට ඉඩ දෙනවා, \<script> තමන්ම අයින් කරනවා (“\<script> අයින් කරනවා”). ඊළඟ නරක review එකේ ඒ වචනේ නැහැ, ඒ නිසා ඒක ඇතුළට ගිහින් run වෙනවා (“run වුණා!”). ඊට පස්සේ shop එක test කරපු library එකක් පාවිච්චි කරනවා, ඒක පින්තූරේ තියලා code එක අයින් කරනවා (“code එක අයින් ✓”).
 
 #### Beginner
 
@@ -738,7 +738,7 @@ DOMPurify.sanitize(html)
 <img src="x" onerror=…> ✓
 ```
 
-_Words to know:_ HTML sanitizer · _Message:_ The filter found no <script>, so it’s saved
+_Words to know:_ HTML sanitizer · _Message:_ The filter found no \<script>, so it’s saved
 
 ---
 
@@ -850,7 +850,7 @@ _Words to know:_ HTML sanitizer · _Message:_ The filter found no <script>, so i
 | Reflected XSS                 | The bad text is in a link, and the server repeats it in its answer.           | නරක text එක link එකක තියෙනවා, server එක ඒක උත්තරේ ආපහු කියනවා.                    |
 | DOM-based XSS                 | The page’s own front-end code puts the bad text into the page.                | Page එකේම front-end code එක නරක text එක page එකට දානවා.                       |
 | Source and sink               | Where text comes in (the address), and where it can run (innerHTML).          | Text එන තැන (address එක), ඒක run වෙන්න පුළුවන් තැන (innerHTML).                   |
-| Output encoding               | Escaping special characters, so the browser shows text as text: < as &lt;.    | Text එක text විදිහටම පෙන්නන්න විශේෂ අකුරු escape කරන එක: < එක &lt; විදිහට.             |
+| Output encoding               | Escaping special characters, so the browser shows text as text: < as \&lt;.   | Text එක text විදිහටම පෙන්නන්න විශේෂ අකුරු escape කරන එක: < එක \&lt; විදිහට.            |
 | HTML sanitizer                | A library that keeps safe HTML and removes everything that could run.         | ආරක්ෂිත HTML තියාගෙන, run වෙන්න පුළුවන් හැමදේම අයින් කරන library එකක්.                  |
 | Escape hatch                  | A way around a framework’s protection, such as dangerouslySetInnerHTML.       | Framework එකක ආරක්ෂාව මඟ අරින පාරක්, dangerouslySetInnerHTML වගේ.                |
 | Content Security Policy (CSP) | A header that tells the browser which scripts may run in the page.            | Page එකේ run වෙන්න පුළුවන් scripts මොනවද කියලා browser එකට කියන header එකක්.         |
@@ -887,7 +887,7 @@ _Words to know:_ HTML sanitizer · _Message:_ The filter found no <script>, so i
 | old-rows       | Reviews saved before the change                     | වෙනස් කරන්න කලින් save කරපු reviews                     |
 | name-twice     | A name that’s escaped twice                         | දෙපාරක් escape වුණ නමක්                               |
 | html-review    | A review with HTML in it                            | HTML තියෙන review එකක්                               |
-| insert-html    | The filter found no <script>, so it’s saved         | Filter එකට <script> හම්බවුණේ නැහැ, ඒ නිසා save කරනවා  |
+| insert-html    | The filter found no \<script>, so it’s saved        | Filter එකට \<script> හම්බවුණේ නැහැ, ඒ නිසා save කරනවා |
 
 ## Scene badges
 
@@ -918,6 +918,6 @@ _Words to know:_ HTML sanitizer · _Message:_ The filter found no <script>, so i
 | nothing-ran    | nothing ran ✓        | මුකුත් run වුණේ නැහැ ✓      |
 | new-escaped    | new ones: escaped    | අලුත් ඒවා: escape කළා     |
 | old-ran        | old review ran!      | පරණ එකක් run වුණා!        |
-| ben            | Ben &amp; Co         | Ben &amp; Co            |
-| removes        | removes <script>     | <script> අයින් කරනවා      |
+| ben            | Ben \&amp; Co        | Ben \&amp; Co           |
+| removes        | removes \<script>    | \<script> අයින් කරනවා     |
 | code-removed   | code removed ✓       | code එක අයින් ✓           |

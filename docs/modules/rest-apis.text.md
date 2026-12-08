@@ -552,7 +552,7 @@ Signs in a building pointing to the next room, instead of a map you had to learn
 
 **How it works**
 
-- **Hypermedia** (HATEOAS, Fielding’s fourth uniform-interface constraint, level 3 of the Richardson model): answers carry links to related resources and to the actions allowed now. Fielding treats it as required for REST; most public “REST” APIs stop at level 2. GitHub includes *_url fields and asks clients to use them instead of building URLs.
+- **Hypermedia** (HATEOAS, Fielding’s fourth uniform-interface constraint, level 3 of the Richardson model): answers carry links to related resources and to the actions allowed now. Fielding treats it as required for REST; most public “REST” APIs stop at level 2. GitHub includes \*\_url fields and asks clients to use them instead of building URLs.
 - **Use it where it pays:** a link that is there only when an action is allowed keeps the rule (“can this order be cancelled?”) on the server.
 - **One place for requests:** a small client that adds the base URL and token, parses JSON and Problem Details into one error type, and turns 409 and 412 into “reload” messages.
 - **Cache by resource:** use the URL’s parts as query keys (['orders', 1042]); after a change, invalidate by prefix. TanStack Query’s invalidateQueries with the key ['orders'] marks the list and the detail stale and refetches the ones on screen.
@@ -572,7 +572,7 @@ queryClient.invalidateQueries({ queryKey: ["orders"] });
 
 **මෙය වැඩ කරන හැටි**
 
-- **Hypermedia** (HATEOAS, Fielding ගේ හතරවෙනි uniform-interface constraint එක, Richardson model එකේ level 3): උත්තරවල සම්බන්ධ resources වලට සහ දැන් කරන්න පුළුවන් actions වලට links තියෙනවා. Fielding ඒක REST එකට අනිවාර්ය කියලා සලකනවා; ගොඩක් public “REST” APIs level 2 න් නවතිනවා. GitHub *_url fields දාලා, URLs හදනවා වෙනුවට ඒවා පාවිච්චි කරන්න කියලා clients ගෙන් ඉල්ලනවා.
+- **Hypermedia** (HATEOAS, Fielding ගේ හතරවෙනි uniform-interface constraint එක, Richardson model එකේ level 3): උත්තරවල සම්බන්ධ resources වලට සහ දැන් කරන්න පුළුවන් actions වලට links තියෙනවා. Fielding ඒක REST එකට අනිවාර්ය කියලා සලකනවා; ගොඩක් public “REST” APIs level 2 න් නවතිනවා. GitHub \*\_url fields දාලා, URLs හදනවා වෙනුවට ඒවා පාවිච්චි කරන්න කියලා clients ගෙන් ඉල්ලනවා.
 - **වටින තැන පාවිච්චි කරන්න:** Action එකක් කරන්න පුළුවන් වෙලාවට විතරක් තියෙන link එකකින් නීතිය (“මේ order එක cancel කරන්න පුළුවන්ද?”) server එකේම තියාගන්න පුළුවන්.
 - **Requests වලට එක තැනක්:** Base URL එකයි token එකයි දාන, JSON සහ Problem Details එක error type එකකට parse කරන, 409 සහ 412 “reload” messages කරන පොඩි client එකක්.
 - **Resource අනුව cache කරන්න:** URL එකේ කොටස් query keys විදිහට පාවිච්චි කරන්න (['orders', 1042]); වෙනසකට පස්සේ prefix එකෙන් invalidate කරන්න. TanStack Query ගේ invalidateQueries එක ['orders'] key එකත් එක්ක list එකයි detail එකයි stale කරලා screen එකේ තියෙන ඒවා ආයෙත් fetch කරනවා.

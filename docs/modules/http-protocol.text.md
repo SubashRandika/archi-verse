@@ -540,7 +540,7 @@ Waiter ට “මුලින්ම සුප් එක, කරුණාකර�
 
 - **Check the protocol:** the Network panel’s Protocol column shows h2 or h3.
 - **Undo old HTTP/1.1 workarounds:** use one origin (no sharding); prefer smaller, route-based bundles over one giant file; sprites and inlining rarely pay off.
-- **Warm up other origins:** <link rel="preconnect"> does the DNS, TCP and TLS work early, for the few most critical third-party origins only; dns-prefetch for the rest (MDN).
+- **Warm up other origins:** \<link rel="preconnect"> does the DNS, TCP and TLS work early, for the few most critical third-party origins only; dns-prefetch for the rest (MDN).
 - **Say what matters:** fetchpriority="high" on the image that is the page’s largest element.
 - **Expect fallbacks:** some networks block UDP; the page still works over HTTP/2.
 
@@ -557,7 +557,7 @@ _Preconnect and priority_
 
 - **Protocol එක බලන්න:** Network panel එකේ Protocol column එක h2 හෝ h3 පෙන්නනවා.
 - **පරණ HTTP/1.1 workarounds අයින් කරන්න:** එක origin එකක් පාවිච්චි කරන්න (sharding නැහැ); එක ලොකු file එකකට වඩා පොඩි, route අනුව bundles; sprites සහ inlining වලින් වැඩක් වෙන්නේ කලාතුරකින්.
-- **වෙන origins කලින්ම ලෑස්ති කරන්න:** <link rel="preconnect"> DNS, TCP සහ TLS වැඩ කලින්ම කරනවා, වැදගත්ම third-party origins කිහිපයට විතරක්; අනිත් ඒවාට dns-prefetch (MDN).
+- **වෙන origins කලින්ම ලෑස්ති කරන්න:** \<link rel="preconnect"> DNS, TCP සහ TLS වැඩ කලින්ම කරනවා, වැදගත්ම third-party origins කිහිපයට විතරක්; අනිත් ඒවාට dns-prefetch (MDN).
 - **වැදගත් දේ කියන්න:** page එකේ ලොකුම element එක වෙන image එකට fetchpriority="high".
 - **Fallbacks බලාපොරොත්තු වෙන්න:** සමහර networks UDP block කරනවා; page එක තාම HTTP/2 උඩ වැඩ කරනවා.
 
