@@ -94,6 +94,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "clickjacking",
       title: "Clickjacking",
+      moduleId: "clickjacking",
       keywords: ["X-Frame-Options", "frame-ancestors"],
     },
     {
