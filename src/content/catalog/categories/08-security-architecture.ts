@@ -76,6 +76,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "cross-site-request-forgery",
       title: "Cross-Site Request Forgery (CSRF)",
+      moduleId: "cross-site-request-forgery",
       keywords: ["CSRF", "XSRF"],
     },
     {

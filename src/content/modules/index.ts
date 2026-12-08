@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { crossSiteRequestForgeryModule } from "./cross-site-request-forgery/structure";
 import { crossSiteScriptingModule } from "./cross-site-scripting/structure";
 import { secureHttponlyAndSamesiteCookiesModule } from "./secure-httponly-and-samesite-cookies/structure";
 import { sessionAndCookieAuthenticationModule } from "./session-and-cookie-authentication/structure";
@@ -35,6 +36,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [crossSiteRequestForgeryModule.id]: crossSiteRequestForgeryModule,
   [crossSiteScriptingModule.id]: crossSiteScriptingModule,
   [secureHttponlyAndSamesiteCookiesModule.id]: secureHttponlyAndSamesiteCookiesModule,
   [sessionAndCookieAuthenticationModule.id]: sessionAndCookieAuthenticationModule,
