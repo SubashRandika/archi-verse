@@ -118,3 +118,6 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [secure-httponly-and-samesite-cookies.text.md](docs/modules/secure-httponly-and-samesite-cookies.text.md)
 - [Cross-Site Scripting module](docs/modules/cross-site-scripting.md) — objectives and scene notes;
   text in [cross-site-scripting.text.md](docs/modules/cross-site-scripting.text.md)
+- [Cross-Site Request Forgery module](docs/modules/cross-site-request-forgery.md) — objectives and
+  scene notes; text in
+  [cross-site-request-forgery.text.md](docs/modules/cross-site-request-forgery.text.md)
