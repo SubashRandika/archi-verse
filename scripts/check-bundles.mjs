@@ -56,6 +56,7 @@ const PAGES = {
   "/learn/content-security-policy (module)": "learn/content-security-policy.html",
   "/learn/cross-origin-resource-sharing (module)": "learn/cross-origin-resource-sharing.html",
   "/learn/clickjacking (module)": "learn/clickjacking.html",
+  "/learn/secure-api-communication (module)": "learn/secure-api-communication.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
