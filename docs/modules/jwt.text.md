@@ -895,7 +895,7 @@ _Words to know:_ Shared secret (HS256), Public key · _Message:_ GET /orders, wi
 | Header                 | A JWT’s first part: how it’s signed (alg), with which key (kid), and its type.  | JWT එකක පළවෙනි කොටස: අත්සන් කරපු විදිහ (alg), මොන key එකෙන්ද (kid), සහ වර්ගය.               |
 | Payload                | A JWT’s second part: its claims, readable by anyone.                            | JWT එකක දෙවෙනි කොටස: ඕනම කෙනෙක්ට කියවන්න පුළුවන් claims.                                   |
 | Signature              | A JWT’s third part: proof of who wrote it and that nobody changed it.           | JWT එකක තුන්වෙනි කොටස: ලිව්වේ කවුද, කවුරුත් වෙනස් කළේ නැහැ කියන එකට සාක්ෂිය.                     |
-| Base64url              | A way to write any data with letters, digits, - and _, safe in URLs.            | අකුරු, ඉලක්කම්, - සහ _ වලින් ඕනම data එකක් ලියන, URLs වල ප්‍රශ්නයක් නැති විදිහක්.                  |
+| Base64url              | A way to write any data with letters, digits, - and \_, safe in URLs.           | අකුරු, ඉලක්කම්, - සහ \_ වලින් ඕනම data එකක් ලියන, URLs වල ප්‍රශ්නයක් නැති විදිහක්.                 |
 | Encoding               | Writing data in another form that anyone can turn back. It hides nothing.       | ඕනම කෙනෙක්ට ආපහු හරවන්න පුළුවන් වෙන විදිහකට data ලියන එක. ඒකෙන් මුකුත් හංගන්නේ නැහැ.              |
 | Encryption             | Hiding data so that only someone with the right key can read it.                | හරි key එක තියෙන කෙනෙක්ට විතරක් කියවන්න පුළුවන් වෙන්න data හංගන එක.                            |
 | Private key            | The half of a key pair that signs. Only its owner has it.                       | Key pair එකක අත්සන් කරන භාගය. ඒක තියෙන්නේ අයිතිකාරයා ළඟ විතරයි.                             |

@@ -642,7 +642,7 @@ A burglar gives you a padlock as a present, and keeps the spare key.
 
 - **Session fixation, in three steps (RFC 6265 §8.4):** plant an id, wait for the victim to sign in with it, use it.
 - **It needs two mistakes, and fixing either stops it:** accepting an id the server didn’t hand to this browser (from a URL, or set by a sibling subdomain), and not renewing it at sign-in.
-- **The \__Host- prefix helps:** a cookie whose name starts with it can’t be set from a subdomain.
+- **The \_\_Host- prefix helps:** a cookie whose name starts with it can’t be set from a subdomain.
 
 **Example**
 
@@ -659,7 +659,7 @@ _How it was done_
 
 - **Session fixation, පියවර තුනකින් (RFC 6265 §8.4):** id එකක් දෙනවා, ඒකෙන් sign in වෙනකම් ඉන්නවා, ඊට පස්සේ පාවිච්චි කරනවා.
 - **මේකට වැරදි දෙකක් ඕනේ, එකක් හැදුවත් නවතිනවා:** server එක මේ browser එකට දීපු නැති id එකක් පිළිගන්න එක (URL එකකින්, නැත්නම් තව subdomain එකක් දාපු), සහ sign in වෙද්දී ඒක අලුත් නොකරන එක.
-- **\__Host- කියන prefix එක උදව් වෙනවා:** නම ඒකෙන් පටන් ගන්න cookie එකක් subdomain එකකින් දාන්න බැහැ.
+- **\_\_Host- කියන prefix එක උදව් වෙනවා:** නම ඒකෙන් පටන් ගන්න cookie එකක් subdomain එකකින් දාන්න බැහැ.
 
 **උදාහරණය**
 

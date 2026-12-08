@@ -446,7 +446,7 @@ Counting every grain in a bag of rice just to say “it’s a big bag”.
 
 **How it works**
 
-count(*) has to visit every matching row (PostgreSQL keeps no stored row count), so an exact total costs as much as reading the whole result. The choices:
+count(\*) has to visit every matching row (PostgreSQL keeps no stored row count), so an exact total costs as much as reading the whole result. The choices:
 
 - **Exact:** fine for small or heavily filtered results.
 - **Estimated:** pg_class.reltuples is “only an estimate used by the planner”, updated by VACUUM and ANALYZE: show “about 10,000”.
@@ -466,7 +466,7 @@ SELECT reltuples FROM pg_class WHERE relname = 'products';  -- estimate: one row
 
 **මෙය වැඩ කරන හැටි**
 
-count(*) ගැළපෙන හැම row එකකටම යන්න ඕනේ (PostgreSQL row ගාණක් තියාගන්නේ නැහැ), ඒ නිසා හරියටම මුළු ගාණක් මුළු result එකම කියවන තරම්ම වියදම්. විකල්ප:
+count(\*) ගැළපෙන හැම row එකකටම යන්න ඕනේ (PostgreSQL row ගාණක් තියාගන්නේ නැහැ), ඒ නිසා හරියටම මුළු ගාණක් මුළු result එකම කියවන තරම්ම වියදම්. විකල්ප:
 
 - **Exact:** පොඩි හරි ගොඩක් filter කරපු results වලට කමක් නැහැ.
 - **Estimated:** pg_class.reltuples කියන්නේ “planner පාවිච්චි කරන estimate එකක් විතරයි”, VACUUM සහ ANALYZE එකෙන් update වෙනවා: “10,000 ක් විතර” පෙන්නන්න.

@@ -12,6 +12,7 @@
 import { existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { createJiti } from "jiti";
+import { escapeMarkdown, escapeProse } from "./markdown.mjs";
 
 const root = process.cwd();
 const jiti = createJiti(path.join(root, "scripts/"), {
@@ -36,7 +37,7 @@ for (const id of ids) {
 }
 
 function render(learningModule, text, title) {
-  const { en, si } = text.locales;
+  const { en, si } = escapeProse(text.locales);
   const out = [];
   const push = (...lines) => out.push(...lines);
   const cell = (value) => String(value).replace(/\|/g, "\\|");
@@ -69,7 +70,7 @@ function render(learningModule, text, title) {
 
   const notes = existsSync(path.join(root, "docs/modules", `${learningModule.id}.md`));
   push(
-    `# ${title} module text (English and Sinhala)`,
+    `# ${escapeMarkdown(title)} module text (English and Sinhala)`,
     "",
     `- **Generated** by \`npm run docs:module-text\` from`,
     `  \`src/content/modules/${learningModule.id}/text/\`. Edit the TypeScript files, not this document.`,
