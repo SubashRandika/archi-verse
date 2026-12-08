@@ -51,6 +51,7 @@ const PAGES = {
     "learn/session-and-cookie-authentication.html",
   "/learn/secure-httponly-and-samesite-cookies (module)":
     "learn/secure-httponly-and-samesite-cookies.html",
+  "/learn/cross-site-scripting (module)": "learn/cross-site-scripting.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

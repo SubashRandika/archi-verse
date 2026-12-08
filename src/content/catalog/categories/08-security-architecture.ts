@@ -70,6 +70,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "cross-site-scripting",
       title: "Cross-Site Scripting (XSS)",
+      moduleId: "cross-site-scripting",
       keywords: ["XSS", "injection"],
     },
     {
