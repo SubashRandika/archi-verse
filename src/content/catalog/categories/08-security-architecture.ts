@@ -82,6 +82,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "content-security-policy",
       title: "Content Security Policy (CSP)",
+      moduleId: "content-security-policy",
       keywords: ["CSP", "nonce"],
     },
     {
