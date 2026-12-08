@@ -130,3 +130,6 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [clickjacking.text.md](docs/modules/clickjacking.text.md)
 - [Secure API Communication module](docs/modules/secure-api-communication.md) — objectives and scene
   notes; text in [secure-api-communication.text.md](docs/modules/secure-api-communication.text.md)
+- [Software Supply Chain Security module](docs/modules/software-supply-chain-security.md) — objectives and
+  scene notes; text in
+  [software-supply-chain-security.text.md](docs/modules/software-supply-chain-security.text.md)
