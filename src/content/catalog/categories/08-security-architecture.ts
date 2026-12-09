@@ -51,6 +51,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "role-based-access-control",
       title: "Role-Based Access Control (RBAC)",
+      moduleId: "role-based-access-control",
       keywords: ["RBAC", "permissions"],
     },
     {
