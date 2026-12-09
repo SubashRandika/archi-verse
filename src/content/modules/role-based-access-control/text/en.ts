@@ -1,0 +1,315 @@
+import type { LocaleText } from "../../types";
+import { enSteps } from "./en-steps";
+
+/**
+ * Role-Based Access Control module, English. SERVER ONLY.
+ * Source: docs/modules/role-based-access-control.md (approved 2026-12-09).
+ */
+export const en: LocaleText = {
+  chapters: {
+    jobs: "Jobs, not people",
+    app: "Roles in the app",
+    stop: "Where roles stop",
+  },
+  scenarios: {
+    "back-door": {
+      title: "The forgotten back door",
+      summary: "A new route checks that someone is signed in, but not what they may do.",
+    },
+    "old-menu": {
+      title: "The old menu",
+      summary: "Kai’s role changes while his page is open. The page still shows the old buttons.",
+    },
+  },
+  steps: enSteps,
+  messages: {
+    saved: "Saved",
+    yes: "Yes, that’s allowed",
+    no: "No, that isn’t allowed",
+    forbidden: "403: I know you, and no",
+    "create-refund": "Create a refund for order 2041",
+    "refund-made": "The refund is created",
+    "roles-of-kai": "Which roles does Kai have?",
+    "kai-roles": "Kai: helper",
+    "kai-roles-2": "Kai: helper and pricing",
+    "may-refund": "May Kai create refunds?",
+    "give-keys": "Give Kai three keys",
+    "save-keys": "Kai’s own list of keys",
+    "keys-of-kai": "Which keys does Kai have?",
+    "kai-keys": "Kai’s keys: no refunds",
+    "give-helper": "Give Kai the helper role",
+    "save-helper": "Kai is a helper",
+    "give-pricing": "Give Kai the pricing role",
+    "save-pricing": "Kai is a helper, and does pricing",
+    "set-price": "Make the lamp cost 3900",
+    "may-price": "May Kai change prices?",
+    "price-set": "Done: the lamp costs 3900",
+    "cancel-2041": "Cancel order 2041",
+    "roles-of-mia": "Which roles does Mia have?",
+    "mia-roles": "Mia: manager",
+    "may-cancel": "May a manager cancel orders?",
+    cancelled: "Order 2041 is cancelled",
+    "get-keys": "What may I do?",
+    "keys-of-roles": "Which keys are on these roles?",
+    "key-list": "Kai’s four keys",
+    "give-cashier": "Make Kai a cashier as well",
+    "may-both": "May anyone be helper and cashier?",
+    "refused-together": "409: these two roles stay apart",
+    "kai-roles-5": "Kai’s five roles",
+    "refund-2041": "Refund order 2041, from Colombo",
+    "refund-3017": "Refund order 3017, from Kandy",
+    "kai-roles-shop": "Kai: helper, in Colombo",
+    "pay-2041": "Pay refund 2041 out",
+    paid: "Refund 2041 is paid out",
+    "may-pay": "May Kai pay refunds out?",
+    "move-kai": "Kai works in the warehouse now",
+    "save-warehouse": "Kai: warehouse, nothing else",
+    "kai-roles-warehouse": "Kai: warehouse",
+    "key-list-warehouse": "Kai’s one key now",
+  },
+  components: {
+    kai: {
+      name: "Kai’s browser",
+      kind: "Browser",
+      beginner: {
+        summary: "Kai, the helper, with his key rings.",
+        analogy: "Like a helper with a key ring on his belt.",
+        jobs: ["Does his work", "Uses the doors his keys open", "Looks at his board"],
+      },
+      advanced: {
+        summary:
+          "The admin page of a helper: shows what his keys allow, and sends requests. Nothing here protects anything.",
+        howItWorks:
+          "When the page loads, it asks the API for Kai’s keys, and shows only the buttons that fit. Each click is a request that the API checks again. After a 403, it fetches the keys again.",
+        responsibilities: [
+          "Show only useful buttons",
+          "Send requests with the session",
+          "Reload the keys after a 403",
+        ],
+        inputs: ["What Kai clicks", "Kai’s list of keys"],
+        outputs: ["Requests"],
+        technologies: ["Any modern browser", "A Next.js admin app"],
+        examples: ["menu: 4 of 6 buttons", "403: not your shop"],
+        advantages: ["Kai doesn’t see buttons he can’t use"],
+        limitations: ["Can’t enforce any rule", "Its list of keys can grow old"],
+      },
+      talksTo: ["Shop API"],
+    },
+    mia: {
+      name: "Mia’s browser",
+      kind: "Browser",
+      beginner: {
+        summary: "Mia, who hands out the key rings.",
+        analogy: "Like the person with the box of key rings at the front desk.",
+        jobs: ["Gives rings", "Takes rings back", "Does her own work"],
+      },
+      advanced: {
+        summary: "The manager’s admin page: gives and takes roles, and does her own work.",
+        howItWorks:
+          "Giving a role is a request like any other: the API checks Mia’s key for it (“role:assign”), and the Role book checks that the new role doesn’t clash with one Kai already has.",
+        responsibilities: [
+          "Give people the roles their job needs",
+          "Take away what they no longer need",
+        ],
+        inputs: ["What Mia clicks"],
+        outputs: ["Role changes", "Her own requests"],
+        technologies: ["Any modern browser", "A Next.js admin app"],
+        examples: ["Kai: + cashier?", "2041 cancelled ✓"],
+        advantages: ["One role change instead of many key changes"],
+        limitations: ["Giving roles is powerful too, so it needs a key of its own"],
+      },
+      talksTo: ["Shop API"],
+    },
+    api: {
+      name: "Shop API",
+      kind: "Service",
+      beginner: {
+        summary: "The doors. Each one looks at the key.",
+        analogy: "Like a door that opens only for the right key.",
+        jobs: [
+          "Asks which rings someone has",
+          "Asks whether its key is on them",
+          "Has no door without a lock",
+        ],
+      },
+      advanced: {
+        summary:
+          "Asks which roles the person has and which keys they give, with every request, and keeps to the answer. Refuses routes that name no key.",
+        howItWorks:
+          "From the session, it knows who’s asking. It looks up their roles, asks whether the route’s permission is among their keys, and then looks at the thing itself: its shop or its owner. Only then does it act.",
+        responsibilities: [
+          "Check every request",
+          "Ask for permissions, not role names",
+          "Refuse routes without a permission",
+          "Check the thing, too",
+        ],
+        inputs: ["Requests with a session"],
+        outputs: ["What’s allowed", "403 if it isn’t"],
+        technologies: ["Next.js Route Handlers and Server Actions", "Express", "Spring Security"],
+        examples: ["price:change?", "helper ✓ · Kandy ✗"],
+        advantages: ["Holds, whatever the page shows"],
+        limitations: ["One route without a check is enough"],
+      },
+      talksTo: ["Kai’s browser", "Mia’s browser", "Users DB", "Role book"],
+    },
+    users: {
+      name: "Users DB",
+      kind: "Database",
+      beginner: {
+        summary: "The list of which child has which ring.",
+        analogy: "Like the list at the front desk: who borrowed which ring.",
+        jobs: ["Remembers who has which ring", "Remembers which garden is whose"],
+      },
+      advanced: {
+        summary: "Keeps who has which role, and properties such as the shop.",
+        howItWorks:
+          "A table of people and their roles, many to many. Properties that roles shouldn’t carry, such as the shop, sit next to them. Every change to it should be logged (OWASP).",
+        responsibilities: ["Store role assignments", "Store properties", "Keep a log of changes"],
+        inputs: ["Role changes", "Lookups from the API"],
+        outputs: ["A person’s roles"],
+        technologies: ["PostgreSQL", "MySQL", "Keycloak", "Microsoft Entra ID"],
+        examples: ["Kai: helper", "Kai: helper, Colombo"],
+        advantages: ["One change gives a person a whole job"],
+        limitations: ["Rights pile up, unless someone reviews them"],
+      },
+      talksTo: ["Shop API"],
+    },
+    roles: {
+      name: "Role book",
+      kind: "Policy",
+      beginner: {
+        summary: "The board with all the key rings, and which rings nobody may have together.",
+        analogy: "Like a board in the caretaker’s room, with a hook for every ring.",
+        jobs: [
+          "Says which keys hang on each ring",
+          "Says which rings go inside others",
+          "Keeps two rings apart",
+        ],
+      },
+      advanced: {
+        summary:
+          "The roles, their permissions, the hierarchy and the separation-of-duty rules. Changed rarely, and reviewed.",
+        howItWorks:
+          "For a role, it lists the permissions, including those it inherits. Asked about a permission, it answers yes or no, and no for anything it doesn’t know. When a role is given, it checks the pairs that must stay apart.",
+        responsibilities: [
+          "Map roles to permissions",
+          "Resolve the hierarchy",
+          "Keep conflicting roles apart",
+          "Deny by default",
+        ],
+        inputs: ["Roles and a permission"],
+        outputs: ["Yes or no"],
+        technologies: ["Your own table or file", "CASL", "Cedar", "OpenFGA", "Open Policy Agent"],
+        examples: ["manager = helper + 2", "helper + cashier: no"],
+        advantages: ["Easy to read, test and review"],
+        limitations: ["Can’t say which thing: that needs properties"],
+      },
+      talksTo: ["Shop API"],
+    },
+  },
+  // Short texts shown in the scene next to a component's name; `{count}` is replaced.
+  badges: {
+    "kai-3-keys": "Kai: 3 keys",
+    "twenty-lists": "20 lists to change",
+    missed: "403: you were missed",
+    "helper-3-keys": "helper: 3 keys",
+    "kai-helper": "Kai: helper",
+    "helper-refund-yes": "helper: refund ✓",
+    "refund-created": "refund created ✓",
+    "helper-plus-one": "helper: +1 key",
+    "is-manager": "is it a manager?",
+    "kai-helper-pricing": "Kai: helper, pricing",
+    "not-a-manager": "403: not a manager",
+    "asks-price-key": "price:change?",
+    "pricing-yes": "pricing: yes",
+    "price-changed": "price changed ✓",
+    "manager-helper-2": "manager = helper + 2",
+    "via-helper": "via helper: yes",
+    "cancelled-2041": "2041 cancelled ✓",
+    "menu-4-of-6": "menu: 4 of 6 buttons",
+    "check-refund": "refund:create? yes",
+    "plus-cashier": "Kai: + cashier?",
+    "helper-cashier-no": "helper + cashier: no",
+    "not-together": "not allowed together",
+    "refund-2041-made": "refund 2041 made",
+    "waits-cashier": "waits for cashier",
+    "roles-36": "36 roles, and growing",
+    "kai-5-roles": "Kai: 5 roles",
+    "roles-3": "3 roles",
+    "kai-helper-colombo": "Kai: helper, Colombo",
+    "colombo-ok": "helper ✓ · Colombo ✓",
+    "kandy-no": "helper ✓ · Kandy ✗",
+    "not-your-shop": "403: not your shop",
+    "signed-in-fine": "signed in? fine",
+    "paid-unchecked": "paid, unchecked",
+    "no-key-refused": "no key listed: refused",
+    "helper-no-pay": "helper: no refund:pay",
+    "not-allowed": "403: not allowed",
+    "kai-warehouse": "Kai: warehouse",
+    "menu-still-refund": "menu: still Refund",
+    "warehouse-no-refund": "warehouse: no refund",
+    "menu-updated": "menu updated",
+  },
+  glossary: {
+    permission: {
+      term: "Permission",
+      definition: "The right to do one action on one kind of thing, such as “refund:create”.",
+    },
+    "access-control-list": {
+      term: "Access control list",
+      definition: "A list of who may do what, kept for each person or each thing.",
+    },
+    role: {
+      term: "Role",
+      definition: "A job, such as helper or manager, with the permissions that job needs.",
+    },
+    "role-assignment": {
+      term: "Role assignment",
+      definition: "Giving a person a role, and with it all of its permissions.",
+    },
+    "permission-check": {
+      term: "Permission check",
+      definition: "Asking whether someone holds a permission, instead of asking for a role’s name.",
+    },
+    "role-hierarchy": {
+      term: "Role hierarchy",
+      definition: "Roles that inherit the permissions of other roles.",
+    },
+    "effective-permissions": {
+      term: "Effective permissions",
+      definition: "Everything a person may do, from all their roles and what those inherit.",
+    },
+    "permission-based-ui": {
+      term: "Permission-based UI",
+      definition: "A front end that shows only what the person’s permissions allow.",
+    },
+    "optimistic-check": {
+      term: "Optimistic check",
+      definition: "A quick check for showing things, which the server checks again for real.",
+    },
+    "separation-of-duties": {
+      term: "Separation of duties",
+      definition: "Some pairs of tasks must be done by two different people.",
+    },
+    "role-explosion": {
+      term: "Role explosion",
+      definition: "So many roles that nobody can keep track of them.",
+    },
+    "least-privilege": {
+      term: "Least privilege",
+      definition: "Giving each person only what their job needs.",
+    },
+    "object-level-check": {
+      term: "Object-level check",
+      definition: "Checking the thing itself: whose it is, or where it belongs.",
+    },
+    "function-level-authorization": {
+      term: "Function-level authorization",
+      definition: "Checking whether someone may use a function at all, such as paying refunds out.",
+    },
+    "stale-permissions": {
+      term: "Stale permissions",
+      definition: "A copy of someone’s permissions that is out of date.",
+    },
+  },
+};
