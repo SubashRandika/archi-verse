@@ -63,6 +63,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "single-sign-on",
       title: "Single Sign-On (SSO)",
+      moduleId: "single-sign-on",
       keywords: ["SSO", "SAML", "identity provider"],
     },
     {
