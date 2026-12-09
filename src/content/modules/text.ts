@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { multiFactorAuthenticationText } from "./multi-factor-authentication/text";
 import { singleSignOnText } from "./single-sign-on/text";
 import { attributeBasedAccessControlText } from "./attribute-based-access-control/text";
 import { roleBasedAccessControlText } from "./role-based-access-control/text";
@@ -45,6 +46,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "multi-factor-authentication": multiFactorAuthenticationText,
   "single-sign-on": singleSignOnText,
   "attribute-based-access-control": attributeBasedAccessControlText,
   "role-based-access-control": roleBasedAccessControlText,

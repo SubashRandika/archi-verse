@@ -69,6 +69,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "multi-factor-authentication",
       title: "Multi-Factor Authentication (MFA)",
+      moduleId: "multi-factor-authentication",
       keywords: ["MFA", "2FA", "passkeys", "TOTP"],
     },
     {
