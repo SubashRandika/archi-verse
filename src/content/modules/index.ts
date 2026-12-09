@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { cdnCachingModule } from "./cdn-caching/structure";
 import { etagModule } from "./etag/structure";
 import { multiFactorAuthenticationModule } from "./multi-factor-authentication/structure";
 import { singleSignOnModule } from "./single-sign-on/structure";
@@ -47,6 +48,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [cdnCachingModule.id]: cdnCachingModule,
   [etagModule.id]: etagModule,
   [multiFactorAuthenticationModule.id]: multiFactorAuthenticationModule,
   [singleSignOnModule.id]: singleSignOnModule,

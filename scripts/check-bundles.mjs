@@ -64,6 +64,7 @@ const PAGES = {
   "/learn/single-sign-on (module)": "learn/single-sign-on.html",
   "/learn/multi-factor-authentication (module)": "learn/multi-factor-authentication.html",
   "/learn/etag (module)": "learn/etag.html",
+  "/learn/cdn-caching (module)": "learn/cdn-caching.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
