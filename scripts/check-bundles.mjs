@@ -65,6 +65,7 @@ const PAGES = {
   "/learn/multi-factor-authentication (module)": "learn/multi-factor-authentication.html",
   "/learn/etag (module)": "learn/etag.html",
   "/learn/cdn-caching (module)": "learn/cdn-caching.html",
+  "/learn/reverse-proxy-caching (module)": "learn/reverse-proxy-caching.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

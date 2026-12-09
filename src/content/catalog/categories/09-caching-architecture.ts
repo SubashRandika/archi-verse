@@ -30,6 +30,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "reverse-proxy-caching",
       title: "Reverse Proxy Caching",
+      moduleId: "reverse-proxy-caching",
       keywords: ["NGINX", "Varnish"],
     },
     {
