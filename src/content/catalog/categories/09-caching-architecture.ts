@@ -24,6 +24,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "cdn-caching",
       title: "CDN Caching",
+      moduleId: "cdn-caching",
       keywords: ["edge cache", "purge"],
     },
     {
