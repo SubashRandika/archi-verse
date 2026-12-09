@@ -144,3 +144,6 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [attribute-based-access-control.text.md](docs/modules/attribute-based-access-control.text.md)
 - [Single Sign-On module](docs/modules/single-sign-on.md) — objectives and scene notes; text in
   [single-sign-on.text.md](docs/modules/single-sign-on.text.md)
+- [Multi-Factor Authentication module](docs/modules/multi-factor-authentication.md) — objectives
+  and scene notes; text in
+  [multi-factor-authentication.text.md](docs/modules/multi-factor-authentication.text.md)
