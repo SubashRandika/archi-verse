@@ -1,0 +1,312 @@
+import type { LocaleText } from "../../types";
+import { enSteps } from "./en-steps";
+
+/**
+ * Authentication and Authorization module, English. SERVER ONLY.
+ * Source: docs/modules/authentication-and-authorization.md (approved 2026-12-08).
+ */
+export const en: LocaleText = {
+  chapters: {
+    who: "Who are you?",
+    may: "May you come in?",
+    change: "Things change",
+  },
+  scenarios: {
+    "forgot-the-word": {
+      title: "Forgot the secret word",
+      summary:
+        "The attacker doesn’t know Ana’s password. They say that they’re Ana, and have forgotten it.",
+    },
+    "side-door": {
+      title: "The unguarded side door",
+      summary: "The page is protected. The Server Action behind its button isn’t.",
+    },
+  },
+  steps: enSteps,
+  messages: {
+    "sign-in": "I’m Ana, and this is my password",
+    lookup: "What do we know about Ana?",
+    found: "Ana’s account, with her password hash",
+    pass: "A pass: Ana’s session cookie",
+    yes: "Yes, that’s allowed",
+    no: "No, that isn’t allowed",
+    forbidden: "403: I know you, and no",
+    "get-orders": "GET my orders",
+    "may-orders": "May Ana see her orders?",
+    orders: "Ana’s orders",
+    "set-price": "Make the lamp cost 1",
+    "may-price": "May Ana change prices?",
+    "copy-plain": "A stolen copy, with every password",
+    "copy-hashed": "A stolen copy, with hashes only",
+    "guess-wrong": "Is it “apple”?",
+    "guess-right": "Is it “banana”?",
+    refused: "401: name or password is wrong",
+    "too-many": "429: too many tries, wait",
+    "price-set": "Done: the lamp costs 1",
+    "get-sales": "GET all sales of the year",
+    "may-sales": "May Ana see the sales?",
+    sales: "All sales of the year",
+    "cancel-1042": "Cancel order 1042",
+    "cancel-1043": "Cancel order 1043",
+    "may-1042": "May Ana cancel 1042?",
+    "may-1043": "May Ana cancel 1043?",
+    cancelled: "Order 1042 is cancelled",
+    "set-email": "Change the e-mail address",
+    "sign-in-again": "Please sign in again first",
+    "wrong-password": "A guess at Ana’s password",
+    "email-set": "The e-mail address is changed",
+    forgot: "I’m Ana, and I’ve forgotten my password",
+    "pet-question": "What was your first pet called?",
+    "pet-answer": "Milo, and here’s a new password",
+    "reset-link": "An e-mail to Ana, with a link",
+    "same-answer": "If there’s an account, we’ve sent an e-mail",
+    "get-page": "GET the page for prices",
+    "call-action": "The Server Action, called directly",
+  },
+  components: {
+    browser: {
+      name: "Ana’s browser",
+      kind: "Browser",
+      beginner: {
+        summary: "Ana, who walks around in the castle.",
+        analogy: "Like a curious visitor who tries every door.",
+        jobs: ["Says the secret word", "Wears the ribbon", "Tries the doors"],
+      },
+      advanced: {
+        summary:
+          "Signs in, keeps the pass and sends requests. Nothing that happens here is protection.",
+        howItWorks:
+          "After signing in, it sends the session cookie with each request. The page’s code can hide buttons and pages, but whoever sits there can change that code, or send requests without it.",
+        responsibilities: [
+          "Send the session along",
+          "Show only what’s useful",
+          "Treat 401 and 403 differently",
+        ],
+        inputs: ["What Ana types and clicks", "Answers from the shop"],
+        outputs: ["Sign-ins", "Requests with the session"],
+        technologies: ["Chrome", "Edge", "Firefox", "Safari"],
+        examples: ["has a pass", "403: not allowed"],
+        advantages: ["Can make the rules friendly: no useless buttons"],
+        limitations: ["Can’t enforce any rule"],
+      },
+      talksTo: ["Sign-in service", "Shop API"],
+    },
+    signin: {
+      name: "Sign-in service",
+      kind: "Authentication",
+      beginner: {
+        summary: "The guard at the gate. He asks who you are.",
+        analogy: "Like the lady who checks your ticket at the entrance.",
+        jobs: ["Asks for the secret word", "Gives out ribbons", "Sends guessers to the bench"],
+      },
+      advanced: {
+        summary: "Authenticates users, limits wrong tries, and issues sessions.",
+        howItWorks:
+          "It hashes the password it was given with the account’s salt, and compares the result with the stored hash. If they match, it starts a session. It counts wrong tries, and asks again before important changes.",
+        responsibilities: [
+          "Check passwords",
+          "Slow down guessing",
+          "Give nothing away in errors",
+          "Make recovery as strong as signing in",
+        ],
+        inputs: ["Names and passwords"],
+        outputs: ["Sessions", "Refusals that say little"],
+        technologies: ["Auth.js", "Keycloak", "Auth0", "Microsoft Entra ID"],
+        examples: ["it’s Ana ✓", "5 tries, then wait"],
+        advantages: ["One place for everything about identity"],
+        limitations: ["Says who someone is, not what they may do"],
+      },
+      talksTo: ["Ana’s browser", "Users DB", "Attacker"],
+    },
+    users: {
+      name: "Users DB",
+      kind: "Database",
+      beginner: {
+        summary: "The shelf with the jars of mush.",
+        analogy: "Like a row of jars, one for each visitor.",
+        jobs: ["Keeps everyone’s mush", "Never keeps a secret word"],
+      },
+      advanced: {
+        summary: "Keeps accounts, with salted password hashes.",
+        howItWorks:
+          "For each account, it stores the scheme, its cost, a random salt and the resulting hash. The password itself is never stored. When the cost is raised, the hash is renewed at the next sign-in.",
+        responsibilities: ["Store hashes, never passwords", "Be ready to be stolen"],
+        inputs: ["Lookups from the sign-in service"],
+        outputs: ["An account, with its hash and salt"],
+        technologies: ["PostgreSQL", "MySQL", "Argon2id, scrypt or bcrypt"],
+        examples: ["ana: d1ff8…"],
+        advantages: ["A stolen copy doesn’t contain any passwords"],
+        limitations: ["Weak passwords can still be guessed from it"],
+      },
+      talksTo: ["Sign-in service", "Attacker"],
+    },
+    api: {
+      name: "Shop API",
+      kind: "Service",
+      beginner: {
+        summary: "The guard at the doors inside. He asks whether you may.",
+        analogy: "Like the man at the big slide, with his measuring stick.",
+        jobs: ["Stands at every door", "Looks in the book each time"],
+      },
+      advanced: {
+        summary: "Asks the rule book with each request, and keeps to the answer.",
+        howItWorks:
+          "From the session, it knows who’s asking. It loads the thing in question, and asks the rule book about user, action and thing. Only then does it act. Every entrance does this: pages, Route Handlers and Server Actions.",
+        responsibilities: [
+          "Check every request",
+          "Check at every entrance",
+          "Ask for a fresh sign-in before important changes",
+        ],
+        inputs: ["Requests with a session"],
+        outputs: ["What’s allowed", "401 or 403"],
+        technologies: ["Next.js", "Express", "Spring"],
+        examples: ["Ana, cancel, 1042?", "looks it up"],
+        advantages: ["Holds, whatever the front end does"],
+        limitations: ["One forgotten entrance is enough"],
+      },
+      talksTo: ["Ana’s browser", "Rule book"],
+    },
+    rules: {
+      name: "Rule book",
+      kind: "Policy",
+      beginner: {
+        summary: "The king’s big book.",
+        analogy: "Like the rules of a board game.",
+        jobs: ["Says who may do what", "Says no, if it doesn’t say anything"],
+      },
+      advanced: {
+        summary: "The one place that decides who may do what with which thing.",
+        howItWorks:
+          "It gets a user, an action and a thing, and answers yes or no. Whatever has no rule is a no. It can be a function in your own code, or a policy engine.",
+        responsibilities: ["Decide", "Deny by default", "Be easy to read and test"],
+        inputs: ["User, action and thing"],
+        outputs: ["Yes or no"],
+        technologies: ["Your own function", "CASL", "Cedar", "OpenFGA", "Open Policy Agent"],
+        examples: ["her own: yes", "prices: helpers only"],
+        advantages: ["One truth, for the page and the API"],
+        limitations: ["Only helps if everyone asks it"],
+      },
+      talksTo: ["Shop API"],
+    },
+    attacker: {
+      name: "Attacker",
+      kind: "Somebody outside",
+      beginner: {
+        summary: "The thief at the gate.",
+        analogy: "Like a fox who’d like to get into the henhouse.",
+        jobs: ["Steals lists", "Guesses words", "Says that he’s Ana"],
+      },
+      advanced: {
+        summary: "Steals databases, guesses passwords, and looks for weaker ways in.",
+        howItWorks:
+          "They collect passwords that have leaked elsewhere, and try them automatically. If that’s limited, they look for a way around it: the password reset, or an old account that nobody closed.",
+        responsibilities: ["None: they don’t belong to the shop"],
+        inputs: ["Leaked passwords", "What people post about themselves"],
+        outputs: ["Guesses"],
+        technologies: ["Any computer"],
+        examples: ["knows every password", "has to wait"],
+        advantages: ["Only needs one weak password"],
+        limitations: ["Slow hashes and limits make guessing expensive"],
+      },
+      talksTo: ["Sign-in service", "Users DB"],
+    },
+  },
+  // Short texts shown in the scene next to a component's name; `{count}` is replaced.
+  badges: {
+    "its-ana": "it’s Ana ✓",
+    "has-pass": "has a pass",
+    "own-yes": "own orders: yes",
+    "prices-no": "prices: no",
+    "not-allowed": "403: not allowed",
+    plain: "ana: banana",
+    "knows-all": "knows every password",
+    hashed: "ana: d1ff8…",
+    "must-guess": "must guess, slowly",
+    wrong: "wrong",
+    "im-ana": "I’m Ana now!",
+    limit: "5 tries, then wait",
+    "has-to-wait": "has to wait",
+    hidden: "button: hidden",
+    "lamp-1": "lamp now costs 1",
+    "helpers-only": "prices: helpers only",
+    "not-forbidden": "not forbidden: yes",
+    "all-sales": "all sales!",
+    "no-rule": "not allowed: no",
+    "ask-1042": "Ana, cancel, 1042?",
+    "her-own": "her own: yes",
+    cancelled: "1042 cancelled ✓",
+    "ask-1043": "Ana, cancel, 1043?",
+    bens: "Ben’s: no",
+    "pass-helper": "pass: helper",
+    "now-customer": "Ana: customer",
+    "pass-says": "pass says: helper",
+    "looks-up": "looks it up",
+    "who-really": "who’s there, really?",
+    "email-changed": "e-mail changed ✓",
+    "first-pet": "first pet?",
+    "new-password": "new password!",
+    "link-once": "link: works once",
+    "no-link": "gets no link",
+    "page-guarded": "page: helpers only",
+    "no-guard": "action: no guard!",
+    "checks-too": "action: checks too",
+  },
+  glossary: {
+    authentication: {
+      term: "Authentication",
+      definition: "Finding out who someone is. Short: authn.",
+    },
+    authorization: {
+      term: "Authorization",
+      definition: "Deciding what someone may do. Short: authz.",
+    },
+    "password-hash": {
+      term: "Password hash",
+      definition: "A value made from a password, which can’t be turned back into it.",
+    },
+    salt: {
+      term: "Salt",
+      definition: "A random value that makes each password hash different.",
+    },
+    "credential-stuffing": {
+      term: "Credential stuffing",
+      definition: "Trying names and passwords that leaked from another site.",
+    },
+    "rate-limiting": {
+      term: "Rate limiting",
+      definition: "Allowing only so many tries in a certain time.",
+    },
+    "data-access-layer": {
+      term: "Data access layer",
+      definition: "The only code that touches the data, and that checks first who’s asking.",
+    },
+    "deny-by-default": {
+      term: "Deny by default",
+      definition: "Whatever isn’t explicitly allowed is forbidden.",
+    },
+    "fail-closed": {
+      term: "Fail closed",
+      definition: "If a check doesn’t work, the answer is no.",
+    },
+    policy: {
+      term: "Policy",
+      definition: "The rules about who may do what with which thing.",
+    },
+    "privilege-creep": {
+      term: "Privilege creep",
+      definition: "Over time, people collect more rights than they need.",
+    },
+    reauthentication: {
+      term: "Reauthentication",
+      definition: "Proving again who you are, although you’re signed in.",
+    },
+    "account-recovery": {
+      term: "Account recovery",
+      definition: "Getting back into an account, for example with a forgotten password.",
+    },
+    "server-action": {
+      term: "Server Action",
+      definition: "A function in Next.js that runs on the server, and can be called from a page.",
+    },
+  },
+};

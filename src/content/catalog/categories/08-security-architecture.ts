@@ -11,6 +11,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "authentication-and-authorization",
       title: "Authentication and Authorization",
+      moduleId: "authentication-and-authorization",
       keywords: ["authn", "authz", "auth"],
     },
     {

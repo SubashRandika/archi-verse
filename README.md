@@ -133,3 +133,6 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
 - [Software Supply Chain Security module](docs/modules/software-supply-chain-security.md) — objectives and
   scene notes; text in
   [software-supply-chain-security.text.md](docs/modules/software-supply-chain-security.text.md)
+- [Authentication and Authorization module](docs/modules/authentication-and-authorization.md) — objectives
+  and scene notes; text in
+  [authentication-and-authorization.text.md](docs/modules/authentication-and-authorization.text.md)

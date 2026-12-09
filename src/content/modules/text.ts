@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { authenticationAndAuthorizationText } from "./authentication-and-authorization/text";
 import { softwareSupplyChainSecurityText } from "./software-supply-chain-security/text";
 import { secureApiCommunicationText } from "./secure-api-communication/text";
 import { clickjackingText } from "./clickjacking/text";
@@ -41,6 +42,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "authentication-and-authorization": authenticationAndAuthorizationText,
   "software-supply-chain-security": softwareSupplyChainSecurityText,
   "secure-api-communication": secureApiCommunicationText,
   clickjacking: clickjackingText,
