@@ -1,0 +1,311 @@
+import type { LocaleText } from "../../types";
+import { siSteps } from "./si-steps";
+
+/**
+ * Authentication and Authorization module, Sinhala. SERVER ONLY. Friendly spoken style; technical terms
+ * stay in English (docs/CONVENTIONS.md → Writing module text).
+ * Source: docs/modules/authentication-and-authorization.md (approved 2026-12-08).
+ */
+export const si: LocaleText = {
+  chapters: {
+    who: "ඔයා කවුද?",
+    may: "ඇතුළට එන්න පුළුවන්ද?",
+    change: "දේවල් මාරු වෙනවා",
+  },
+  scenarios: {
+    "forgot-the-word": {
+      title: "රහස් වචනේ අමතකයි",
+      summary: "Attacker Ana ගේ password එක දන්නේ නැහැ. එයා කියනවා එයා Ana කියලා, ඒක අමතක වුණා කියලා.",
+    },
+    "side-door": {
+      title: "මුරකාරයෙක් නැති පැති දොර",
+      summary: "Page එක ආරක්ෂිතයි. ඒකේ button එක පිටිපස්සේ තියෙන Server Action එක එහෙම නැහැ.",
+    },
+  },
+  steps: siSteps,
+  messages: {
+    "sign-in": "මම Ana, මේ මගේ password එක",
+    lookup: "Ana ගැන අපි දන්නේ මොනවද?",
+    found: "Ana ගේ account එක, password hash එකත් එක්ක",
+    pass: "Pass එකක්: Ana ගේ session cookie එක",
+    yes: "ඔව්, අවසර තියෙනවා",
+    no: "බැහැ, අවසර නැහැ",
+    forbidden: "403: මම ඔයාව දන්නවා, ඒත් බැහැ",
+    "get-orders": "මගේ orders GET කරනවා",
+    "may-orders": "Ana ට එයාගේ orders බලන්න පුළුවන්ද?",
+    orders: "Ana ගේ orders",
+    "set-price": "Lamp එකේ ගාණ 1 කරන්න",
+    "may-price": "Ana ට ගාණවල් මාරු කරන්න පුළුවන්ද?",
+    "copy-plain": "හොරකම් කරපු copy එකක්, passwords ඔක්කොම",
+    "copy-hashed": "හොරකම් කරපු copy එකක්, hashes විතරයි",
+    "guess-wrong": "“apple” ද?",
+    "guess-right": "“banana” ද?",
+    refused: "401: නම හෝ password එක වැරදියි",
+    "too-many": "429: පාරවල් වැඩියි, ඉන්න",
+    "price-set": "හරි: lamp එක දැන් 1යි",
+    "get-sales": "අවුරුද්දේම sales GET කරනවා",
+    "may-sales": "Ana ට sales බලන්න පුළුවන්ද?",
+    sales: "අවුරුද්දේම sales",
+    "cancel-1042": "Order 1042 cancel කරන්න",
+    "cancel-1043": "Order 1043 cancel කරන්න",
+    "may-1042": "Ana ට 1042 cancel කරන්න පුළුවන්ද?",
+    "may-1043": "Ana ට 1043 cancel කරන්න පුළුවන්ද?",
+    cancelled: "Order 1042 cancel කළා",
+    "set-email": "E-mail address එක මාරු කරන්න",
+    "sign-in-again": "මුලින් ආයෙත් sign in වෙන්න",
+    "wrong-password": "Ana ගේ password එක අනුමාන කරනවා",
+    "email-set": "E-mail address එක මාරු කළා",
+    forgot: "මම Ana, password එක අමතක වුණා",
+    "pet-question": "ඔයාගේ මුල්ම සුරතලාගේ නම මොකක්ද?",
+    "pet-answer": "Milo, මේ අලුත් password එකක්",
+    "reset-link": "Ana ට e-mail එකක්, link එකක් එක්ක",
+    "same-answer": "Account එකක් තියෙනවා නම්, අපි e-mail එකක් යැව්වා",
+    "get-page": "ගාණවල් page එක GET කරනවා",
+    "call-action": "කෙලින්ම call කරපු Server Action එක",
+  },
+  components: {
+    browser: {
+      name: "Ana’s browser",
+      kind: "Browser",
+      beginner: {
+        summary: "මාළිගාවේ ඇවිදින Ana.",
+        analogy: "හැම දොරක්ම අරින්න බලන කුතුහලේ පිරුණ කෙනෙක් වගේ.",
+        jobs: ["රහස් වචනේ කියනවා", "Ribbon එක බඳිනවා", "දොරවල් අරින්න බලනවා"],
+      },
+      advanced: {
+        summary:
+          "Sign in වෙනවා, pass එක තියාගන්නවා, requests යවනවා. මෙතන වෙන කිසිම දෙයක් ආරක්ෂාවක් නෙවෙයි.",
+        howItWorks:
+          "Sign in වුණාට පස්සේ හැම request එකක් එක්කම session cookie එක යවනවා. Page එකේ code එකට buttons, pages හංගන්න පුළුවන්, ඒත් එතන ඉන්න කෙනාට ඒ code එක මාරු කරන්නත්, ඒක නැතුව requests යවන්නත් පුළුවන්.",
+        responsibilities: ["Session එක යවනවා", "ඕන දේ විතරක් පෙන්නනවා", "401, 403 දෙක දෙවිදිහකට බලනවා"],
+        inputs: ["Ana type, click කරන දේ", "Shop එකෙන් එන උත්තර"],
+        outputs: ["Sign-ins", "Session එක තියෙන requests"],
+        technologies: ["Chrome", "Edge", "Firefox", "Safari"],
+        examples: ["pass එකක් තියෙනවා", "403: අවසර නැහැ"],
+        advantages: ["නීති ලස්සනට පෙන්නන්න පුළුවන්: වැඩක් නැති buttons නැහැ"],
+        limitations: ["කිසිම නීතියක් බලෙන් කරවන්න බැහැ"],
+      },
+      talksTo: ["Sign-in service", "Shop API"],
+    },
+    signin: {
+      name: "Sign-in service",
+      kind: "Authentication",
+      beginner: {
+        summary: "Gate එකේ මුරකාරයා. එයා අහන්නේ ඔයා කවුද කියලා.",
+        analogy: "දොර ළඟ ticket එක බලන නැන්දා වගේ.",
+        jobs: ["රහස් වචනේ අහනවා", "Ribbons දෙනවා", "අනුමාන කරන අයව bench එකට යවනවා"],
+      },
+      advanced: {
+        summary: "Users ලා authenticate කරනවා, වැරදි පාරවල් සීමා කරනවා, sessions දෙනවා.",
+        howItWorks:
+          "දුන්න password එක account එකේ salt එකත් එක්ක hash කරලා, තියාගත්ත hash එකත් එක්ක ගළපලා බලනවා. ගැළපෙනවා නම් session එකක් පටන් ගන්නවා. වැරදි පාරවල් ගණන් කරනවා, වැදගත් දේවල් මාරු කරන්න කලින් ආයෙත් අහනවා.",
+        responsibilities: [
+          "Passwords බලනවා",
+          "අනුමාන කරන එක හිමින් කරනවා",
+          "Errors වලින් මුකුත් කියන්නේ නැහැ",
+          "Recovery එකත් sign in තරම්ම ශක්තිමත් කරනවා",
+        ],
+        inputs: ["නම්, passwords"],
+        outputs: ["Sessions", "වැඩි විස්තර නැති ප්‍රතික්ෂේප"],
+        technologies: ["Auth.js", "Keycloak", "Auth0", "Microsoft Entra ID"],
+        examples: ["Ana තමයි ✓", "5 පාරයි, ඊට පස්සේ ඉන්න"],
+        advantages: ["අනන්‍යතාව ගැන හැමදේම එක තැනක"],
+        limitations: ["කවුද කියලා කියනවා, මොනවද පුළුවන් කියලා නෙවෙයි"],
+      },
+      talksTo: ["Ana’s browser", "Users DB", "Attacker"],
+    },
+    users: {
+      name: "Users DB",
+      kind: "Database",
+      beginner: {
+        summary: "පල්ප බෝතල් තියෙන රාක්කේ.",
+        analogy: "එන හැම කෙනෙක්ටම එකක් ගානේ තියෙන බෝතල් පේළියක් වගේ.",
+        jobs: ["හැමෝගෙම පල්පය තියාගන්නවා", "රහස් වචනයක් කවදාවත් තියාගන්නේ නැහැ"],
+      },
+      advanced: {
+        summary: "Accounts තියාගන්නවා, salt දාපු password hashes එක්ක.",
+        howItWorks:
+          "හැම account එකකටම scheme එක, ඒකේ cost එක, random salt එකක්, එන hash එක තියාගන්නවා. Password එක කවදාවත් තියාගන්නේ නැහැ. Cost එක වැඩි කළාම, ඊළඟ sign in එකේදී hash එක අලුත් කරනවා.",
+        responsibilities: [
+          "Passwords නෙවෙයි, hashes තියාගන්නවා",
+          "හොරකම් වෙයි කියලා හිතාගෙන ලෑස්ති වෙලා ඉන්නවා",
+        ],
+        inputs: ["Sign-in service එකෙන් එන lookups"],
+        outputs: ["Account එකක්, hash එකයි salt එකයි එක්ක"],
+        technologies: ["PostgreSQL", "MySQL", "Argon2id, scrypt, bcrypt"],
+        examples: ["ana: d1ff8…"],
+        advantages: ["හොරකම් කරපු copy එකක passwords නැහැ"],
+        limitations: ["දුර්වල passwords තාම ඒකෙන් අනුමාන කරන්න පුළුවන්"],
+      },
+      talksTo: ["Sign-in service", "Attacker"],
+    },
+    api: {
+      name: "Shop API",
+      kind: "Service",
+      beginner: {
+        summary: "ඇතුළේ දොරවල් වල මුරකාරයා. එයා අහන්නේ පුළුවන්ද කියලා.",
+        analogy: "ලොකු slide එක ළඟ උස මනින මාමා වගේ.",
+        jobs: ["හැම දොරක් ළඟම ඉන්නවා", "හැම පාරම පොත බලනවා"],
+      },
+      advanced: {
+        summary: "හැම request එකකටම rule book එකෙන් අහලා, ඒ උත්තරේට අනුව වැඩ කරනවා.",
+        howItWorks:
+          "අහන්නේ කවුද කියලා session එකෙන් දන්නවා. අදාළ දේ ගෙනල්ලා, user, action, දේ ගැන rule book එකෙන් අහනවා. ඊට පස්සේ විතරයි වැඩේ කරන්නේ. හැම දොරක්ම මේක කරනවා: pages, Route Handlers, Server Actions.",
+        responsibilities: [
+          "හැම request එකක්ම බලනවා",
+          "හැම දොරකම බලනවා",
+          "වැදගත් දේකට කලින් අලුතින් sign in වෙන්න කියනවා",
+        ],
+        inputs: ["Session එකක් තියෙන requests"],
+        outputs: ["අවසර තියෙන දේ", "401 හෝ 403"],
+        technologies: ["Next.js", "Express", "Spring"],
+        examples: ["Ana, cancel, 1042?", "පොත බලනවා"],
+        advantages: ["Front end එක මොනවා කළත් වැඩ"],
+        limitations: ["එක දොරක් අමතක වුණොත් ඇති"],
+      },
+      talksTo: ["Ana’s browser", "Rule book"],
+    },
+    rules: {
+      name: "Rule book",
+      kind: "Policy",
+      beginner: {
+        summary: "රජතුමාගේ ලොකු පොත.",
+        analogy: "Board game එකක නීති වගේ.",
+        jobs: ["කාට මොනවා පුළුවන්ද කියනවා", "මුකුත් ලියලා නැත්නම් බැහැ කියනවා"],
+      },
+      advanced: {
+        summary: "කාට මොන දේට මොනවා කරන්න පුළුවන්ද කියලා තීරණේ කරන එකම තැන.",
+        howItWorks:
+          "User කෙනෙක්, action එකක්, දෙයක් අරන් ඔව් හෝ බැහැ කියනවා. නීතියක් නැති හැමදේටම බැහැ. ඒක ඔයාගේම code එකේ function එකක් හෝ policy engine එකක් වෙන්න පුළුවන්.",
+        responsibilities: ["තීරණේ ගන්නවා", "Deny by default", "කියවන්න, test කරන්න ලේසියි"],
+        inputs: ["User, action, දේ"],
+        outputs: ["ඔව් හෝ බැහැ"],
+        technologies: ["තමන්ගේම function එකක්", "CASL", "Cedar", "OpenFGA", "Open Policy Agent"],
+        examples: ["එයාගෙමයි: ඔව්", "ගාණවල්: helpers විතරයි"],
+        advantages: ["Page එකටයි API එකටයි එකම ඇත්ත"],
+        limitations: ["වැඩක් වෙන්නේ හැමෝම ඒකෙන් ඇහුවොත් විතරයි"],
+      },
+      talksTo: ["Shop API"],
+    },
+    attacker: {
+      name: "Attacker",
+      kind: "එළියේ ඉන්න කෙනෙක්",
+      beginner: {
+        summary: "Gate එකේ ඉන්න හොරා.",
+        analogy: "කුකුල් කොටුවට යන්න බලන නරියෙක් වගේ.",
+        jobs: ["Lists හොරකම් කරනවා", "වචන අනුමාන කරනවා", "එයා Ana කියලා කියනවා"],
+      },
+      advanced: {
+        summary: "Databases හොරකම් කරනවා, passwords අනුමාන කරනවා, දුර්වල පාරවල් හොයනවා.",
+        howItWorks:
+          "වෙන තැන් වලින් එළියට ගිය passwords එකතු කරලා automatic විදිහට try කරනවා. ඒක සීමා කළොත් වෙන පාරක් හොයනවා: password reset එක, කවුරුත් වහපු නැති පරණ account එකක්.",
+        responsibilities: ["මුකුත් නැහැ: මෙයා shop එකේ නෙවෙයි"],
+        inputs: ["එළියට ගිය passwords", "අය තමන් ගැන post කරන දේවල්"],
+        outputs: ["අනුමාන"],
+        technologies: ["ඕනම computer එකක්"],
+        examples: ["passwords ඔක්කොම දන්නවා", "ඉන්න වෙනවා"],
+        advantages: ["එක දුර්වල password එකක් ඇති"],
+        limitations: ["හිමින් යන hashes, සීමා නිසා අනුමාන කරන්න ලොකු වියදමක් යනවා"],
+      },
+      talksTo: ["Sign-in service", "Users DB"],
+    },
+  },
+  // Short texts shown in the scene next to a component's name; `{count}` is replaced.
+  badges: {
+    "its-ana": "Ana තමයි ✓",
+    "has-pass": "pass එකක් තියෙනවා",
+    "own-yes": "තමන්ගේ orders: ඔව්",
+    "prices-no": "ගාණවල්: බැහැ",
+    "not-allowed": "403: අවසර නැහැ",
+    plain: "ana: banana",
+    "knows-all": "passwords ඔක්කොම දන්නවා",
+    hashed: "ana: d1ff8…",
+    "must-guess": "හිමින් අනුමාන කරන්න",
+    wrong: "වැරදියි",
+    "im-ana": "දැන් මම Ana!",
+    limit: "5 පාරයි, ඊට පස්සේ ඉන්න",
+    "has-to-wait": "ඉන්න වෙනවා",
+    hidden: "button එක හංගලා",
+    "lamp-1": "lamp එක දැන් 1යි",
+    "helpers-only": "ගාණවල්: helpers විතරයි",
+    "not-forbidden": "තහනම් නැහැ: ඔව්",
+    "all-sales": "sales ඔක්කොම!",
+    "no-rule": "අවසර නැහැ: බැහැ",
+    "ask-1042": "Ana, cancel, 1042?",
+    "her-own": "එයාගෙමයි: ඔව්",
+    cancelled: "1042 cancel කළා ✓",
+    "ask-1043": "Ana, cancel, 1043?",
+    bens: "Ben ගේ: බැහැ",
+    "pass-helper": "pass: helper",
+    "now-customer": "Ana: customer",
+    "pass-says": "pass එකේ: helper",
+    "looks-up": "පොත බලනවා",
+    "who-really": "ඇත්තටම කවුද?",
+    "email-changed": "e-mail මාරු කළා ✓",
+    "first-pet": "මුල්ම සුරතලා?",
+    "new-password": "අලුත් password එක!",
+    "link-once": "link: එක පාරයි",
+    "no-link": "link එක නැහැ",
+    "page-guarded": "page: helpers විතරයි",
+    "no-guard": "action: මුර නැහැ!",
+    "checks-too": "action: දැන් බලනවා",
+  },
+  glossary: {
+    authentication: {
+      term: "Authentication",
+      definition: "කෙනෙක් කවුද කියලා හොයාගන්න එක. කෙටියෙන්: authn.",
+    },
+    authorization: {
+      term: "Authorization",
+      definition: "කෙනෙක්ට මොනවා කරන්න පුළුවන්ද කියලා තීරණේ කරන එක. කෙටියෙන්: authz.",
+    },
+    "password-hash": {
+      term: "Password hash",
+      definition: "Password එකකින් හදපු, ආපහු ඒක කරන්න බැරි value එකක්.",
+    },
+    salt: {
+      term: "Salt",
+      definition: "හැම password hash එකක්ම වෙනස් කරන random value එකක්.",
+    },
+    "credential-stuffing": {
+      term: "Credential stuffing",
+      definition: "වෙන site එකකින් එළියට ගිය නම්, passwords try කරන එක.",
+    },
+    "rate-limiting": {
+      term: "Rate limiting",
+      definition: "යම් වෙලාවක් ඇතුළත පාරවල් ගාණක් විතරක් ඉඩ දෙන එක.",
+    },
+    "data-access-layer": {
+      term: "Data access layer",
+      definition: "Data අල්ලන එකම code එක, අහන්නේ කවුද කියලා මුලින්ම බලනවා.",
+    },
+    "deny-by-default": {
+      term: "Deny by default",
+      definition: "පැහැදිලිවම අවසර දීලා නැති හැමදේම තහනම්.",
+    },
+    "fail-closed": {
+      term: "Fail closed",
+      definition: "Check එකක් වැඩ නැත්නම්, උත්තරේ බැහැ.",
+    },
+    policy: {
+      term: "Policy",
+      definition: "කාට මොන දේට මොනවා කරන්න පුළුවන්ද කියන නීති.",
+    },
+    "privilege-creep": {
+      term: "Privilege creep",
+      definition: "කාලයක් යද්දී අයට ඕන ප්‍රමාණෙට වඩා අවසර එකතු වෙන එක.",
+    },
+    reauthentication: {
+      term: "Reauthentication",
+      definition: "Sign in වෙලා හිටියත්, තමන් කවුද කියලා ආයෙත් ඔප්පු කරන එක.",
+    },
+    "account-recovery": {
+      term: "Account recovery",
+      definition: "Password එක අමතක වුණාම වගේ, account එකට ආයෙත් ඇතුළු වෙන එක.",
+    },
+    "server-action": {
+      term: "Server Action",
+      definition: "Next.js වල server එකේ run වෙන, page එකකින් call කරන්න පුළුවන් function එකක්.",
+    },
+  },
+};
