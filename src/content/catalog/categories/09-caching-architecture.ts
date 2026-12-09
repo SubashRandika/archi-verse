@@ -18,6 +18,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "etag",
       title: "ETag",
+      moduleId: "etag",
       keywords: ["304", "If-None-Match", "conditional request"],
     },
     {

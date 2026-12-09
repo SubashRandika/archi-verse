@@ -63,6 +63,7 @@ const PAGES = {
   "/learn/attribute-based-access-control (module)": "learn/attribute-based-access-control.html",
   "/learn/single-sign-on (module)": "learn/single-sign-on.html",
   "/learn/multi-factor-authentication (module)": "learn/multi-factor-authentication.html",
+  "/learn/etag (module)": "learn/etag.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

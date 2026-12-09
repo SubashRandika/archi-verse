@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { etagModule } from "./etag/structure";
 import { multiFactorAuthenticationModule } from "./multi-factor-authentication/structure";
 import { singleSignOnModule } from "./single-sign-on/structure";
 import { attributeBasedAccessControlModule } from "./attribute-based-access-control/structure";
@@ -46,6 +47,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [etagModule.id]: etagModule,
   [multiFactorAuthenticationModule.id]: multiFactorAuthenticationModule,
   [singleSignOnModule.id]: singleSignOnModule,
   [attributeBasedAccessControlModule.id]: attributeBasedAccessControlModule,
