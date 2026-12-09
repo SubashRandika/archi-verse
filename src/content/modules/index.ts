@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { attributeBasedAccessControlModule } from "./attribute-based-access-control/structure";
 import { roleBasedAccessControlModule } from "./role-based-access-control/structure";
 import { authenticationAndAuthorizationModule } from "./authentication-and-authorization/structure";
 import { softwareSupplyChainSecurityModule } from "./software-supply-chain-security/structure";
@@ -43,6 +44,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [attributeBasedAccessControlModule.id]: attributeBasedAccessControlModule,
   [roleBasedAccessControlModule.id]: roleBasedAccessControlModule,
   [authenticationAndAuthorizationModule.id]: authenticationAndAuthorizationModule,
   [softwareSupplyChainSecurityModule.id]: softwareSupplyChainSecurityModule,

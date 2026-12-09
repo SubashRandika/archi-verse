@@ -313,7 +313,7 @@ so no (amber, at Kai's browser: "403: not your shop").
 > - **A role says which kind of action,** not which thing. "Helpers may refund orders", but which orders?
 > - **The role is needed, but not always enough.** The 1992 model grants access _only if_ the role allows it, so that more conditions can be added (NIST).
 > - **The thing decides the rest:** its shop, its owner, its amount. This is the object-level check from the Secure API Communication module (BOLA).
-> - **Where RBAC ends:** rules about properties are ABAC. Rules about relationships, such as "Kai works in this shop", are relationship-based (ReBAC). Both have their own modules.
+> - **Where RBAC ends:** rules about properties are ABAC, which has its own module. It also introduces relationship-based access (ReBAC), for rules such as "Kai works in this shop".
 > - **Ready-made rule books** that combine roles and conditions: CASL, Cedar, OpenFGA, Open Policy Agent (general).
 
 > **Example:**
@@ -454,3 +454,4 @@ Access control list · Effective permissions · Function-level authorization · 
 - **Refusing a role that clashes answers 409 Conflict,** not 403: Mia may give roles, but this pair isn't allowed. The script didn't name a status.
 - **In step 7, no message crosses the wire to the Role book,** so it stays dim while the Users DB lane lights up.
 - **Some headings and sentences were reworded,** because the panel puts a colon after each heading.
+- **Changed with the ABAC module (2026-12-09):** step 8 no longer says that ReBAC has a module of its own, because the catalog has none. It now says the ABAC module introduces it (ABAC script, Review 7).

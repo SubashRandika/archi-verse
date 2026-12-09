@@ -139,3 +139,6 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
 - [Role-Based Access Control module](docs/modules/role-based-access-control.md) — objectives and
   scene notes; text in
   [role-based-access-control.text.md](docs/modules/role-based-access-control.text.md)
+- [Attribute-Based Access Control module](docs/modules/attribute-based-access-control.md) — objectives
+  and scene notes; text in
+  [attribute-based-access-control.text.md](docs/modules/attribute-based-access-control.text.md)

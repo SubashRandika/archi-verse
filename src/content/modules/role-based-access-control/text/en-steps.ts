@@ -342,7 +342,7 @@ export const enSteps: Readonly<Record<string, StepCopy>> = {
           ],
           [
             "Where RBAC ends",
-            "rules about properties are ABAC. Rules about relationships, such as “Kai works in this shop”, are relationship-based (ReBAC). Both have their own modules.",
+            "rules about properties are ABAC, which has its own module. It also introduces relationship-based access (ReBAC), for rules such as “Kai works in this shop”.",
           ],
           [
             "Ready-made rule books that combine roles and conditions",
