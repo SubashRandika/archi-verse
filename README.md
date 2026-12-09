@@ -147,3 +147,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
 - [Multi-Factor Authentication module](docs/modules/multi-factor-authentication.md) — objectives
   and scene notes; text in
   [multi-factor-authentication.text.md](docs/modules/multi-factor-authentication.text.md)
+- [ETag module](docs/modules/etag.md) — objectives and scene notes; text in
+  [etag.text.md](docs/modules/etag.text.md)
