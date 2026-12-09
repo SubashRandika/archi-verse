@@ -338,7 +338,7 @@ export const siSteps: Readonly<Record<string, StepCopy>> = {
           ],
           [
             "RBAC ඉවර වෙන තැන",
-            "properties ගැන rules කියන්නේ ABAC. “Kai මේ shop එකේ වැඩ කරනවා” වගේ සම්බන්ධතා ගැන rules relationship-based (ReBAC). දෙකටම වෙන වෙනම modules තියෙනවා.",
+            "properties ගැන rules කියන්නේ ABAC, ඒකට වෙනම module එකක් තියෙනවා. “Kai මේ shop එකේ වැඩ කරනවා” වගේ සම්බන්ධතා ගැන rules, ඒ කියන්නේ relationship-based access (ReBAC), ගැනත් ඒ module එකේ කියලා දෙනවා.",
           ],
           ["Roles සහ කොන්දේසි එකට තියෙන හදපු rule books", "CASL, Cedar, OpenFGA, Open Policy Agent."],
         ),

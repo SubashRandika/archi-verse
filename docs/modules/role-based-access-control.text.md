@@ -551,7 +551,7 @@ Library card එක වැඩ කරන්නේ ඔයාගේ නගරේ li
 - **A role says which kind of action:** not which thing. “Helpers may refund orders”, but which orders?
 - **The role is needed, but not always enough:** the 1992 model grants access only if the role allows it, so that more conditions can be added (NIST).
 - **The thing decides the rest:** its shop, its owner, its amount. This is the object-level check from the Secure API Communication module (BOLA).
-- **Where RBAC ends:** rules about properties are ABAC. Rules about relationships, such as “Kai works in this shop”, are relationship-based (ReBAC). Both have their own modules.
+- **Where RBAC ends:** rules about properties are ABAC, which has its own module. It also introduces relationship-based access (ReBAC), for rules such as “Kai works in this shop”.
 - **Ready-made rule books that combine roles and conditions:** CASL, Cedar, OpenFGA, Open Policy Agent.
 
 **Example**
@@ -570,7 +570,7 @@ can(kai, "refund:create", o3017);
 - **Role එකක් කියන්නේ මොන වගේ action එකක්ද කියලා:** මොන දේද කියලා නෙවෙයි. “Helpers ලාට orders refund කරන්න පුළුවන්”, ඒත් මොන orders ද?
 - **Role එක ඕනේ, ඒත් හැමවෙලේම ඇති නැහැ:** 1992 model එක access දෙන්නේ role එක ඉඩ දෙනවා නම් විතරයි (“only if”), තව කොන්දේසි එකතු කරන්න පුළුවන් වෙන්න (NIST).
 - **ඉතුරු ටික තීරණය කරන්නේ ඒ දේ:** ඒකේ shop එක, අයිතිකාරයා, මුදල. මේ තමයි Secure API Communication module එකේ object-level check එක (BOLA).
-- **RBAC ඉවර වෙන තැන:** properties ගැන rules කියන්නේ ABAC. “Kai මේ shop එකේ වැඩ කරනවා” වගේ සම්බන්ධතා ගැන rules relationship-based (ReBAC). දෙකටම වෙන වෙනම modules තියෙනවා.
+- **RBAC ඉවර වෙන තැන:** properties ගැන rules කියන්නේ ABAC, ඒකට වෙනම module එකක් තියෙනවා. “Kai මේ shop එකේ වැඩ කරනවා” වගේ සම්බන්ධතා ගැන rules, ඒ කියන්නේ relationship-based access (ReBAC), ගැනත් ඒ module එකේ කියලා දෙනවා.
 - **Roles සහ කොන්දේසි එකට තියෙන හදපු rule books:** CASL, Cedar, OpenFGA, Open Policy Agent.
 
 **උදාහරණය**

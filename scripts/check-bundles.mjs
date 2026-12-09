@@ -60,6 +60,7 @@ const PAGES = {
   "/learn/software-supply-chain-security (module)": "learn/software-supply-chain-security.html",
   "/learn/authentication-and-authorization (module)": "learn/authentication-and-authorization.html",
   "/learn/role-based-access-control (module)": "learn/role-based-access-control.html",
+  "/learn/attribute-based-access-control (module)": "learn/attribute-based-access-control.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

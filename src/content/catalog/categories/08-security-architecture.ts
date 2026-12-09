@@ -57,6 +57,7 @@ export const securityArchitecture: CategoryDefinition = {
     {
       id: "attribute-based-access-control",
       title: "Attribute-Based Access Control (ABAC)",
+      moduleId: "attribute-based-access-control",
       keywords: ["ABAC", "policies"],
     },
     {
