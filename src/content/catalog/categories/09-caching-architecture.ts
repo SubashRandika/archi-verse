@@ -36,6 +36,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "application-cache",
       title: "Application Cache",
+      moduleId: "application-cache",
       keywords: ["memoization"],
     },
     {

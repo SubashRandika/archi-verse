@@ -153,3 +153,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [cdn-caching.text.md](docs/modules/cdn-caching.text.md)
 - [Reverse Proxy Caching module](docs/modules/reverse-proxy-caching.md) — objectives and scene
   notes; text in [reverse-proxy-caching.text.md](docs/modules/reverse-proxy-caching.text.md)
+- [Application Cache module](docs/modules/application-cache.md) — objectives and scene notes;
+  text in [application-cache.text.md](docs/modules/application-cache.text.md)
