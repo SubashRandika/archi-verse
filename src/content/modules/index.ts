@@ -1,5 +1,6 @@
 import { apiGatewayModule } from "./api-gateway/structure";
 import { reverseProxyCachingModule } from "./reverse-proxy-caching/structure";
+import { applicationCacheModule } from "./application-cache/structure";
 import { cdnCachingModule } from "./cdn-caching/structure";
 import { etagModule } from "./etag/structure";
 import { multiFactorAuthenticationModule } from "./multi-factor-authentication/structure";
@@ -50,6 +51,7 @@ export type * from "./types";
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
   [reverseProxyCachingModule.id]: reverseProxyCachingModule,
+  [applicationCacheModule.id]: applicationCacheModule,
   [cdnCachingModule.id]: cdnCachingModule,
   [etagModule.id]: etagModule,
   [multiFactorAuthenticationModule.id]: multiFactorAuthenticationModule,
