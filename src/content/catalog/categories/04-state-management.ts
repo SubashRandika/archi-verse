@@ -69,6 +69,7 @@ export const stateManagement: CategoryDefinition = {
     {
       id: "cache-invalidation",
       title: "Cache Invalidation",
+      moduleId: "cache-invalidation",
     },
     {
       id: "state-synchronization",
