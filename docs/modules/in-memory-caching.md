@@ -39,7 +39,7 @@ After this module, the learner can:
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
 | The shop     | the same shop. A load balancer in front of two app servers (Node), a shared cache, and a products database                             |
 | The lookup   | `getProduct(42)`: the Kettle's row from the database, about 50 ms                                                                      |
-| The key      | `product:42`, stored as JSON with a 5-minute lifetime (`EX: 300`)                                                                      |
+| The key      | `product:42`, stored as JSON with a 5-minute lifetime (`EX 300`)                                                                       |
 | The price    | 100. A sale later sets it to 80                                                                                                        |
 | The cache    | one Redis server at `redis://cache:6379`, reached over the network, about 0.2 ms a trip; later `maxmemory 100mb`                       |
 | In the story | the cooks are the app servers, the walk-in fridge is the shared cache, the storeroom is the database, the counter is the load balancer |
@@ -130,7 +130,10 @@ After this module, the learner can:
 >   const p = await db.find(id); // MISS
 >   const json = JSON.stringify(p);
 >   await cache.set(key, json, {
->     EX: 300,
+>     expiration: {
+>       type: "EX",
+>       value: 300,
+>     },
 >   });
 >   return p;
 > }
@@ -349,7 +352,10 @@ This scenario has two steps.
      ```text
      try {
        await cache.set(key, json, {
-         EX: 300,
+         expiration: {
+           type: "EX",
+           value: 300,
+         },
        });
      } catch (err) {
        log.warn("cache set failed", err);
@@ -473,7 +479,7 @@ Access control list (ACL) · Cache invalidation · Cache-aside · Circuit breake
 
 5. **The licence bullet** (step 7) is one dated, neutral bullet with three sources, ending with "check what your company allows". _Recommended._
 
-6. **Code is TypeScript with node-redis 6.4's real API:** `createClient`, `.on("error")`, `get`, `set` with `{ EX }`, `del`, `mGet`, `hSet(key, field, value)`, `incr`, `disableOfflineQueue` and `commandOptions.timeout`. `db.*` and `log` are stand-ins (illustrative). Memcached appears as one line of its text protocol (`set <key> <flags> <exptime> <bytes>`). _Recommended._
+6. **Code is TypeScript with node-redis 6.4's real API:** `createClient`, `.on("error")`, `get`, `set` with `expiration`, `del`, `mGet`, `hSet(key, field, value)`, `incr`, `disableOfflineQueue` and `commandOptions.timeout`. `db.*` and `log` are stand-ins (illustrative). Memcached appears as one line of its text protocol (`set <key> <flags> <exptime> <bytes>`). _Recommended._
 
 7. **Two scenarios as planned:** "The full fridge" and "The cache went down". "Open to the internet" became a bullet and a badge in step 7 (“can’t reach the cache ✓”), with no attack details. _Recommended._
 
@@ -485,6 +491,7 @@ Access control list (ACL) · Cache invalidation · Cache-aside · Circuit breake
 
 ## Changes made while building
 
+- **Updated later (2026-12-11): how the lifetime is set.** The examples used `{ EX: 300 }`, which node-redis 6.4's types mark as deprecated. They now use `expiration: { type: "EX", value: 300 }`, which sends the same Redis command.
 - **Corrected: what node-redis's timeout covers** ("The cache went down"). The approved text said every command waits up to 5 s. The docs say the timeout only covers commands that haven't been sent yet, so a 50 ms timeout alone wouldn't help with a cache that hangs. Both steps now say so, and the example adds `rejectInFlight: true` (experimental).
 - **Corrected: step 7's hash.** Steps 2 to 5 store `product:42` as a string, and `HSET` on a string is an error. The step now says the Kettle is kept as a hash here, with a new bullet, "One key, one type".
 - **Corrected: step 6's memory limit** is shown on the Shared cache, where it's set, not on App server 1.
