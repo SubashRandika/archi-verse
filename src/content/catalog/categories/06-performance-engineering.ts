@@ -66,6 +66,7 @@ export const performanceEngineering: CategoryDefinition = {
     {
       id: "browser-caching",
       title: "Browser Caching",
+      moduleId: "browser-caching",
       keywords: ["browser cache", "HTTP cache"],
     },
     {
