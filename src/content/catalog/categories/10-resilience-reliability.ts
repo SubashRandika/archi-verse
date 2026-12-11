@@ -54,6 +54,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "network-resilience",
       title: "Network Resilience",
+      moduleId: "network-resilience",
+      keywords: ["slow network", "flaky connection", "save data"],
     },
     {
       id: "health-checks",
