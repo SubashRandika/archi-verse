@@ -2,6 +2,7 @@ import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
 import { reverseProxyCachingText } from "./reverse-proxy-caching/text";
 import { applicationCacheText } from "./application-cache/text";
+import { inMemoryCachingText } from "./in-memory-caching/text";
 import { cdnCachingText } from "./cdn-caching/text";
 import { etagText } from "./etag/text";
 import { multiFactorAuthenticationText } from "./multi-factor-authentication/text";
@@ -52,6 +53,7 @@ const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
   "reverse-proxy-caching": reverseProxyCachingText,
   "application-cache": applicationCacheText,
+  "in-memory-caching": inMemoryCachingText,
   "cdn-caching": cdnCachingText,
   etag: etagText,
   "multi-factor-authentication": multiFactorAuthenticationText,
