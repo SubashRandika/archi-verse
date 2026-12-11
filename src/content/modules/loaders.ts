@@ -29,6 +29,8 @@ const loaders: Readonly<Record<string, () => Promise<LearningModule>>> = {
     import("./browser-caching/structure").then((m) => m.browserCachingModule),
   "offline-first-architecture": () =>
     import("./offline-first-architecture/structure").then((m) => m.offlineFirstArchitectureModule),
+  "network-resilience": () =>
+    import("./network-resilience/structure").then((m) => m.networkResilienceModule),
   "cdn-caching": () => import("./cdn-caching/structure").then((m) => m.cdnCachingModule),
   etag: () => import("./etag/structure").then((m) => m.etagModule),
   "multi-factor-authentication": () =>

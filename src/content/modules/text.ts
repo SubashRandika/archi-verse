@@ -10,6 +10,7 @@ import { cacheFirstStrategyText } from "./cache-first-strategy/text";
 import { networkFirstStrategyText } from "./network-first-strategy/text";
 import { browserCachingText } from "./browser-caching/text";
 import { offlineFirstArchitectureText } from "./offline-first-architecture/text";
+import { networkResilienceText } from "./network-resilience/text";
 import { cdnCachingText } from "./cdn-caching/text";
 import { etagText } from "./etag/text";
 import { multiFactorAuthenticationText } from "./multi-factor-authentication/text";
@@ -68,6 +69,7 @@ const texts: Readonly<Record<string, ModuleText>> = {
   "network-first-strategy": networkFirstStrategyText,
   "browser-caching": browserCachingText,
   "offline-first-architecture": offlineFirstArchitectureText,
+  "network-resilience": networkResilienceText,
   "cdn-caching": cdnCachingText,
   etag: etagText,
   "multi-factor-authentication": multiFactorAuthenticationText,
