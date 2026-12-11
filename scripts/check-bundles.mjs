@@ -73,6 +73,7 @@ const PAGES = {
   "/learn/cache-expiration (module)": "learn/cache-expiration.html",
   "/learn/cache-first-strategy (module)": "learn/cache-first-strategy.html",
   "/learn/network-first-strategy (module)": "learn/network-first-strategy.html",
+  "/learn/browser-caching (module)": "learn/browser-caching.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

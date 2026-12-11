@@ -8,6 +8,7 @@ import { cacheInvalidationText } from "./cache-invalidation/text";
 import { cacheExpirationText } from "./cache-expiration/text";
 import { cacheFirstStrategyText } from "./cache-first-strategy/text";
 import { networkFirstStrategyText } from "./network-first-strategy/text";
+import { browserCachingText } from "./browser-caching/text";
 import { cdnCachingText } from "./cdn-caching/text";
 import { etagText } from "./etag/text";
 import { multiFactorAuthenticationText } from "./multi-factor-authentication/text";
@@ -64,6 +65,7 @@ const texts: Readonly<Record<string, ModuleText>> = {
   "cache-expiration": cacheExpirationText,
   "cache-first-strategy": cacheFirstStrategyText,
   "network-first-strategy": networkFirstStrategyText,
+  "browser-caching": browserCachingText,
   "cdn-caching": cdnCachingText,
   etag: etagText,
   "multi-factor-authentication": multiFactorAuthenticationText,
