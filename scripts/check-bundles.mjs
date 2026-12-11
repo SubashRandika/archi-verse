@@ -68,6 +68,7 @@ const PAGES = {
   "/learn/reverse-proxy-caching (module)": "learn/reverse-proxy-caching.html",
   "/learn/application-cache (module)": "learn/application-cache.html",
   "/learn/in-memory-caching (module)": "learn/in-memory-caching.html",
+  "/learn/distributed-caching (module)": "learn/distributed-caching.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

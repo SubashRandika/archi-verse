@@ -157,3 +157,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [application-cache.text.md](docs/modules/application-cache.text.md)
 - [In-Memory Caching module](docs/modules/in-memory-caching.md) — objectives and scene notes;
   text in [in-memory-caching.text.md](docs/modules/in-memory-caching.text.md)
+- [Distributed Caching module](docs/modules/distributed-caching.md) — objectives and scene notes;
+  text in [distributed-caching.text.md](docs/modules/distributed-caching.text.md)

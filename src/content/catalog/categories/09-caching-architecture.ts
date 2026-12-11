@@ -74,6 +74,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "distributed-caching",
       title: "Distributed Caching",
+      moduleId: "distributed-caching",
       keywords: ["distributed cache", "Redis cluster"],
     },
   ],
