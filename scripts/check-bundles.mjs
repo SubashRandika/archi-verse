@@ -69,6 +69,7 @@ const PAGES = {
   "/learn/application-cache (module)": "learn/application-cache.html",
   "/learn/in-memory-caching (module)": "learn/in-memory-caching.html",
   "/learn/distributed-caching (module)": "learn/distributed-caching.html",
+  "/learn/cache-invalidation (module)": "learn/cache-invalidation.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
