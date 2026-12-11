@@ -3,6 +3,7 @@ import { apiGatewayText } from "./api-gateway/text";
 import { reverseProxyCachingText } from "./reverse-proxy-caching/text";
 import { applicationCacheText } from "./application-cache/text";
 import { inMemoryCachingText } from "./in-memory-caching/text";
+import { distributedCachingText } from "./distributed-caching/text";
 import { cdnCachingText } from "./cdn-caching/text";
 import { etagText } from "./etag/text";
 import { multiFactorAuthenticationText } from "./multi-factor-authentication/text";
@@ -54,6 +55,7 @@ const texts: Readonly<Record<string, ModuleText>> = {
   "reverse-proxy-caching": reverseProxyCachingText,
   "application-cache": applicationCacheText,
   "in-memory-caching": inMemoryCachingText,
+  "distributed-caching": distributedCachingText,
   "cdn-caching": cdnCachingText,
   etag: etagText,
   "multi-factor-authentication": multiFactorAuthenticationText,
