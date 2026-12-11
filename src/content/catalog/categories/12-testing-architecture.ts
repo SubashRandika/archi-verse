@@ -1,4 +1,4 @@
-import { type CategoryDefinition, ref } from "../types";
+import type { CategoryDefinition } from "../types";
 
 export const testingArchitecture: CategoryDefinition = {
   id: "testing-architecture",
@@ -25,7 +25,11 @@ export const testingArchitecture: CategoryDefinition = {
       title: "End-to-End Testing",
       keywords: ["e2e"],
     },
-    ref("visual-regression-testing"),
+    {
+      id: "visual-regression-testing",
+      title: "Visual Regression Testing",
+      keywords: ["screenshot testing", "Chromatic"],
+    },
     {
       id: "contract-testing",
       title: "Contract Testing",

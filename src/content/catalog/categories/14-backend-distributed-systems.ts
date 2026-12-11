@@ -1,4 +1,4 @@
-import { type CategoryDefinition, ref } from "../types";
+import type { CategoryDefinition } from "../types";
 
 export const backendDistributedSystems: CategoryDefinition = {
   id: "backend-distributed-systems",
@@ -51,8 +51,6 @@ export const backendDistributedSystems: CategoryDefinition = {
       title: "RabbitMQ",
       keywords: ["AMQP", "broker"],
     },
-    ref("api-gateway"),
-    ref("backend-for-frontend"),
     {
       id: "sql-vs-nosql",
       title: "SQL vs NoSQL",
@@ -101,7 +99,6 @@ export const backendDistributedSystems: CategoryDefinition = {
       id: "event-sourcing",
       title: "Event Sourcing",
     },
-    ref("rate-limiting"),
     {
       id: "load-balancing",
       title: "Load Balancing",
@@ -117,6 +114,5 @@ export const backendDistributedSystems: CategoryDefinition = {
       title: "Vertical Scaling",
       keywords: ["scale up"],
     },
-    ref("distributed-caching"),
   ],
 };

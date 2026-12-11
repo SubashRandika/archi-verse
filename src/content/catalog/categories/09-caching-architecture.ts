@@ -1,4 +1,4 @@
-import { type CategoryDefinition, ref } from "../types";
+import type { CategoryDefinition } from "../types";
 
 export const cachingArchitecture: CategoryDefinition = {
   id: "caching-architecture",
@@ -8,7 +8,12 @@ export const cachingArchitecture: CategoryDefinition = {
   icon: "caching",
   order: 9,
   concepts: [
-    ref("browser-caching"),
+    {
+      id: "browser-caching",
+      title: "Browser Caching",
+      moduleId: "browser-caching",
+      keywords: ["browser cache", "HTTP cache"],
+    },
     {
       id: "http-cache-control",
       title: "HTTP Cache-Control",
@@ -67,7 +72,11 @@ export const cachingArchitecture: CategoryDefinition = {
       moduleId: "stale-while-revalidate",
       keywords: ["SWR"],
     },
-    ref("cache-invalidation"),
+    {
+      id: "cache-invalidation",
+      title: "Cache Invalidation",
+      moduleId: "cache-invalidation",
+    },
     {
       id: "cache-expiration",
       title: "Cache Expiration",

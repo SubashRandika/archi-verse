@@ -1,4 +1,4 @@
-import { type CategoryDefinition, ref } from "../types";
+import type { CategoryDefinition } from "../types";
 
 export const emergingTechnologies: CategoryDefinition = {
   id: "emerging-technologies",
@@ -59,7 +59,6 @@ export const emergingTechnologies: CategoryDefinition = {
       id: "webgpu",
       title: "WebGPU",
     },
-    ref("webassembly"),
     {
       id: "indexeddb",
       title: "IndexedDB",

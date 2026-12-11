@@ -67,11 +67,6 @@ export const stateManagement: CategoryDefinition = {
       title: "Optimistic Updates",
     },
     {
-      id: "cache-invalidation",
-      title: "Cache Invalidation",
-      moduleId: "cache-invalidation",
-    },
-    {
       id: "state-synchronization",
       title: "State Synchronization",
     },

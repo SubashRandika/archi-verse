@@ -24,7 +24,7 @@ export const CATEGORY_ICONS = [
 
 export type CategoryIcon = (typeof CATEGORY_ICONS)[number];
 
-/** A concept defined in the category file where it first appears in the roadmap. */
+/** A concept, defined in the one category it belongs to. */
 export interface ConceptDefinition {
   /** Stable lowercase kebab-case id, also the URL slug. */
   id: string;
@@ -35,11 +35,6 @@ export interface ConceptDefinition {
   moduleId?: string;
 }
 
-/** A concept that is defined in an earlier category and also belongs to this one. */
-export interface ConceptRef {
-  ref: string;
-}
-
 export interface CategoryDefinition {
   id: string;
   title: string;
@@ -47,12 +42,6 @@ export interface CategoryDefinition {
   icon: CategoryIcon;
   /** Position in the roadmap (1-based). */
   order: number;
-  /** Concepts in roadmap order: inline definitions or references to shared concepts. */
-  concepts: readonly (ConceptDefinition | ConceptRef)[];
+  /** Concepts in roadmap order. A concept belongs to exactly one category. */
+  concepts: readonly ConceptDefinition[];
 }
-
-/** Reference a concept defined in an earlier category. */
-export const ref = (id: string): ConceptRef => ({ ref: id });
-
-export const isConceptRef = (entry: ConceptDefinition | ConceptRef): entry is ConceptRef =>
-  "ref" in entry;

@@ -1,4 +1,4 @@
-import { type CategoryDefinition, ref } from "../types";
+import type { CategoryDefinition } from "../types";
 
 export const designSystems: CategoryDefinition = {
   id: "design-systems",
@@ -54,7 +54,11 @@ export const designSystems: CategoryDefinition = {
       id: "shadow-dom",
       title: "Shadow DOM",
     },
-    ref("web-components"),
+    {
+      id: "web-components",
+      title: "Web Components",
+      keywords: ["custom elements"],
+    },
     {
       id: "accessibility",
       title: "Accessibility",
@@ -94,18 +98,8 @@ export const designSystems: CategoryDefinition = {
       title: "Storybook",
     },
     {
-      id: "visual-regression-testing",
-      title: "Visual Regression Testing",
-      keywords: ["screenshot testing", "Chromatic"],
-    },
-    {
       id: "component-versioning",
       title: "Component Versioning",
-    },
-    {
-      id: "backward-compatibility",
-      title: "Backward Compatibility",
-      keywords: ["breaking changes", "deprecation"],
     },
     {
       id: "design-system-governance",

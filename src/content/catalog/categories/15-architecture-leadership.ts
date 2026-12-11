@@ -1,4 +1,4 @@
-import { type CategoryDefinition, ref } from "../types";
+import type { CategoryDefinition } from "../types";
 
 export const architectureLeadership: CategoryDefinition = {
   id: "architecture-leadership",
@@ -12,7 +12,11 @@ export const architectureLeadership: CategoryDefinition = {
       id: "architecture-reviews",
       title: "Architecture Reviews",
     },
-    ref("architecture-decision-records"),
+    {
+      id: "architecture-decision-records",
+      title: "Architecture Decision Records (ADR)",
+      keywords: ["ADR"],
+    },
     {
       id: "technical-debt-management",
       title: "Technical Debt Management",
@@ -76,7 +80,11 @@ export const architectureLeadership: CategoryDefinition = {
       id: "dependency-governance",
       title: "Dependency Governance",
     },
-    ref("backward-compatibility"),
+    {
+      id: "backward-compatibility",
+      title: "Backward Compatibility",
+      keywords: ["breaking changes", "deprecation"],
+    },
     {
       id: "migration-strategies",
       title: "Migration Strategies",

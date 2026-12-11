@@ -80,8 +80,8 @@ its doc comment) and names the phase that replaces it:
 ## Concept catalog
 
 - One file per category in `src/content/catalog/categories/`, listing concepts in roadmap order.
-- A concept is **defined once**, in the first category where it appears; later categories
-  reference it with `ref("id")`. 304 roadmap entries resolve to 291 unique concepts.
+- A concept belongs to **exactly one category**: the one it suits best. The catalog refuses to
+  build if an id appears twice. There are 291 concepts.
 - `types.ts` holds Zod-free types (shipped to the browser); `schema.ts` holds the matching Zod
   schemas, used only by `catalog.test.ts`, so Zod's full build stays out of the bundle.
 - Routes: every concept gets a static page at `/learn/<id>` (`generateStaticParams`).

@@ -49,7 +49,7 @@ const ResetProgressDialog = lazy(() =>
  */
 export function Sidebar() {
   const shell = useShell();
-  const { activeCategoryId } = useCurrentConcept();
+  const activeCategoryId = useCurrentConcept().concept.categoryId;
   const showRail = shell.layout === "desktop" && shell.sidebarCollapsed;
 
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set([activeCategoryId]));
@@ -357,7 +357,7 @@ function CategoryItem({
   onToggle,
 }: CategoryItemProps) {
   const listId = useId();
-  const { activeCategoryId } = useCurrentConcept();
+  const activeCategoryId = useCurrentConcept().concept.categoryId;
   const isActive = category.id === activeCategoryId;
   const completed = category.conceptIds.filter(
     (id) => getConceptStatus(records, id) === "completed",
@@ -402,7 +402,6 @@ function CategoryItem({
             <ConceptRow
               key={concept.id}
               concept={concept}
-              categoryId={category.id}
               status={getConceptStatus(records, concept.id)}
             />
           ))}
@@ -438,17 +437,9 @@ function StatusIcon({ status, available }: { status: ConceptStatus; available: b
   );
 }
 
-function ConceptRow({
-  concept,
-  categoryId,
-  status,
-}: {
-  concept: Concept;
-  categoryId: string;
-  status: ConceptStatus;
-}) {
+function ConceptRow({ concept, status }: { concept: Concept; status: ConceptStatus }) {
   const shell = useShell();
-  const { concept: current, setPreferredCategoryId } = useCurrentConcept();
+  const { concept: current } = useCurrentConcept();
   const isCurrent = concept.id === current.id;
   const available = concept.availability === "available";
 
@@ -461,10 +452,7 @@ function ConceptRow({
             <Link
               href={`/learn/${concept.id}`}
               aria-current={isCurrent ? "page" : undefined}
-              onClick={() => {
-                setPreferredCategoryId(categoryId);
-                shell.dismissSidebarDrawer();
-              }}
+              onClick={() => shell.dismissSidebarDrawer()}
               className={cn(
                 "flex items-center gap-2 border-l py-1.5 pr-2 pl-4 text-caption transition-colors hover:bg-hull-hover hover:text-paper",
                 isCurrent

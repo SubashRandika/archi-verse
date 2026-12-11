@@ -63,10 +63,5 @@ export const frontEndArchitecture: CategoryDefinition = {
       title: "Plugin-Based Architecture",
       keywords: ["extensions"],
     },
-    {
-      id: "architecture-decision-records",
-      title: "Architecture Decision Records (ADR)",
-      keywords: ["ADR"],
-    },
   ],
 };

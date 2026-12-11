@@ -28,11 +28,6 @@ export const microFrontends: CategoryDefinition = {
       title: "Single-SPA",
     },
     {
-      id: "web-components",
-      title: "Web Components",
-      keywords: ["custom elements"],
-    },
-    {
       id: "independent-deployment",
       title: "Independent Deployment",
     },

@@ -64,12 +64,6 @@ export const performanceEngineering: CategoryDefinition = {
       keywords: ["CDN", "edge"],
     },
     {
-      id: "browser-caching",
-      title: "Browser Caching",
-      moduleId: "browser-caching",
-      keywords: ["browser cache", "HTTP cache"],
-    },
-    {
       id: "memory-management",
       title: "Memory Management",
       keywords: ["garbage collection", "memory leaks"],

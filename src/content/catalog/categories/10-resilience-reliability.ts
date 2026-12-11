@@ -1,4 +1,4 @@
-import { type CategoryDefinition, ref } from "../types";
+import type { CategoryDefinition } from "../types";
 
 export const resilienceReliability: CategoryDefinition = {
   id: "resilience-reliability",
@@ -24,8 +24,17 @@ export const resilienceReliability: CategoryDefinition = {
       id: "error-boundaries",
       title: "Error Boundaries",
     },
-    ref("retry-and-exponential-backoff"),
-    ref("circuit-breaker"),
+    {
+      id: "retry-and-exponential-backoff",
+      title: "Retry and Exponential Backoff",
+      moduleId: "retry-and-exponential-backoff",
+      keywords: ["retry and backoff", "jitter"],
+    },
+    {
+      id: "circuit-breaker",
+      title: "Circuit Breaker",
+      moduleId: "circuit-breaker",
+    },
     {
       id: "timeout-handling",
       title: "Timeout Handling",

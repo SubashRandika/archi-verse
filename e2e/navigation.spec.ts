@@ -35,15 +35,17 @@ test.describe("concept navigation", () => {
     );
   });
 
-  test("shows the category the learner navigated from for shared concepts", async ({ page }) => {
-    await gotoReady(page, "/learn/cap-theorem");
-    const resilience = nav(page).getByRole("button", { name: /^Resilience, Reliability/ });
-    await resilience.click();
+  test("lists a concept in one category only", async ({ page }) => {
+    await gotoReady(page, "/learn/api-gateway");
+    // Circuit Breaker used to be listed here too; it belongs to Resilience.
+    const breaker = nav(page).getByRole("link", { name: /^Circuit Breaker/ });
+    await expect(nav(page).getByRole("link", { name: /^Rate Limiting/ })).toBeVisible();
+    await expect(breaker).toHaveCount(0);
     await nav(page)
-      .getByRole("list")
-      .filter({ has: page.getByRole("link", { name: /^Fault Tolerance/ }) })
-      .getByRole("link", { name: /^Circuit Breaker/ })
+      .getByRole("button", { name: /^Resilience, Reliability/ })
       .click();
+    await expect(breaker).toHaveCount(1);
+    await breaker.click();
 
     await expect(page.getByRole("heading", { level: 1, name: "Circuit Breaker" })).toBeVisible();
     await expect(
