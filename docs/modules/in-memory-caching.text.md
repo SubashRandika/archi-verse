@@ -133,7 +133,10 @@ async function getProduct(id) {
   const p = await db.find(id); // MISS
   const json = JSON.stringify(p);
   await cache.set(key, json, {
-    EX: 300,
+    expiration: {
+      type: "EX",
+      value: 300,
+    },
   });
   return p;
 }
@@ -160,7 +163,10 @@ async function getProduct(id) {
   const p = await db.find(id); // MISS
   const json = JSON.stringify(p);
   await cache.set(key, json, {
-    EX: 300,
+    expiration: {
+      type: "EX",
+      value: 300,
+    },
   });
   return p;
 }
@@ -692,7 +698,10 @@ _A cache write that may fail_
 ```
 try {
   await cache.set(key, json, {
-    EX: 300,
+    expiration: {
+      type: "EX",
+      value: 300,
+    },
   });
 } catch (err) {
   log.warn("cache set failed", err);
@@ -712,7 +721,10 @@ _Fail වෙන්න පුළුවන් cache write එකක්_
 ```
 try {
   await cache.set(key, json, {
-    EX: 300,
+    expiration: {
+      type: "EX",
+      value: 300,
+    },
   });
 } catch (err) {
   log.warn("cache set failed", err);
