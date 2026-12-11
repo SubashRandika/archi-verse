@@ -6,6 +6,7 @@ import { inMemoryCachingText } from "./in-memory-caching/text";
 import { distributedCachingText } from "./distributed-caching/text";
 import { cacheInvalidationText } from "./cache-invalidation/text";
 import { cacheExpirationText } from "./cache-expiration/text";
+import { cacheFirstStrategyText } from "./cache-first-strategy/text";
 import { cdnCachingText } from "./cdn-caching/text";
 import { etagText } from "./etag/text";
 import { multiFactorAuthenticationText } from "./multi-factor-authentication/text";
@@ -60,6 +61,7 @@ const texts: Readonly<Record<string, ModuleText>> = {
   "distributed-caching": distributedCachingText,
   "cache-invalidation": cacheInvalidationText,
   "cache-expiration": cacheExpirationText,
+  "cache-first-strategy": cacheFirstStrategyText,
   "cdn-caching": cdnCachingText,
   etag: etagText,
   "multi-factor-authentication": multiFactorAuthenticationText,
