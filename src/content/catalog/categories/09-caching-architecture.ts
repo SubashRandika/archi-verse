@@ -54,6 +54,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "cache-first-strategy",
       title: "Cache-First Strategy",
+      moduleId: "cache-first-strategy",
     },
     {
       id: "network-first-strategy",

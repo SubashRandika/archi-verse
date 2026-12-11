@@ -71,6 +71,7 @@ const PAGES = {
   "/learn/distributed-caching (module)": "learn/distributed-caching.html",
   "/learn/cache-invalidation (module)": "learn/cache-invalidation.html",
   "/learn/cache-expiration (module)": "learn/cache-expiration.html",
+  "/learn/cache-first-strategy (module)": "learn/cache-first-strategy.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
