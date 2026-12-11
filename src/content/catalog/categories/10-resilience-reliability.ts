@@ -48,6 +48,7 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "offline-first-architecture",
       title: "Offline-First Architecture",
+      moduleId: "offline-first-architecture",
       keywords: ["local-first"],
     },
     {

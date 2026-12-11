@@ -74,6 +74,7 @@ const PAGES = {
   "/learn/cache-first-strategy (module)": "learn/cache-first-strategy.html",
   "/learn/network-first-strategy (module)": "learn/network-first-strategy.html",
   "/learn/browser-caching (module)": "learn/browser-caching.html",
+  "/learn/offline-first-architecture (module)": "learn/offline-first-architecture.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
