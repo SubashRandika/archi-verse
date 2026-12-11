@@ -1,0 +1,313 @@
+import type { LocaleText } from "../../types";
+import { siSteps } from "./si-steps";
+
+/**
+ * Network-First Strategy module, Sinhala. SERVER ONLY. Friendly spoken style; technical terms and
+ * the parts' names stay in English (docs/CONVENTIONS.md → Writing module text).
+ * Source: docs/modules/network-first-strategy.md (approved 2026-12-11).
+ */
+export const si: LocaleText = {
+  chapters: {
+    "ask-first": "මුලින්ම කඩෙන් අහන්න",
+    "getting-right": "හරියට කරන එක",
+    "real-app": "ඇත්ත app එකක",
+  },
+  scenarios: {
+    "no-code": {
+      title: "Code එක නැති page එක",
+      summary: "Offline වුණාම, save කරපු page එක අලුත්, ඒත් ඒකට ඕනේ code එක save කරලා නැහැ.",
+    },
+    "someone-elses": {
+      title: "වෙන කෙනෙක්ගේ orders",
+      summary: "Kai sign out වෙනවා, ඒත් save කරපු Kai ගේ orders Mia ට පේනවා.",
+    },
+  },
+  steps: siSteps,
+  messages: {
+    "get-deals": "Deals දෙන්න",
+    "get-deals-check": "Deals දෙන්න, ඒත් මුලින්ම server එකෙන් අහලා බලන්න",
+    "get-returns": "Returns page එක දෙන්න",
+    "get-app": "App එකේ code එක දෙන්න",
+    "get-app-new": "App එකේ අලුත් code එක දෙන්න",
+    "get-orders": "මගේ orders දෙන්න",
+    "post-pay": "සල්ලි ගෙවන්න",
+    "post-logout": "Sign out",
+    "ok-deals": "අද deals",
+    "ok-deals-new": "අලුත්ම deals",
+    "ok-deals-copy": "Save කරපු copy එකෙන්, අන්තිමට ගත්තු deals",
+    "ok-deals-old": "HTTP cache එකෙන්, පරණ deals",
+    "ok-offline": "Offline page එක",
+    "ok-app": "App එකේ code එක",
+    "ok-app-new": "App එකේ code එක, version 2",
+    "ok-page-new": "Page එක, version 2",
+    "ok-orders": "Kai ගේ orders",
+    "ok-pay": "ගෙව්වා",
+    "ok-logout": "Sign out වුණා",
+    "err-500": "Error එකක්",
+    failed: "Network එකට යන්න බැහැ",
+    "match-deals": "Deals වල copy එකක් තියෙනවද?",
+    "match-returns": "Returns page එකේ copy එකක් තියෙනවද?",
+    "match-offline": "Offline page එක ගන්න",
+    "match-app": "App එකේ code එක cache එකේ තියෙනවද?",
+    "match-app-new": "Version 2 එකේ code එක cache එකේ තියෙනවද?",
+    "match-orders": "Orders වල copy එකක් තියෙනවද?",
+    hit: "ඔව්, මෙන්න (HIT)",
+    "hit-deals": "ඔව්, අන්තිමට ගත්තු deals (HIT)",
+    "hit-orders": "ඔව්, Kai ගේ orders (HIT)",
+    none: "නැහැ, මෙතන නැහැ (MISS)",
+    "put-deals": "Deals වල copy එකක් තියාගන්න",
+    "put-500": "වැරදිලා error එකේ copy එකක් තියාගන්න",
+    "put-page-new": "අලුත් page එකේ copy එකක් තියාගන්න",
+    "put-app-new": "අලුත් code එකේ copy එකක් තියාගන්න",
+    "put-orders": "Kai ගේ orders වල copy එකක් තියාගන්න",
+    "delete-orders": "Kai ගේ orders වල copy එක delete කරන්න",
+  },
+  components: {
+    page: {
+      name: "Kai’s page",
+      kind: "Web page",
+      beginner: {
+        summary: "ගෙදර ඉන්න, අලුත් පාන් ඕනේ Kai.",
+        analogy: "උදේ කෑම මේසේ ඉඳන්, අද මොනවද තියෙන්නේ කියලා අහන කෙනෙක් වගේ.",
+        jobs: ["Pages, files සහ data ඉල්ලනවා", "ඊයේ එකක් නම් ඒක කියනවා"],
+      },
+      advanced: {
+        summary:
+          "Kai ගේ browser එකේ ඇරලා තියෙන shop එකේ site එක. ඒකේ requests මුලින්ම යන්නේ service worker ට, උත්තරයක් ආවේ network එකෙන්ද copy එකකින්ද කියලා ඒකට කවුරුත් කියන්නේ නැහැ.",
+        howItWorks:
+          "Page එක කරන හැම request එකක්ම ඒක control කරන service worker ට fetch event එකක් වෙනවා. උත්තරයක් කොච්චර පරණද කියලා බලන්න, page එකට Date header එක කියවන්න පුළුවන්.",
+        responsibilities: ["ඕනේ දේවල් ඉල්ලන්න", "Save කරපු copy එකක් පෙන්නනවා නම් ඒක කියන්න"],
+        inputs: ["Service worker ගෙන් එන උත්තර"],
+        outputs: ["Requests"],
+        technologies: ["Any modern browser"],
+        examples: ["අද deals ✓", "copy එකක්, 9:00 එක"],
+        advantages: ["Network එක නැති වෙලාවටත් මොනවා හරි පෙන්නනවා"],
+        limitations: ["පරණ copy එකක් පෙන්නලා, ඒක දන්නේ නැති වෙන්න පුළුවන්"],
+      },
+      talksTo: ["Service worker"],
+    },
+    worker: {
+      name: "Service worker",
+      kind: "Browser එකේ proxy එක",
+      beginner: {
+        summary: "මුලින්ම කඩේට ගිහින්, ඊට පස්සේ විතරක් cupboard එක බලන, ගෙදර ඉන්න helper.",
+        analogy: "හැමදාම අලුත් පාන් ගෙනල්ලා, ගෙඩියක් වැඩිපුරත් තියාගන්න කෙනෙක් වගේ.",
+        jobs: ["මුලින්ම කඩේට යනවා", "වැඩිපුර එකක් cupboard එකේ තියනවා", "පෝලිම දිග වැඩි නම් ගෙදර එනවා"],
+      },
+      advanced: {
+        summary:
+          "Page එකටයි network එකටයි මැද browser එක දුවවන script එකක්. මුලින්ම network එකෙන් අහනවා, බලාගෙන ඉන්න එක නවත්තන්නේ කවද්ද කියලා තීරණය කරනවා, බැරිම වුණොත් copy එකකින් උත්තර දෙනවා.",
+        howItWorks:
+          "Fetch events අහගෙන ඉඳලා respondWith() එකෙන් උත්තර දෙනවා. Network-first වලදී, කාල සීමාවක් එක්ක network එකෙන් අහලා, හොඳ උත්තර තියාගන්නවා, බැරි වුණොත් අන්තිමට තියාගත්තු එක දෙනවා.",
+        responsibilities: [
+          "කාල සීමාවක් එක්ක, මුලින්ම network එකෙන් අහන්න",
+          "හොඳ උත්තර විතරක් තියාගන්න",
+          "උත්තරයක් නැති වෙලාවට පෙන්නන්නේ මොකක්ද කියලා තෝරන්න",
+        ],
+        inputs: ["Page එකෙන් එන requests", "Network එකෙනුයි caches වලිනුයි එන උත්තර"],
+        outputs: ["Page එකට උත්තර", "Caches වලට copies"],
+        technologies: ["Service Worker API", "Workbox"],
+        examples: ["network first", "500: copy එක දෙන්න"],
+        advantages: ["Online නම් අලුත්ම එක, offline ත් වැඩ"],
+        limitations: ["කාල සීමාවක් දුන්නේ නැත්නම්, network එකේ වේගෙන් තමයි යන්නේ"],
+      },
+      talksTo: ["Kai’s page", "shop-pages", "shop-files", "HTTP cache"],
+    },
+    pages: {
+      name: "shop-pages",
+      kind: "Cache Storage එකේ cache එකක්",
+      beginner: {
+        summary: "පාන් තියෙන cupboard එක. කඩේ වහලා තිබ්බොත් කියලා ඊයේ ගෙඩිය තියෙන්නේ මෙතන.",
+        analogy: "අන්තිමට ගත්තු පාන් ගෙඩිය හැම වෙලේම තියෙන පාන් පෙට්ටියක් වගේ.",
+        jobs: ["අන්තිම හොඳ උත්තරය තියාගන්නවා", "කඩෙන් බැරි වුණාම ඉස්සරහට එනවා"],
+      },
+      advanced: {
+        summary:
+          "Browser එකේ Cache Storage එකේ cache එකක්. Kai ඇරපු හැම page එකකම, data එකකම අන්තිම හොඳ උත්තරය මෙතන තියෙනවා.",
+        howItWorks:
+          "හැම හොඳ උත්තරයකට පස්සෙම, service worker ඒකේ copy එකක් request එකේ URL එකෙන්, කලින් එක උඩින් මෙතන දානවා. මේක කියවන්නේ network එක fail වුණොත්, හෙමින් වැඩි නම්, නැත්නම් error එකක් එව්වොත් විතරයි.",
+        responsibilities: ["Kai දැකපු අලුත්ම copy එක තියාගන්න", "URL එකෙන් ඒක ආපහු දෙන්න"],
+        inputs: ["Service worker ගෙන් එන put() සහ delete()"],
+        outputs: ["Response එකක්, නැත්නම් undefined (miss එකක්)"],
+        technologies: ["Cache Storage (the Cache API)"],
+        examples: ["/deals: HIT", "හොඳ copy එක එහෙමම ✓"],
+        advantages: ["Network එකක් නැති වෙලාවට පෙන්නන්න දෙයක්"],
+        limitations: [
+          "තියෙන්නේ කලින් ඇරපු දේවල් විතරයි",
+          "Cache-Control ගණන් ගන්නේ නැහැ, ඉතින් පෞද්ගලික උත්තර delete කරනකම් ඉන්නවා",
+        ],
+      },
+      talksTo: ["Service worker"],
+    },
+    files: {
+      name: "shop-files",
+      kind: "Cache Storage එකේ cache එකක්",
+      beginner: {
+        summary: "සීනි වගේ, කවදාවත් නරක් නොවෙන දේවල් තියෙන අනිත් cupboard එක.",
+        analogy: "එක පාරක් පුරවලා තියන, tin කෑම රාක්කයක් වගේ.",
+        jobs: ["App එකේම files තියාගන්නවා", "සමාවෙන්න කියන page එක තියාගන්නවා"],
+      },
+      advanced: {
+        summary:
+          "Cache Storage එකේ දෙවෙනි cache එකක්. App එකේම files සහ offline page එක මෙතන, කලින්ම save කරලා cache-first විදිහට පාවිච්චි කරනවා.",
+        howItWorks:
+          "Service worker install වෙන ගමන් list එකකින් මේක පුරවනවා. Files වල නම් වල content එකේ hash එකක් තියෙනවා, ඉතින් copy එකක් පරණ වෙන්නේ නැහැ (Cache-First Strategy).",
+        responsibilities: ["App එකේ files තියාගන්න", "Offline page එක තියාගන්න"],
+        inputs: ["Service worker ගෙන් එන addAll() සහ put()"],
+        outputs: ["Response එකක්, නැත්නම් undefined (miss එකක්)"],
+        technologies: ["Cache Storage (the Cache API)"],
+        examples: ["offline.html: HIT", "app.1a2b.js: 1 ms"],
+        advantages: ["Network එකක් නැතුව, millisecond එකකින් දෙකකින් උත්තර"],
+        limitations: ["කවුරුත් update නොකරන list එකක් නිසා, අලුත් pages වල code එක නැති වෙනවා"],
+      },
+      talksTo: ["Service worker"],
+    },
+    http: {
+      name: "HTTP cache",
+      kind: "Browser එකේම cache එක",
+      beginner: {
+        summary: "ඉස්සරහ දොර ළඟ තියෙන පොඩි රාක්කයක්. කඩේට යන ගමන් helper ඒක පහු කරගෙන යනවා.",
+        analogy: "උදේ පාන් තාම තියෙන්න පුළුවන් රාක්කයක් වගේ.",
+        jobs: ["කියපු කල් දේවල් තියාගන්නවා"],
+      },
+      advanced: {
+        summary:
+          "Cache-Control කියන විදිහට වැඩ කරන, browser එකේම cache එක. Service worker ගේ requests මේක හරහා යනවා, ඉතින් server එකෙන් අහන්න කලින් මේකට උත්තර දෙන්න පුළුවන්.",
+        howItWorks:
+          "තාම fresh response එකක් server එකෙන් අහන්නේ නැතුවම දෙනවා. Server එකෙන් හෝ request එකෙන් no-cache ආවොත්, මුලින්ම server එකෙන් අහලා බලනවා.",
+        responsibilities: ["Cache-Control කියන දේ කරන්න", "තාම fresh දේවල් වලින් උත්තර දෙන්න"],
+        inputs: ["Requests, server එකේ headers"],
+        outputs: ["Fresh copies, නැත්නම් server එකට request එකක්"],
+        technologies: ["Built into every browser"],
+        examples: ["මගේ එක තාම හොඳයි", "අහලා බලනවා…"],
+        advantages: ["Code නැතුව, server එකට යන ගමන් ඉතුරු කරනවා"],
+        limitations: ["Network-first වලට, නොකියාම පරණ උත්තරයක් දෙන්න පුළුවන්"],
+      },
+      talksTo: ["Service worker", "Shop server"],
+    },
+    server: {
+      name: "Shop server",
+      kind: "Web server",
+      beginner: {
+        summary: "අලුත්ම පාන් හැම වෙලේම තියෙන කඩේ.",
+        analogy: "ඇවිදන් යන්න ඕනේ, සමහර වෙලාවට සෙනඟ වැඩි, සමහර වෙලාවට වහලා තියෙන bakery එකක් වගේ.",
+        jobs: ["අද පාන් තියෙන්නේ මෙතන"],
+      },
+      advanced: {
+        summary: "අලුත්ම උත්තර එන තැන. Network-first එක්ක, හැම පාරම මෙතනින් අහනවා.",
+        howItWorks:
+          "හැම request එකකටම අලුත්ම page එක, නැත්නම් data දෙනවා. මේක වෙනුවට HTTP cache එකට උත්තර දෙන්න පුළුවන්ද කියලා තීරණය කරන්නේ මේකේ Cache-Control header එක.",
+        responsibilities: ["අලුත්ම උත්තරය දෙන්න", "වෙනස් වෙන දේවල් එක්ක no-cache යවන්න"],
+        inputs: ["හැම network-first request එකක්ම"],
+        outputs: ["Pages, data, ඉඳලා හිටලා errors"],
+        technologies: ["Any web server or API"],
+        examples: ["හැම පාරම ඇහුවා", "500: කැඩිලා"],
+        advantages: ["Online ඉන්න හැමෝටම වෙනසක් එවෙලේම පේනවා"],
+        limitations: ["Cache-first වගේ නෙවෙයි, requests අඩු වෙන්නේ නැහැ"],
+      },
+      talksTo: ["HTTP cache"],
+    },
+  },
+  badges: {
+    "needs-deals": "අද deals ඕනේ",
+    "network-first": "network first",
+    "here-deals": "මෙන්න අද deals",
+    "copy-kept": "copy එකකුත් තියාගත්තා",
+    "got-deals": "අද deals ✓",
+    unreachable: "යන්න බැහැ ✗",
+    "deals-hit": "/deals: HIT",
+    saved: "අන්තිමට ගත්තු deals ✓",
+    "returns-miss": "/returns: MISS",
+    "offline-hit": "offline.html: HIT",
+    sorry: "සමාවෙන්න page එක ✓",
+    "asked-every": "හැම පාරම ඇහුවා",
+    unused: "copy එක නිකම් තියෙනවා",
+    "wait-300": "හැම පාරම 300 ms",
+    "app-quick": "app.1a2b.js: 1 ms",
+    "no-answer": "තාම උත්තර නැහැ…",
+    waiting: "බලාගෙනම ඉන්නවා…",
+    limit: "තත්පර 3යි, එච්චරයි",
+    "late-kept": "පරක්කුයි, ඒත් තිබ්බා ✓",
+    broke: "500: කැඩිලා",
+    "copy-lost": "හොඳ copy එක නැති වුණා ✗",
+    "error-page": "error page එකක් ✗",
+    "use-copy": "500: copy එක දෙන්න",
+    untouched: "හොඳ copy එක එහෙමම ✓",
+    "new-out": "අලුත් deals ආවා",
+    "still-good": "මගේ එක තාම හොඳයි",
+    "old-deals": "පරණ deals, නොකියාම",
+    "check-first": "අහලා බලලා දෙන්න",
+    checking: "අහලා බලනවා…",
+    "new-deals": "අලුත් deals ✓",
+    "saved-nine": "9:00 ට තියාගත්තා",
+    "from-nine": "copy එකක්, 9:00 එක",
+    back: "ආපහු ආවා ✓",
+    updated: "දැන්ම update වුණා ✓",
+    "deals-here": "deals: මුලින් මෙතනින්",
+    "app-here": "app.1a2b.js: මෙතනින්",
+    "pay-never": "payment: තියාගන්නේ නැහැ",
+    "new-version": "version 2 ආවා",
+    "page-kept": "page 2 තියාගත්තා",
+    "only-old": "app.1a2b.js විතරයි",
+    "app-not-kept": "app.7e4d.js: තිබ්බේ නැහැ",
+    "no-code": "page එකයි, code නැහැ ✗",
+    "keep-app": "app.7e4d.js: තියාගන්න",
+    "app-kept": "app.7e4d.js: තිබ්බා ✓",
+    "page-code": "page එකයි code එකයි ✓",
+    "orders-kept": "Kai ගේ orders තිබ්බා",
+    "signs-out": "Kai sign out වෙනවා",
+    "mia-sees": "Mia ට Kai ගේ orders ✗",
+    clear: "පෞද්ගලික copies අයින්",
+    "orders-gone": "Kai ගේ orders නැහැ ✓",
+  },
+  glossary: {
+    "network-first": {
+      term: "Network-first",
+      definition: "මුලින්ම network එකෙන් අහලා, ඒක බැරි වුණොත් විතරක් save කරපු copy එකක් දෙන එක.",
+    },
+    fallback: {
+      term: "Fallback",
+      definition: "ඇත්ත උත්තරයක් නැති වුණාම, ඒ වෙනුවට පෙන්නන දේ. Offline page එකක් වගේ.",
+    },
+    "navigation-preload": {
+      term: "Navigation preload",
+      definition: "Service worker ඇහැරෙන ගමන්ම page එකක request එක යවන browser feature එකක්.",
+    },
+    "lie-fi": {
+      term: "Lie-fi",
+      definition: "හොඳයි වගේ පේන, ඒත් මුකුත් යන්නේ නැති තරම් connection එකක්.",
+    },
+    timeout: {
+      term: "Timeout",
+      definition: "බලාගෙන ඉන්න එක නවත්තන්න කලින්, දෙයක් එනකම් ඉන්න උපරිම කාලය.",
+    },
+    "server-error": {
+      term: "5xx error",
+      definition: "ඉල්ලපු දේ කරන්න server එකට බැරි වුණා කියලා කියන, 500, 503 වගේ උත්තරයක්.",
+    },
+    "no-cache": {
+      term: "no-cache",
+      definition: "Copy එකක් තියාගන්න දෙන, ඒත් පාවිච්චි කරන්න කලින් server එකෙන් අහලා බලන්න කියන rule එකක්.",
+    },
+    "stale-copy": {
+      term: "Stale copy",
+      definition: "තියාගත්තට පස්සේ server එකේ වෙනස් වුණා වෙන්න පුළුවන් උත්තරයක්.",
+    },
+    "network-only": {
+      term: "Network only",
+      definition: "හැම වෙලේම network එකෙන් අහන, copy එකක් තියාගන්නෙත් පාවිච්චි කරන්නෙත් නැති එක.",
+    },
+    precaching: {
+      term: "Precaching",
+      definition: "කවුරුත් ඉල්ලන්න කලින්ම files ගෙනල්ලා තියාගන්න එක.",
+    },
+    "runtime-caching": {
+      term: "Runtime caching",
+      definition: "Files පාවිච්චි වෙන ගමන් ඒවායේ copies තියාගන්න එක.",
+    },
+    "cache-key": {
+      term: "Cache key",
+      definition: "Copy එකක් හොයාගන්න පාවිච්චි කරන දේ. Cache Storage එකේ ඒක ගොඩක් වෙලාවට URL එක.",
+    },
+  },
+};

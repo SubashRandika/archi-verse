@@ -6,6 +6,7 @@ import { distributedCachingModule } from "./distributed-caching/structure";
 import { cacheInvalidationModule } from "./cache-invalidation/structure";
 import { cacheExpirationModule } from "./cache-expiration/structure";
 import { cacheFirstStrategyModule } from "./cache-first-strategy/structure";
+import { networkFirstStrategyModule } from "./network-first-strategy/structure";
 import { cdnCachingModule } from "./cdn-caching/structure";
 import { etagModule } from "./etag/structure";
 import { multiFactorAuthenticationModule } from "./multi-factor-authentication/structure";
@@ -62,6 +63,7 @@ export const modules: Readonly<Record<string, LearningModule>> = {
   [cacheInvalidationModule.id]: cacheInvalidationModule,
   [cacheExpirationModule.id]: cacheExpirationModule,
   [cacheFirstStrategyModule.id]: cacheFirstStrategyModule,
+  [networkFirstStrategyModule.id]: networkFirstStrategyModule,
   [cdnCachingModule.id]: cdnCachingModule,
   [etagModule.id]: etagModule,
   [multiFactorAuthenticationModule.id]: multiFactorAuthenticationModule,

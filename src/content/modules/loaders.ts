@@ -23,6 +23,8 @@ const loaders: Readonly<Record<string, () => Promise<LearningModule>>> = {
     import("./cache-expiration/structure").then((m) => m.cacheExpirationModule),
   "cache-first-strategy": () =>
     import("./cache-first-strategy/structure").then((m) => m.cacheFirstStrategyModule),
+  "network-first-strategy": () =>
+    import("./network-first-strategy/structure").then((m) => m.networkFirstStrategyModule),
   "cdn-caching": () => import("./cdn-caching/structure").then((m) => m.cdnCachingModule),
   etag: () => import("./etag/structure").then((m) => m.etagModule),
   "multi-factor-authentication": () =>
