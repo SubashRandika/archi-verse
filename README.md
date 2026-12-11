@@ -169,3 +169,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [network-first-strategy.text.md](docs/modules/network-first-strategy.text.md)
 - [Browser Caching module](docs/modules/browser-caching.md) — objectives and scene notes;
   text in [browser-caching.text.md](docs/modules/browser-caching.text.md)
+- [Offline-First Architecture module](docs/modules/offline-first-architecture.md) — objectives and scene notes;
+  text in [offline-first-architecture.text.md](docs/modules/offline-first-architecture.text.md)
