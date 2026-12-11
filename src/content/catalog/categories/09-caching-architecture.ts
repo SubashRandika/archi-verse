@@ -59,6 +59,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "network-first-strategy",
       title: "Network-First Strategy",
+      moduleId: "network-first-strategy",
     },
     {
       id: "stale-while-revalidate",
