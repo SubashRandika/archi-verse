@@ -69,6 +69,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "cache-expiration",
       title: "Cache Expiration",
+      moduleId: "cache-expiration",
       keywords: ["TTL", "LRU", "eviction"],
     },
     {
