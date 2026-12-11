@@ -33,10 +33,11 @@ describe("concept catalog", () => {
     expect(new Set(categories.map((category) => category.id)).size).toBe(16);
   });
 
-  it("has 291 unique concepts (304 roadmap entries with 13 shared concepts merged)", () => {
+  it("has 291 concepts, each in exactly one category", () => {
     expect(concepts).toHaveLength(291);
-    const entries = categories.reduce((sum, category) => sum + category.conceptIds.length, 0);
-    expect(entries).toBe(304);
+    const entries = categories.flatMap((category) => category.conceptIds);
+    expect(entries).toHaveLength(291);
+    expect(new Set(entries).size).toBe(291);
   });
 
   it("matches the roadmap's concept count per category", () => {
@@ -44,48 +45,43 @@ describe("concept catalog", () => {
       categories.map((category) => [category.id, category.conceptIds.length]),
     );
     expect(counts).toEqual({
-      "front-end-architecture": 13,
-      "micro-frontends": 13,
+      "front-end-architecture": 12,
+      "micro-frontends": 12,
       "component-architecture": 16,
-      "state-management": 16,
+      "state-management": 15,
       "rendering-architecture": 19,
-      "performance-engineering": 18,
-      "api-communication": 17,
+      "performance-engineering": 17,
+      "api-communication": 15,
       "security-architecture": 18,
       "caching-architecture": 14,
       "resilience-reliability": 18,
-      "design-systems": 23,
+      "design-systems": 21,
       "testing-architecture": 25,
       "build-deployment-devops": 26,
-      "backend-distributed-systems": 26,
+      "backend-distributed-systems": 22,
       "architecture-leadership": 22,
-      "emerging-technologies": 20,
+      "emerging-technologies": 19,
     });
   });
 
-  it("lists every concept in at least one category, without duplicates inside a category", () => {
-    for (const concept of concepts) expect(concept.categoryIds.length).toBeGreaterThan(0);
-    for (const category of categories) {
-      expect(new Set(category.conceptIds).size).toBe(category.conceptIds.length);
-    }
-  });
-
   it.each([
-    ["api-gateway", ["api-communication", "backend-distributed-systems"]],
-    ["backend-for-frontend", ["api-communication", "backend-distributed-systems"]],
-    ["rate-limiting", ["api-communication", "backend-distributed-systems"]],
-    ["circuit-breaker", ["api-communication", "resilience-reliability"]],
-    ["retry-and-exponential-backoff", ["api-communication", "resilience-reliability"]],
-    ["cache-invalidation", ["state-management", "caching-architecture"]],
-    ["browser-caching", ["performance-engineering", "caching-architecture"]],
-    ["distributed-caching", ["caching-architecture", "backend-distributed-systems"]],
-    ["web-components", ["micro-frontends", "design-systems"]],
-    ["visual-regression-testing", ["design-systems", "testing-architecture"]],
-    ["webassembly", ["rendering-architecture", "emerging-technologies"]],
-    ["architecture-decision-records", ["front-end-architecture", "architecture-leadership"]],
-    ["backward-compatibility", ["design-systems", "architecture-leadership"]],
-  ])("shares %s between its categories", (id, categoryIds) => {
-    expect(getConcept(id)?.categoryIds).toEqual(categoryIds);
+    ["api-gateway", "api-communication"],
+    ["backend-for-frontend", "api-communication"],
+    ["rate-limiting", "api-communication"],
+    ["browser-caching", "caching-architecture"],
+    ["cache-invalidation", "caching-architecture"],
+    ["distributed-caching", "caching-architecture"],
+    ["circuit-breaker", "resilience-reliability"],
+    ["retry-and-exponential-backoff", "resilience-reliability"],
+    ["webassembly", "rendering-architecture"],
+    ["web-components", "design-systems"],
+    ["visual-regression-testing", "testing-architecture"],
+    ["architecture-decision-records", "architecture-leadership"],
+    ["backward-compatibility", "architecture-leadership"],
+  ])("keeps %s, which suits several categories, in %s only", (id, categoryId) => {
+    expect(getConcept(id)?.categoryId).toBe(categoryId);
+    const listedIn = categories.filter((category) => category.conceptIds.includes(id));
+    expect(listedIn.map((category) => category.id)).toEqual([categoryId]);
   });
 
   it("marks only concepts with a learning module as available", () => {

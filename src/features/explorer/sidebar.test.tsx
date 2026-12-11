@@ -49,9 +49,9 @@ describe("Sidebar", () => {
     });
 
     expect(screen.getByRole("link", { name: /^GraphQL, Completed/ })).toBeInTheDocument();
-    expect(categoryButton(/^API Integration/)).toHaveTextContent("2/17");
-    // API Gateway is shared with the backend category, so it counts there too.
-    expect(categoryButton(/^Backend & Distributed/)).toHaveTextContent("1/26");
+    expect(categoryButton(/^API Integration/)).toHaveTextContent("2/15");
+    // API Gateway suits the backend category too, but it counts in one category only.
+    expect(categoryButton(/^Backend & Distributed/)).toHaveTextContent("0/22");
     expect(screen.getByText("2 of 291")).toBeInTheDocument();
   });
 

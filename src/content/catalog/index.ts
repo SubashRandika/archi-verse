@@ -14,12 +14,7 @@ import { buildDeploymentDevops } from "./categories/13-build-deployment-devops";
 import { backendDistributedSystems } from "./categories/14-backend-distributed-systems";
 import { architectureLeadership } from "./categories/15-architecture-leadership";
 import { emergingTechnologies } from "./categories/16-emerging-technologies";
-import {
-  type CategoryDefinition,
-  type CategoryIcon,
-  type ConceptDefinition,
-  isConceptRef,
-} from "./types";
+import type { CategoryDefinition, CategoryIcon } from "./types";
 
 export { CATEGORY_ICONS, type CategoryIcon } from "./types";
 
@@ -49,7 +44,7 @@ export interface Category {
   readonly description: string;
   readonly icon: CategoryIcon;
   readonly order: number;
-  /** Concept ids in roadmap order (a concept may appear in several categories). */
+  /** Concept ids in roadmap order. */
   readonly conceptIds: readonly string[];
 }
 
@@ -60,49 +55,36 @@ export interface Concept {
   readonly title: string;
   /** The summary lives in `./summaries`, outside the first-load JavaScript. */
   readonly keywords: readonly string[];
-  /** Categories the concept belongs to; the first is its primary category. */
-  readonly categoryIds: readonly string[];
+  /** The one category the concept belongs to. */
+  readonly categoryId: string;
   /** `available` when an interactive learning module exists, otherwise `planned`. */
   readonly availability: ConceptAvailability;
   readonly moduleId?: string;
 }
 
 function buildCatalog(definitions: readonly CategoryDefinition[]) {
-  const conceptDefinitions = new Map<string, ConceptDefinition>();
-  for (const category of definitions) {
-    for (const entry of category.concepts) {
-      if (isConceptRef(entry)) continue;
-      if (conceptDefinitions.has(entry.id)) {
-        throw new Error(`Concept "${entry.id}" is defined more than once; use ref() instead.`);
+  const conceptsById = new Map<string, Concept>();
+  const categories: Category[] = definitions.map(({ concepts, ...meta }) => {
+    for (const definition of concepts) {
+      const existing = conceptsById.get(definition.id);
+      if (existing) {
+        throw new Error(
+          `Concept "${definition.id}" is in both "${existing.categoryId}" and "${meta.id}"; keep it in one.`,
+        );
       }
-      conceptDefinitions.set(entry.id, entry);
+      conceptsById.set(definition.id, {
+        id: definition.id,
+        title: definition.title,
+        keywords: definition.keywords ?? [],
+        categoryId: meta.id,
+        availability: definition.moduleId ? "available" : "planned",
+        ...(definition.moduleId ? { moduleId: definition.moduleId } : {}),
+      });
     }
-  }
-
-  const membership = new Map<string, string[]>();
-  const categories: Category[] = definitions.map((category) => {
-    const conceptIds = category.concepts.map((entry) => {
-      const id = isConceptRef(entry) ? entry.ref : entry.id;
-      if (!conceptDefinitions.has(id)) {
-        throw new Error(`Category "${category.id}" references unknown concept "${id}".`);
-      }
-      membership.set(id, [...(membership.get(id) ?? []), category.id]);
-      return id;
-    });
-    const { concepts: _definitions, ...meta } = category;
-    return { ...meta, conceptIds };
+    return { ...meta, conceptIds: concepts.map((definition) => definition.id) };
   });
 
-  const concepts: Concept[] = [...conceptDefinitions.values()].map((definition) => ({
-    id: definition.id,
-    title: definition.title,
-    keywords: definition.keywords ?? [],
-    categoryIds: membership.get(definition.id) ?? [],
-    availability: definition.moduleId ? "available" : "planned",
-    ...(definition.moduleId ? { moduleId: definition.moduleId } : {}),
-  }));
-
-  return { categories, concepts };
+  return { categories, concepts: [...conceptsById.values()] };
 }
 
 const catalog = buildCatalog(categoryDefinitions);

@@ -73,12 +73,6 @@ export const apiCommunication: CategoryDefinition = {
       keywords: ["AbortController", "abort"],
     },
     {
-      id: "retry-and-exponential-backoff",
-      title: "Retry and Exponential Backoff",
-      moduleId: "retry-and-exponential-backoff",
-      keywords: ["retry and backoff", "jitter"],
-    },
-    {
       id: "rate-limiting",
       title: "Rate Limiting",
       moduleId: "rate-limiting",
@@ -100,11 +94,6 @@ export const apiCommunication: CategoryDefinition = {
       title: "Idempotency",
       moduleId: "idempotency",
       keywords: ["idempotency key", "idempotent"],
-    },
-    {
-      id: "circuit-breaker",
-      title: "Circuit Breaker",
-      moduleId: "circuit-breaker",
     },
   ],
 };

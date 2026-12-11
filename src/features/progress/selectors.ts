@@ -24,12 +24,12 @@ function summarize(records: ProgressRecords, conceptIds: readonly string[]): Pro
   return { completed, inProgress, total: conceptIds.length };
 }
 
-/** Progress of one category. A concept shared by several categories counts in each of them. */
+/** Progress of one category. */
 export function getCategoryProgress(records: ProgressRecords, category: Category): ProgressSummary {
   return summarize(records, category.conceptIds);
 }
 
-/** Progress across unique concepts (shared concepts count once). */
+/** Progress across all concepts. */
 export function getOverallProgress(
   records: ProgressRecords,
   concepts: readonly Concept[],

@@ -60,12 +60,9 @@ describe("filterCatalog", () => {
     expect(result.flatMap((match) => match.concepts)).toEqual(["access-tokens-and-refresh-tokens"]);
   });
 
-  it("shows a shared concept under each of its categories", () => {
+  it("shows a concept once, under its own category", () => {
     const result = titles({ ...NO_FILTER, query: "circuit breaker" });
-    expect(result.map((match) => match.category)).toEqual([
-      "api-communication",
-      "resilience-reliability",
-    ]);
+    expect(result.map((match) => match.category)).toEqual(["resilience-reliability"]);
   });
 
   it("keeps all concepts of a category whose title matches", () => {
@@ -86,16 +83,12 @@ describe("filterCatalog", () => {
   it("filters to concepts with a visualization", () => {
     const result = filterCatalog({ ...NO_FILTER, withVisualizationOnly: true }, records);
     const shown = result.flatMap((match) => match.concepts);
-    // Only concepts with a module, and every one of them, in each category that lists it.
+    // Only concepts with a module, and every one of them, once.
     expect(shown.every((concept) => concept.moduleId)).toBe(true);
     expect(new Set(shown.map((concept) => concept.moduleId))).toEqual(
       new Set(Object.keys(modules)),
     );
-    // A concept listed in two categories shows in both.
-    const backend = titles({ ...NO_FILTER, withVisualizationOnly: true }).find(
-      (match) => match.category === "backend-distributed-systems",
-    );
-    expect(backend?.concepts).toContain("api-gateway");
+    expect(shown).toHaveLength(Object.keys(modules).length);
   });
 
   it("returns nothing when nothing matches", () => {

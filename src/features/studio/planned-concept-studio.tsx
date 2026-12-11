@@ -26,7 +26,7 @@ function UnbuiltBlock() {
 export function PlannedConceptStudio({ summary }: { summary: string }) {
   const { concept } = useCurrentConcept();
   const firstModule = getConcept(DEFAULT_CONCEPT_ID);
-  const categoryTitles = concept.categoryIds.flatMap((id) => getCategory(id)?.title ?? []);
+  const category = getCategory(concept.categoryId);
 
   return (
     <main id="studio" tabIndex={-1} className="flex h-full min-w-0 flex-col outline-none">
@@ -39,14 +39,8 @@ export function PlannedConceptStudio({ summary }: { summary: string }) {
               <p className="text-reading text-paper">{summary}</p>
 
               <dl className="flex flex-col gap-1 text-caption">
-                <dt className="text-graphite">
-                  {categoryTitles.length > 1 ? "Part of these categories" : "Part of"}
-                </dt>
-                {categoryTitles.map((title) => (
-                  <dd key={title} className="text-paper/90">
-                    {title}
-                  </dd>
-                ))}
+                <dt className="text-graphite">Part of</dt>
+                <dd className="text-paper/90">{category?.title}</dd>
               </dl>
 
               <p className="border-l border-rule-strong pl-3 text-caption text-graphite">

@@ -23,20 +23,17 @@ describe("PlannedConceptStudio", () => {
     expect(screen.queryByRole("group", { name: "Learning mode" })).not.toBeInTheDocument();
   });
 
-  it("lists every category a shared concept belongs to", () => {
-    renderInStudio(<PlannedConceptStudio summary={getConceptSummary("circuit-breaker")!} />, {
-      conceptSlug: "circuit-breaker",
+  it("names the one category the concept belongs to", () => {
+    renderInStudio(<PlannedConceptStudio summary={getConceptSummary("cap-theorem")!} />, {
+      conceptSlug: "cap-theorem",
     });
-    const categoryList = screen.getByText("Part of these categories").closest("dl");
+    const categoryList = screen.getByText("Part of").closest("dl");
     expect(categoryList).not.toBeNull();
     expect(
       within(categoryList as HTMLElement)
         .getAllByRole("definition")
         .map((item) => item.textContent),
-    ).toEqual([
-      "API Integration & Communication Architecture",
-      "Resilience, Reliability & Fault Tolerance",
-    ]);
+    ).toEqual(["Backend & Distributed Systems Fundamentals"]);
   });
 
   it("marks the concept completed and back", async () => {

@@ -20,16 +20,16 @@ describe("progress selectors", () => {
     expect(api && getCategoryProgress(records, api)).toEqual({
       completed: 2,
       inProgress: 1,
-      total: 17,
+      total: 15,
     });
   });
 
-  it("counts a shared concept in every category it belongs to", () => {
+  it("counts a concept in its own category only", () => {
     const backend = getCategory("backend-distributed-systems");
-    expect(backend && getCategoryProgress(records, backend).completed).toBe(1);
+    expect(backend && getCategoryProgress(records, backend).completed).toBe(0);
   });
 
-  it("counts shared concepts once overall", () => {
+  it("adds up to the overall progress", () => {
     expect(getOverallProgress(records, concepts)).toEqual({
       completed: 2,
       inProgress: 1,
@@ -39,6 +39,6 @@ describe("progress selectors", () => {
       (sum, category) => sum + getCategoryProgress(records, category).completed,
       0,
     );
-    expect(perCategoryTotal).toBe(3);
+    expect(perCategoryTotal).toBe(2);
   });
 });

@@ -12,8 +12,8 @@ const RELATED_LIMIT = 6;
  * `summary` comes from the route as data (summaries are not in the client bundle).
  */
 export function PlannedConceptInspector({ summary }: { summary: string }) {
-  const { concept, activeCategoryId, setPreferredCategoryId } = useCurrentConcept();
-  const category = getCategory(activeCategoryId);
+  const { concept } = useCurrentConcept();
+  const category = getCategory(concept.categoryId);
   const related = category
     ? getCategoryConcepts(category)
         .filter((candidate) => candidate.id !== concept.id)
@@ -58,7 +58,6 @@ export function PlannedConceptInspector({ summary }: { summary: string }) {
                   <li key={item.id}>
                     <Link
                       href={`/learn/${item.id}`}
-                      onClick={() => setPreferredCategoryId(category.id)}
                       className="text-caption text-paper/90 underline decoration-rule-strong underline-offset-4 hover:text-paper hover:decoration-paper"
                     >
                       {item.title}

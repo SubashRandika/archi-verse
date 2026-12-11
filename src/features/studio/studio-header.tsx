@@ -14,8 +14,8 @@ import { useStudioSession } from "./studio-session";
 
 export function StudioHeader() {
   const shell = useShell();
-  const { concept, activeCategoryId } = useCurrentConcept();
-  const category = getCategory(activeCategoryId);
+  const { concept } = useCurrentConcept();
+  const category = getCategory(concept.categoryId);
   const hasModule = concept.availability === "available";
   const t = useStrings();
 
