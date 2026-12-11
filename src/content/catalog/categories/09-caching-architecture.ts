@@ -42,6 +42,7 @@ export const cachingArchitecture: CategoryDefinition = {
     {
       id: "in-memory-caching",
       title: "In-Memory Caching",
+      moduleId: "in-memory-caching",
       keywords: ["Redis", "Memcached"],
     },
     {
