@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { gracefulDegradationModule } from "./graceful-degradation/structure";
 import { errorBoundariesModule } from "./error-boundaries/structure";
 import { fallbackUiModule } from "./fallback-ui/structure";
 import { reverseProxyCachingModule } from "./reverse-proxy-caching/structure";
@@ -62,6 +63,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [gracefulDegradationModule.id]: gracefulDegradationModule,
   [errorBoundariesModule.id]: errorBoundariesModule,
   [fallbackUiModule.id]: fallbackUiModule,
   [reverseProxyCachingModule.id]: reverseProxyCachingModule,
