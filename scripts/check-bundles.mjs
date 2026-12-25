@@ -78,6 +78,7 @@ const PAGES = {
   "/learn/network-resilience (module)": "learn/network-resilience.html",
   "/learn/timeout-handling (module)": "learn/timeout-handling.html",
   "/learn/fallback-ui (module)": "learn/fallback-ui.html",
+  "/learn/error-boundaries (module)": "learn/error-boundaries.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

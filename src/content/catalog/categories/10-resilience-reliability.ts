@@ -23,6 +23,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "error-boundaries",
       title: "Error Boundaries",
+      moduleId: "error-boundaries",
+      keywords: ["componentDidCatch", "white screen", "crash"],
     },
     {
       id: "retry-and-exponential-backoff",

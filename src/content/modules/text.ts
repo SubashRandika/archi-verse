@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { errorBoundariesText } from "./error-boundaries/text";
 import { fallbackUiText } from "./fallback-ui/text";
 import { reverseProxyCachingText } from "./reverse-proxy-caching/text";
 import { applicationCacheText } from "./application-cache/text";
@@ -61,6 +62,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "error-boundaries": errorBoundariesText,
   "fallback-ui": fallbackUiText,
   "reverse-proxy-caching": reverseProxyCachingText,
   "application-cache": applicationCacheText,
