@@ -79,6 +79,7 @@ const PAGES = {
   "/learn/timeout-handling (module)": "learn/timeout-handling.html",
   "/learn/fallback-ui (module)": "learn/fallback-ui.html",
   "/learn/error-boundaries (module)": "learn/error-boundaries.html",
+  "/learn/graceful-degradation (module)": "learn/graceful-degradation.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

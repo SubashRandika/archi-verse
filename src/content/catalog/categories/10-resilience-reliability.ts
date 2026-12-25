@@ -15,6 +15,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "graceful-degradation",
       title: "Graceful Degradation",
+      moduleId: "graceful-degradation",
+      keywords: ["kill switch", "degraded mode", "load shedding"],
     },
     {
       id: "progressive-enhancement",

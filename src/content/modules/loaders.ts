@@ -9,6 +9,8 @@ import type { LearningModule } from "./types";
  */
 const loaders: Readonly<Record<string, () => Promise<LearningModule>>> = {
   "api-gateway": () => import("./api-gateway/structure").then((m) => m.apiGatewayModule),
+  "graceful-degradation": () =>
+    import("./graceful-degradation/structure").then((m) => m.gracefulDegradationModule),
   "error-boundaries": () =>
     import("./error-boundaries/structure").then((m) => m.errorBoundariesModule),
   "fallback-ui": () => import("./fallback-ui/structure").then((m) => m.fallbackUiModule),

@@ -179,3 +179,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [fallback-ui.text.md](docs/modules/fallback-ui.text.md)
 - [Error Boundaries module](docs/modules/error-boundaries.md) — objectives and scene notes;
   text in [error-boundaries.text.md](docs/modules/error-boundaries.text.md)
+- [Graceful Degradation module](docs/modules/graceful-degradation.md) — objectives and scene notes;
+  text in [graceful-degradation.text.md](docs/modules/graceful-degradation.text.md)
