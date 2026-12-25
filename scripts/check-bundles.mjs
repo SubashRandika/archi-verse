@@ -77,6 +77,7 @@ const PAGES = {
   "/learn/offline-first-architecture (module)": "learn/offline-first-architecture.html",
   "/learn/network-resilience (module)": "learn/network-resilience.html",
   "/learn/timeout-handling (module)": "learn/timeout-handling.html",
+  "/learn/fallback-ui (module)": "learn/fallback-ui.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

@@ -175,3 +175,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [network-resilience.text.md](docs/modules/network-resilience.text.md)
 - [Timeout Handling module](docs/modules/timeout-handling.md) — objectives and scene notes;
   text in [timeout-handling.text.md](docs/modules/timeout-handling.text.md)
+- [Fallback UI module](docs/modules/fallback-ui.md) — objectives and scene notes;
+  text in [fallback-ui.text.md](docs/modules/fallback-ui.text.md)

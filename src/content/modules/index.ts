@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { fallbackUiModule } from "./fallback-ui/structure";
 import { reverseProxyCachingModule } from "./reverse-proxy-caching/structure";
 import { applicationCacheModule } from "./application-cache/structure";
 import { inMemoryCachingModule } from "./in-memory-caching/structure";
@@ -60,6 +61,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [fallbackUiModule.id]: fallbackUiModule,
   [reverseProxyCachingModule.id]: reverseProxyCachingModule,
   [applicationCacheModule.id]: applicationCacheModule,
   [inMemoryCachingModule.id]: inMemoryCachingModule,
