@@ -21,6 +21,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "progressive-enhancement",
       title: "Progressive Enhancement",
+      moduleId: "progressive-enhancement",
+      keywords: ["feature detection", "polyfill", "without JavaScript"],
     },
     {
       id: "error-boundaries",
