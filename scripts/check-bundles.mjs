@@ -80,6 +80,7 @@ const PAGES = {
   "/learn/fallback-ui (module)": "learn/fallback-ui.html",
   "/learn/error-boundaries (module)": "learn/error-boundaries.html",
   "/learn/graceful-degradation (module)": "learn/graceful-degradation.html",
+  "/learn/progressive-enhancement (module)": "learn/progressive-enhancement.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { progressiveEnhancementText } from "./progressive-enhancement/text";
 import { gracefulDegradationText } from "./graceful-degradation/text";
 import { errorBoundariesText } from "./error-boundaries/text";
 import { fallbackUiText } from "./fallback-ui/text";
@@ -63,6 +64,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "progressive-enhancement": progressiveEnhancementText,
   "graceful-degradation": gracefulDegradationText,
   "error-boundaries": errorBoundariesText,
   "fallback-ui": fallbackUiText,
