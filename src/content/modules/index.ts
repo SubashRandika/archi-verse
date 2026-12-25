@@ -10,6 +10,7 @@ import { networkFirstStrategyModule } from "./network-first-strategy/structure";
 import { browserCachingModule } from "./browser-caching/structure";
 import { offlineFirstArchitectureModule } from "./offline-first-architecture/structure";
 import { networkResilienceModule } from "./network-resilience/structure";
+import { timeoutHandlingModule } from "./timeout-handling/structure";
 import { cdnCachingModule } from "./cdn-caching/structure";
 import { etagModule } from "./etag/structure";
 import { multiFactorAuthenticationModule } from "./multi-factor-authentication/structure";
@@ -70,6 +71,7 @@ export const modules: Readonly<Record<string, LearningModule>> = {
   [browserCachingModule.id]: browserCachingModule,
   [offlineFirstArchitectureModule.id]: offlineFirstArchitectureModule,
   [networkResilienceModule.id]: networkResilienceModule,
+  [timeoutHandlingModule.id]: timeoutHandlingModule,
   [cdnCachingModule.id]: cdnCachingModule,
   [etagModule.id]: etagModule,
   [multiFactorAuthenticationModule.id]: multiFactorAuthenticationModule,

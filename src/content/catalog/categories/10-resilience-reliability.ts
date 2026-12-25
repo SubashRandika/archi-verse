@@ -38,7 +38,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "timeout-handling",
       title: "Timeout Handling",
-      keywords: ["timeouts", "deadline"],
+      moduleId: "timeout-handling",
+      keywords: ["timeouts", "deadline", "504", "time budget"],
     },
     {
       id: "fallback-ui",
