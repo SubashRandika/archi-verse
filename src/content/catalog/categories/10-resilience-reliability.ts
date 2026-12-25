@@ -44,7 +44,15 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "fallback-ui",
       title: "Fallback UI",
-      keywords: ["skeleton", "empty state", "error state"],
+      moduleId: "fallback-ui",
+      keywords: [
+        "skeleton",
+        "empty state",
+        "error state",
+        "placeholder",
+        "spinner",
+        "loading state",
+      ],
     },
     {
       id: "offline-first-architecture",
