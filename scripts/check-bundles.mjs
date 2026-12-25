@@ -76,6 +76,7 @@ const PAGES = {
   "/learn/browser-caching (module)": "learn/browser-caching.html",
   "/learn/offline-first-architecture (module)": "learn/offline-first-architecture.html",
   "/learn/network-resilience (module)": "learn/network-resilience.html",
+  "/learn/timeout-handling (module)": "learn/timeout-handling.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

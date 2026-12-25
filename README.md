@@ -173,3 +173,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [offline-first-architecture.text.md](docs/modules/offline-first-architecture.text.md)
 - [Network Resilience module](docs/modules/network-resilience.md) — objectives and scene notes;
   text in [network-resilience.text.md](docs/modules/network-resilience.text.md)
+- [Timeout Handling module](docs/modules/timeout-handling.md) — objectives and scene notes;
+  text in [timeout-handling.text.md](docs/modules/timeout-handling.text.md)
