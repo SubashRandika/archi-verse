@@ -81,6 +81,7 @@ const PAGES = {
   "/learn/error-boundaries (module)": "learn/error-boundaries.html",
   "/learn/graceful-degradation (module)": "learn/graceful-degradation.html",
   "/learn/progressive-enhancement (module)": "learn/progressive-enhancement.html",
+  "/learn/fault-tolerance (module)": "learn/fault-tolerance.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

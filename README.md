@@ -183,3 +183,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [graceful-degradation.text.md](docs/modules/graceful-degradation.text.md)
 - [Progressive Enhancement module](docs/modules/progressive-enhancement.md) — objectives and scene
   notes; text in [progressive-enhancement.text.md](docs/modules/progressive-enhancement.text.md)
+- [Fault Tolerance module](docs/modules/fault-tolerance.md) — objectives and scene notes; text in
+  [fault-tolerance.text.md](docs/modules/fault-tolerance.text.md)

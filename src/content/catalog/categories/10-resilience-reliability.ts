@@ -11,6 +11,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "fault-tolerance",
       title: "Fault Tolerance",
+      moduleId: "fault-tolerance",
+      keywords: ["bulkhead", "single point of failure", "chaos engineering"],
     },
     {
       id: "graceful-degradation",
