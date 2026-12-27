@@ -96,7 +96,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "disaster-recovery",
       title: "Disaster Recovery",
-      keywords: ["RTO", "RPO", "backups"],
+      moduleId: "disaster-recovery",
+      keywords: ["RTO", "RPO", "backups", "restore", "failover site", "3-2-1", "ransomware"],
     },
     {
       id: "observability",
