@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const emergingTechnologies: CategoryDefinition = {
   id: "emerging-technologies",
   title: "Advanced & Emerging Technologies",
+  shortTitle: "Emerging tech",
   description:
     "Newer rendering models, platform capabilities and application patterns that are changing how front-ends are built.",
   icon: "emerging",

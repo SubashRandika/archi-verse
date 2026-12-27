@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test, seesBriefly } from "./support";
+import { gotoReady, moduleTest as test, openScenario, seesBriefly } from "./support";
 
 /**
  * The Idempotency module end to end, in the built app. Every step and scenario step is also
@@ -65,8 +65,7 @@ test.describe("Idempotency module", () => {
 
   test("recovers from a crash halfway without a second charge", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^Crash halfway/ }).click();
+    await openScenario(page, "Crash halfway");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: The crash");
     await expect(sceneLabels(page)).toContainText("crashed", { timeout: 20_000 });
 

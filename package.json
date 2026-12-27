@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "npm run build && playwright test",
+    "build:cn": "cn build --full --css src/app/globals.css --out src/lib/cn-tables.ts",
     "check:bundles": "node scripts/check-bundles.mjs",
     "new:module": "node scripts/new-module.mjs",
     "docs:module-text": "node scripts/export-module-text.mjs",

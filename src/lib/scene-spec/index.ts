@@ -48,13 +48,13 @@ export interface SceneComponent {
   /** Scenery: no label, not selectable, not listed (e.g. network hops). */
   readonly decorative?: boolean;
   /**
-   * Where the name sits relative to the shape on screen (default "above"). Use "right" or
-   * "below" when a wire or another label would cross it.
+   * Preferred side of the shape for its name (default "above"), e.g. away from a wire. The
+   * scene moves a name by itself when it would touch another label or the canvas controls.
    */
   readonly labelPlacement?: LabelPlacement;
 }
 
-export type LabelPlacement = "above" | "right" | "below";
+export type LabelPlacement = "above" | "right" | "below" | "left";
 
 export interface SceneConnection {
   readonly id: string;

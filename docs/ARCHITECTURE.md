@@ -4,7 +4,7 @@ Archiverse is a **static, client-heavy** Next.js application. There is no backen
 content ships with the build, and learner progress lives in the browser (`localStorage`).
 
 Decisions are recorded as ADRs in [`docs/adr/`](./adr/). The approved product plan is in
-[`docs/phase-0-plan.md`](./phase-0-plan.md); the visual design system is ADR-0007.
+[`docs/phase-0-plan.md`](./phase-0-plan.md); the visual design system is ADR-0012.
 
 ## Layers
 
@@ -47,9 +47,9 @@ Status: ✅ exists · ⏳ planned.
 | `src/features/shell/`       | Responsive frame, resizable/collapsible panels, `useShell()`       | ✅ 2    |
 | `src/features/explorer/`    | Category/concept navigation, search, progress indicators           | ✅ 2–3  |
 | `src/features/studio/`      | Studio composition, session store, 3D stage, outline, shortcuts    | ✅ 2–4  |
-| `src/features/inspector/`   | Explanation panel: step view, part view, explanation blocks        | ✅ 2, 5 |
+| `src/features/inspector/`   | Explanation panel: step, live watch list, parts, what next         | ✅ 2, 5 |
 | `src/features/locale/`      | Studio interface strings (English, Sinhala), `useStrings()`        | ✅ 5    |
-| `src/features/playback/`    | Playback dock (title block), driving the session store             | ✅ 2–4  |
+| `src/features/playback/`    | Playback dock and lesson map, driving the session store            | ✅ 2–4  |
 | `src/features/progress/`    | Persisted progress store, selectors, completion, hydration         | ✅ 3    |
 | `src/features/preferences/` | Persisted preferences: level, language, speed, layouts, last       | ✅ 3, 5 |
 | `src/engine/scene/`         | Canvas, isometric camera rig + framing, labels, stats, WebGL       | ✅ 4    |
@@ -116,7 +116,7 @@ API Gateway page is ~57 KB gzipped HTML). ESLint forbids importing module text f
 
 - **Levels:** Beginner explains each step as if to a five-year-old ("In simple words" plus a
   "Like in real life" example); Advanced gives the technical detail plus a worked example. Both
-  share a "Watch in the scene" line.
+  share the "Watch in the scene" text, shown as a list that follows the animation.
 - **Languages** (`lib/locale.ts`): English (default) and Sinhala. Sinhala uses a friendly spoken
   style and keeps technical terms in English. The learner's choice is a persisted preference.
   Studio interface strings are in `features/locale/strings.ts`; the sidebar and catalog stay
@@ -150,15 +150,16 @@ and links the catalog concept. The scaffold passes typecheck, `modules.test.ts` 
 
 ## State tiers
 
-| Tier      | Lives in                                       | Examples                                      |
-| --------- | ---------------------------------------------- | --------------------------------------------- |
-| Persisted | Zustand + `persist` (versioned, Zod-validated) | progress, explanation level, playback speed   |
-| Session   | Zustand store per studio (`session-store.ts`)  | step, playing, step complete, mode, selection |
-| URL       | search params                                  | `?step=5&scenario=timeout` (shareable)        |
-| Per-frame | three.js objects mutated via refs / GSAP       | packet positions, glow intensity              |
+| Tier      | Lives in                                       | Examples                                     |
+| --------- | ---------------------------------------------- | -------------------------------------------- |
+| Persisted | Zustand + `persist` (versioned, Zod-validated) | progress, explanation level, playback speed  |
+| Session   | Zustand store per studio (`session-store.ts`)  | step, playing, badges shown, mode, selection |
+| URL       | search params                                  | `?step=5&scenario=timeout` (shareable)       |
+| Per-frame | three.js objects mutated via refs / GSAP       | packet positions, glow intensity             |
 
 Per-frame values never go through React state. The playhead within a step reaches the dock
-through a tiny progress channel (subscribe + direct DOM write), not the store.
+through a tiny progress channel (subscribe + direct DOM write), not the store. How many badges
+have appeared (`badgesShown`) does go through the store: it changes a few times per step.
 
 ## Rendering
 
@@ -170,7 +171,8 @@ through a tiny progress channel (subscribe + direct DOM write), not the store.
   plays, the camera moves or a highlight eases. Paused, the scene renders zero frames. Hidden
   tabs pause playback. See ADR-0008 and docs/CONVENTIONS.md → 3D scenes.
 - **Fallbacks:** no WebGL, or a lost WebGL context, shows a static isometric drawing generated
-  from the module's layout (`engine/static/isometric-drawing.tsx`, loaded only then) with the
+  from the module's layout (`engine/static/isometric-drawing.tsx`, a small lazy chunk that also
+  draws the part pictures in the explanation panel) with the
   same steps, explanations and controls. Reduced motion makes packets jump between
   stations and the camera cut instead of fly.
 - `cacheComponents` is disabled because it is incompatible with static export (ADR-0001), so

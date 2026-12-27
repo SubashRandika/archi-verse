@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 /*
  * The interactive 3D studio, in a real browser (software WebGL in CI). These tests check
@@ -33,12 +33,6 @@ async function setSpeed(page: Page, speed: string) {
   await page.getByRole("menuitemradio", { name: speed }).click();
 }
 
-async function bottomCentreOf(locator: Locator) {
-  const box = await locator.boundingBox();
-  if (!box) throw new Error("Element has no box.");
-  return { x: box.x + box.width / 2, y: box.y + box.height };
-}
-
 test.describe("3D studio", () => {
   test("renders the scene with its labels and stays idle until something changes", async ({
     page,
@@ -51,6 +45,24 @@ test.describe("3D studio", () => {
     await expect(stage(page).getByText("API gateway", { exact: true })).toBeVisible();
     expect(Number(await stage(page).getAttribute("data-draw-calls"))).toBeLessThan(80);
     await expectIdle(page);
+  });
+
+  test("the watch list follows the badges in the scene", async ({ page }) => {
+    await page.goto("/learn/fault-tolerance");
+    await expect(stage(page).locator("canvas")).toBeVisible();
+    const watch = page.getByRole("region", { name: "Watch in the scene" });
+    const moment = (text: string) => watch.getByRole("listitem").filter({ hasText: text });
+    await expect(watch.locator("[data-when=next]")).toHaveCount(4);
+
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    // The third moment's badge is red in the scene and in the text.
+    await expect(moment("total: NaN ✗")).toHaveAttribute("data-when", "now", { timeout: 30_000 });
+    await page.getByRole("button", { name: "Pause", exact: true }).click();
+    await expect(stage(page)).toContainText("total: NaN ✗");
+    await expect(moment("price: 30,00")).toHaveAttribute("data-when", "past");
+    await expect(moment("total: 60 ✓")).toHaveAttribute("data-when", "next");
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect(watch.locator("[data-when=past]")).toHaveCount(4, { timeout: 30_000 });
   });
 
   test("plays a step to its end, then stops rendering", async ({ page }) => {
@@ -106,10 +118,9 @@ test.describe("3D studio", () => {
     await openStudio(page);
     const inspector = page.getByRole("complementary", { name: "Explanation" });
 
-    // The label sits above the top back corner of the gateway; with the whole system in frame
-    // (step 1), its body spans about 20 to 95 px below the label. Click the middle.
-    const label = await bottomCentreOf(stage(page).getByText("API gateway", { exact: true }));
-    await page.mouse.click(label.x, label.y + 55);
+    // In step 1 the label sits left of the gateway, clear of the wires.
+    const label = (await stage(page).getByText("API gateway", { exact: true }).boundingBox())!;
+    await page.mouse.click(label.x + label.width + 35, label.y + label.height / 2);
 
     await expect(inspector.getByRole("heading", { level: 2, name: "API Gateway" })).toBeVisible();
     await expect(inspector.getByRole("button", { name: "Back to step 1" })).toBeVisible();

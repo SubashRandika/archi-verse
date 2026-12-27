@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { COMPONENT_KINDS } from "@/lib/scene-spec";
 
 /*
  * Text contrast of the colour tokens in both themes (WCAG 2.x AA, 4.5:1 for normal text).
@@ -39,13 +40,36 @@ const THEMES = {
   // Light overrides only some tokens; the rest come from the dark block.
   light: { ...tokens(":root"), ...tokens(':root[data-theme="light"]') },
 };
+/** The tokens an enamel surface sets for everything inside it (the same in both themes). */
+const ENAMEL = tokens("\n.enamel");
 
 const PAIRS = [
-  ["--paper", "--hull"],
-  ["--paper", "--hull-raised"],
-  ["--paper", "--ink"],
-  ["--graphite", "--hull"],
-  ["--graphite", "--hull-raised"],
+  ...["--hull", "--hull-raised", "--hull-hover", "--well", "--ink"].flatMap(
+    (background) =>
+      [
+        ["--paper", background],
+        ["--graphite", background],
+      ] as const,
+  ),
+  ...[
+    "--flow-request",
+    "--flow-response",
+    "--flow-warning",
+    "--flow-error",
+    "--flow-selection",
+  ].map((text) => [text, "--hull"] as const),
+  ["--on-key", "--key"],
+  ...["--enamel", "--enamel-hover", "--enamel-well"].flatMap(
+    (background) =>
+      [
+        ["--enamel-paper", background],
+        ["--enamel-graphite", background],
+      ] as const,
+  ),
+  ["--flow-warning", "--well"],
+  ["--flow-error", "--well"],
+  ["--on-badge-warning", "--badge-warning"],
+  ["--on-badge-error", "--badge-error"],
 ] as const;
 
 describe("colour tokens", () => {
@@ -66,4 +90,31 @@ describe("colour tokens", () => {
       });
     }
   }
+
+  for (const [theme, values] of Object.entries(THEMES)) {
+    it(`keeps part colours visible as underlines in ${theme} (≥ 3:1)`, () => {
+      for (const kind of COMPONENT_KINDS) {
+        expect(contrast(values[`--kind-${kind}`]!, values["--hull"]!), kind).toBeGreaterThanOrEqual(
+          3,
+        );
+      }
+    });
+  }
+
+  it("keeps meaning and part colours readable on enamel", () => {
+    for (const background of ["--enamel", "--enamel-well"]) {
+      for (const flow of ["request", "response", "warning", "error", "selection"]) {
+        expect(
+          contrast(ENAMEL[`--flow-${flow}`]!, THEMES.dark[background]!),
+          `${flow} on ${background}`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+      for (const kind of COMPONENT_KINDS) {
+        expect(
+          contrast(ENAMEL[`--kind-${kind}`]!, THEMES.dark[background]!),
+          `${kind} on ${background}`,
+        ).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
 });

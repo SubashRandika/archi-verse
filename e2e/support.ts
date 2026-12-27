@@ -31,6 +31,11 @@ export async function seesBriefly(labels: Locator, text: string, timeout = 30_00
     .toContain(text);
 }
 
+/** Starts a scenario from its branch on the lesson map (or its button in the narrow form). */
+export async function openScenario(page: Page, title: string) {
+  await page.getByRole("button", { name: new RegExp(`^Scenario, ${title}`) }).click();
+}
+
 /** Playback speed for module specs: steps play in real time, so 2× halves the waiting. */
 export const MODULE_SPEED = 2;
 

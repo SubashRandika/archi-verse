@@ -123,12 +123,9 @@ test.describe("Themes", () => {
     await visitAll();
     const scenarios = modules["retry-and-exponential-backoff"]!.scenarios;
     for (let index = 0; index < scenarios.length; index += 1) {
-      await page.getByRole("button", { name: /^Scenario, / }).click();
-      await page
-        .getByRole("menuitemradio")
-        .nth(index + 1)
-        .click();
-      await expect(timeline(page).getByRole("button")).toHaveCount(scenarios[index]!.steps.length);
+      const scenario = page.getByRole("button", { name: /^Scenario, / }).nth(index);
+      await scenario.click();
+      await expect(scenario).toHaveAttribute("aria-current", "true");
       await visitAll();
     }
     expect(errors).toEqual([]);

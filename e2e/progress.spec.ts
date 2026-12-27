@@ -13,11 +13,12 @@ test.describe("local progress", () => {
 
     await expect(completedToggle(page)).toHaveAttribute("aria-pressed", "true");
     await expect(nav(page).getByText("1 of 291")).toBeVisible();
-    await expect(nav(page).getByRole("button", { name: /^API Integration/ })).toContainText("1/15");
+    await expect(nav(page).getByRole("button", { name: /^APIs/ })).toContainText("1 of 15 done");
     // It suits the backend category too, but it counts in one category only.
-    await expect(nav(page).getByRole("button", { name: /^Backend & Distributed/ })).toContainText(
-      "0/22",
-    );
+    await nav(page)
+      .getByRole("button", { name: /^Coming later/ })
+      .click();
+    await expect(nav(page).getByRole("button", { name: /^Backend/ })).toContainText("22 planned");
 
     await page.reload();
     await expect(completedToggle(page)).toHaveAttribute("aria-pressed", "true");

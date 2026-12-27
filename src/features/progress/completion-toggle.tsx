@@ -1,6 +1,6 @@
 "use client";
 
-import { Circle, CircleCheck } from "lucide-react";
+import { Check } from "lucide-react";
 import { Toggle } from "@/components/ui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useStrings } from "@/features/locale/use-strings";
@@ -9,7 +9,7 @@ import { useProgressStore } from "./progress-store";
 
 interface CompletionToggleProps {
   conceptId: string;
-  /** Icon-only presentation for narrow headers (the accessible name stays "Completed"). */
+  /** Shows only the icon in a narrow studio (the accessible name stays "Completed"). */
   compact?: boolean;
 }
 
@@ -28,24 +28,29 @@ export function CompletionToggle({ conceptId, compact = false }: CompletionToggl
       <TooltipTrigger
         render={
           <Toggle
-            variant="outline"
-            size="sm"
             pressed={completed}
             onPressedChange={(pressed) =>
               pressed ? markCompleted(conceptId) : markNotStarted(conceptId)
             }
             aria-label={compact ? t.completed : undefined}
             className={cn(
-              "h-7 gap-1.5 border-rule-strong px-2.5 text-caption text-graphite hover:text-paper",
-              "aria-pressed:border-flow-response/50 aria-pressed:bg-flow-response/10 aria-pressed:text-flow-response",
-              compact && "w-7 px-0",
+              "h-10 gap-2 px-3 text-caption font-semibold aria-pressed:bg-transparent aria-pressed:hover:bg-muted",
+              compact && "px-2.5 @[44rem]:px-3",
             )}
           />
         }
       >
         {/* Reads like a checkbox: empty circle when off, check when on. */}
-        {completed ? <CircleCheck aria-hidden="true" /> : <Circle aria-hidden="true" />}
-        {!compact && t.completed}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "grid size-5 shrink-0 place-items-center rounded-full border-2",
+            completed ? "border-key bg-key text-on-key" : "border-graphite",
+          )}
+        >
+          {completed && <Check className="size-3 stroke-[4]" />}
+        </span>
+        <span className={compact ? "hidden @[44rem]:inline" : undefined}>{t.completed}</span>
       </TooltipTrigger>
       <TooltipContent side="bottom">
         {completed ? t.markNotStarted : t.markCompleted}

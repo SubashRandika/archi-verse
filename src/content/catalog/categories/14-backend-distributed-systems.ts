@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const backendDistributedSystems: CategoryDefinition = {
   id: "backend-distributed-systems",
   title: "Backend & Distributed Systems Fundamentals",
+  shortTitle: "Backend",
   description:
     "How backend systems are structured and scaled across many machines, and the consistency trade-offs that distribution brings.",
   icon: "backend",

@@ -38,6 +38,8 @@ export interface ConceptDefinition {
 export interface CategoryDefinition {
   id: string;
   title: string;
+  /** A word or two for the navigation, where the full title does not fit on one line. */
+  shortTitle: string;
   description: string;
   icon: CategoryIcon;
   /** Position in the roadmap (1-based). */

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test } from "./support";
+import { gotoReady, moduleTest as test, openScenario } from "./support";
 
 /**
  * The Backend for Frontend module end to end, in the built app. Every step and scenario step is
@@ -49,8 +49,7 @@ test.describe("Backend for Frontend module", () => {
 
   test("plays a scenario and returns to the step it branches from", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^One service is slow/ }).click();
+    await openScenario(page, "One service is slow");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: Recommendations slows down");
 
     await timeline(page)

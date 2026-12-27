@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const testingArchitecture: CategoryDefinition = {
   id: "testing-architecture",
   title: "Testing Architecture & Quality Engineering",
+  shortTitle: "Testing",
   description:
     "Strategies, tools and practices for gaining confidence that software works, and for keeping test suites fast and trustworthy.",
   icon: "testing",

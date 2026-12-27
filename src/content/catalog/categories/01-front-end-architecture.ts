@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const frontEndArchitecture: CategoryDefinition = {
   id: "front-end-architecture",
   title: "Front-End Architecture & Application Design",
+  shortTitle: "Front-end",
   description:
     "How a front-end codebase is structured: the layers, boundaries and principles that keep a large application easy to change as it grows.",
   icon: "front-end",

@@ -87,6 +87,8 @@ export interface SceneChannels {
 export interface StepSpan {
   readonly start: number;
   readonly end: number;
+  /** When each badge of the step's `status` beats appears, in beat order. */
+  readonly badgeTimes: readonly number[];
 }
 
 export interface CompiledTimeline {
@@ -233,6 +235,7 @@ export function compileTimeline(
     }
     time += STEP_LEAD_IN;
     let last = time;
+    const badgeTimes: number[] = [];
 
     step.scene.beats.forEach((beat, beatIndex) => {
       switch (beat.type) {
@@ -298,6 +301,7 @@ export function compileTimeline(
             }
           }
           setStatus(channel, beat.status, time);
+          if (beat.status?.badge) badgeTimes.push(time);
           break;
         }
         case "link":
@@ -310,7 +314,7 @@ export function compileTimeline(
     });
 
     time = Math.max(time, last) + STEP_HOLD;
-    spans.push({ start, end: time });
+    spans.push({ start, end: time, badgeTimes });
   });
 
   // Make sure the timeline is as long as the last hold, even if it ends with a wait.

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test, seesBriefly } from "./support";
+import { gotoReady, moduleTest as test, openScenario, seesBriefly } from "./support";
 
 /**
  * The Rate Limiting module end to end, in the built app. Every step and scenario step is also
@@ -76,8 +76,7 @@ test.describe("Rate Limiting module", () => {
 
   test("retries in a loop, then waits as told", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^The client ignores 429/ }).click();
+    await openScenario(page, "The client ignores 429");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: Retrying straight away");
     await expect(sceneLabels(page)).toContainText("loaded after 429 × 6", { timeout: 30_000 });
     await expect(sceneLabels(page)).toContainText("wasted checks × 6");
@@ -98,8 +97,7 @@ test.describe("Rate Limiting module", () => {
 
   test("lets twice the limit through when each copy counts alone", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^Each copy counts alone/ }).click();
+    await openScenario(page, "Each copy counts alone");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: Twice the limit");
     await expect(sceneLabels(page)).toContainText("from the bot × 10", { timeout: 20_000 });
     await explanation(page)

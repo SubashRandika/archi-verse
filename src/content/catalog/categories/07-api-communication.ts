@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const apiCommunication: CategoryDefinition = {
   id: "api-communication",
   title: "API Integration & Communication Architecture",
+  shortTitle: "APIs",
   description:
     "How clients and servers talk: the protocols, API styles and gateways involved, and the patterns that keep communication reliable.",
   icon: "api",

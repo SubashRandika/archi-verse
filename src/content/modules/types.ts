@@ -139,7 +139,7 @@ export interface GlossaryTerm {
 
 export interface ScenarioCopy {
   readonly title: string;
-  /** One line shown in the scenario menu. */
+  /** One line shown when pointing at the scenario on the lesson map. */
   readonly summary: string;
 }
 

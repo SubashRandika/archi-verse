@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const stateManagement: CategoryDefinition = {
   id: "state-management",
   title: "State Management & Data Flow",
+  shortTitle: "State",
   description:
     "Where application state lives, how it flows through the interface, and how it stays consistent with the server.",
   icon: "state",

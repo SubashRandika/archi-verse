@@ -1,5 +1,6 @@
 import { act, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { categories, getCategoryConcepts } from "@/content/catalog";
 import { useProgressStore } from "@/features/progress/progress-store";
 import { renderInStudio } from "@/test/render";
 import { Sidebar } from "./sidebar";
@@ -9,30 +10,51 @@ const categoryButton = (name: RegExp) => within(nav()).getByRole("button", { nam
 const search = () => screen.getByRole("searchbox", { name: /search/i });
 
 describe("Sidebar", () => {
-  it("lists all 16 categories with their concept counts", () => {
+  it("lists the topics with lessons first and folds the others under Coming later", async () => {
+    const user = userEvent.setup();
     renderInStudio(<Sidebar />);
-    const toggles = within(nav())
-      .getAllByRole("button")
-      .filter(
-        (button) => button.hasAttribute("aria-expanded") && !button.hasAttribute("aria-haspopup"),
-      );
-    expect(toggles).toHaveLength(16);
-    expect(categoryButton(/^Security Architecture/)).toHaveTextContent("0/18");
+    const toggles = () =>
+      within(nav())
+        .getAllByRole("button")
+        .filter(
+          (button) => button.hasAttribute("aria-expanded") && !button.hasAttribute("aria-haspopup"),
+        );
+    const ready = categories.filter((category) =>
+      getCategoryConcepts(category).some((concept) => concept.availability === "available"),
+    );
+    expect(toggles().map((button) => button.textContent)).toEqual([
+      ...ready.map((category) => expect.stringContaining(category.title)),
+      expect.stringMatching(/^Coming later/),
+    ]);
+    expect(categoryButton(/^Security/)).toHaveTextContent("18 ready");
+
+    await user.click(categoryButton(/^Coming later/));
+    expect(toggles()).toHaveLength(16 + 1);
+    expect(categoryButton(/^State/)).toHaveTextContent("15 planned");
     expect(screen.getByText("0 of 291")).toBeInTheDocument();
   });
 
   it("expands the current concept's category and links every concept", () => {
     renderInStudio(<Sidebar />, { conceptSlug: "etag" });
-    expect(categoryButton(/^Caching Architecture/)).toHaveAttribute("aria-expanded", "true");
+    expect(categoryButton(/^Caching/)).toHaveAttribute("aria-expanded", "true");
     const current = screen.getByRole("link", { name: /^ETag/ });
     expect(current).toHaveAttribute("href", "/learn/etag");
     expect(current).toHaveAttribute("aria-current", "page");
   });
 
+  it("opens Coming later for a planned concept in a topic without lessons", () => {
+    renderInStudio(<Sidebar />, { conceptSlug: "cap-theorem" });
+    expect(categoryButton(/^Coming later/)).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: /^CAP Theorem/ })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
   it("toggles a category open and closed", async () => {
     const user = userEvent.setup();
     renderInStudio(<Sidebar />);
-    const caching = categoryButton(/^Caching Architecture/);
+    const caching = categoryButton(/^Caching/);
 
     await user.click(caching);
     expect(caching).toHaveAttribute("aria-expanded", "true");
@@ -41,7 +63,8 @@ describe("Sidebar", () => {
     expect(caching).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("reflects saved progress in rows, category counts and the total", () => {
+  it("reflects saved progress in rows, category counts and the total", async () => {
+    const user = userEvent.setup();
     renderInStudio(<Sidebar />);
     act(() => {
       useProgressStore.getState().markCompleted("api-gateway");
@@ -49,9 +72,10 @@ describe("Sidebar", () => {
     });
 
     expect(screen.getByRole("link", { name: /^GraphQL, Completed/ })).toBeInTheDocument();
-    expect(categoryButton(/^API Integration/)).toHaveTextContent("2/15");
+    expect(categoryButton(/^APIs/)).toHaveTextContent("2 of 15 done");
     // API Gateway suits the backend category too, but it counts in one category only.
-    expect(categoryButton(/^Backend & Distributed/)).toHaveTextContent("0/22");
+    await user.click(categoryButton(/^Coming later/));
+    expect(categoryButton(/^Backend/)).toHaveTextContent("22 planned");
     expect(screen.getByText("2 of 291")).toBeInTheDocument();
   });
 
@@ -63,9 +87,8 @@ describe("Sidebar", () => {
 
     expect(screen.getByRole("link", { name: /^Apache Kafka/ })).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("1 concept");
-    expect(
-      screen.queryByRole("button", { name: /^Security Architecture/ }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Security/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Coming later/ })).not.toBeInTheDocument();
   });
 
   it("explains what to do when nothing matches, and clears the filters", async () => {
@@ -77,7 +100,7 @@ describe("Sidebar", () => {
 
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
     expect(search()).toHaveValue("");
-    expect(categoryButton(/^Security Architecture/)).toBeInTheDocument();
+    expect(categoryButton(/^Security/)).toBeInTheDocument();
   });
 
   it("filters by status", async () => {

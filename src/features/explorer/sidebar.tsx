@@ -1,11 +1,8 @@
 "use client";
 
 import {
+  Check,
   ChevronRight,
-  Circle,
-  CircleCheck,
-  CircleDashed,
-  CircleDot,
   Ellipsis,
   ListFilter,
   PanelLeftClose,
@@ -20,7 +17,14 @@ import { lazyMenu } from "@/components/lazy-menu";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { type Category, type Concept, categories, concepts } from "@/content/catalog";
+import {
+  type Category,
+  type Concept,
+  categories,
+  concepts,
+  getCategory,
+  getCategoryConcepts,
+} from "@/content/catalog";
 import { BrandMark, BrandWordmark } from "@/features/shell/brand";
 import { useShell } from "@/features/shell/shell-context";
 import { type ProgressRecords, useProgressStore } from "@/features/progress/progress-store";
@@ -33,7 +37,13 @@ import {
 import { useCurrentConcept } from "@/features/studio/current-concept";
 import { cn } from "@/lib/utils";
 import { CategoryIcon } from "./category-icon";
-import { type ExplorerFilter, filterCatalog, isFiltering, NO_FILTER } from "./filter";
+import {
+  type CategoryMatch,
+  type ExplorerFilter,
+  filterCatalog,
+  isFiltering,
+  NO_FILTER,
+} from "./filter";
 import { loadConceptSummaries, useConceptSummaries } from "./concept-summaries";
 
 const loadMenus = () => import("./sidebar-menus");
@@ -43,8 +53,23 @@ const ResetProgressDialog = lazy(() =>
   loadMenus().then((menus) => ({ default: menus.ResetProgressDialog })),
 );
 
+const isAvailable = (concept: Concept) => concept.availability === "available";
+const hasLessons = (category: Category) => getCategoryConcepts(category).some(isAvailable);
+/** Topics that can be learned now lead; the rest of the roadmap follows, folded away. */
+const READY_CATEGORIES = categories.filter(hasLessons);
+const LATER_CATEGORIES = categories.filter((category) => !hasLessons(category));
+/** The "Coming later" group's key among the expanded categories. */
+const LATER = "coming-later";
+
+/** What must be open for a category's concepts to show. */
+function keysToReveal(categoryId: string): string[] {
+  const category = getCategory(categoryId);
+  return category && !hasLessons(category) ? [LATER, categoryId] : [categoryId];
+}
+
 /**
- * Learning navigation: the concept catalog with saved progress, search and filters.
+ * Learning navigation: every topic is a line and its concepts are the stations, with saved
+ * progress, search and filters.
  * Collapses to an icon rail on desktop and is rendered inside a drawer on smaller screens.
  */
 export function Sidebar() {
@@ -52,14 +77,19 @@ export function Sidebar() {
   const activeCategoryId = useCurrentConcept().concept.categoryId;
   const showRail = shell.layout === "desktop" && shell.sidebarCollapsed;
 
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set([activeCategoryId]));
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(
+    () => new Set(keysToReveal(activeCategoryId)),
+  );
   const [focusSearchOnOpen, setFocusSearchOnOpen] = useState(false);
+
+  const reveal = (categoryId: string) =>
+    setExpanded((current) => new Set([...current, ...keysToReveal(categoryId)]));
 
   // Opening a concept from elsewhere (inspector links, "/") reveals its category.
   const [revealedCategoryId, setRevealedCategoryId] = useState(activeCategoryId);
   if (revealedCategoryId !== activeCategoryId) {
     setRevealedCategoryId(activeCategoryId);
-    setExpanded((current) => new Set(current).add(activeCategoryId));
+    reveal(activeCategoryId);
   }
 
   const toggleCategory = (id: string) =>
@@ -89,7 +119,7 @@ export function Sidebar() {
       <SidebarRail
         activeCategoryId={activeCategoryId}
         onOpenCategory={(id) => {
-          setExpanded((current) => new Set(current).add(id));
+          reveal(id);
           shell.openSidebar();
         }}
       />
@@ -115,8 +145,8 @@ function SidebarRail({
 }) {
   const shell = useShell();
   return (
-    <nav aria-label="Learning navigation" className="flex h-full flex-col items-center bg-hull">
-      <div className="flex h-14 w-full shrink-0 items-center justify-center border-b border-rule">
+    <nav aria-label="Learning navigation" className="enamel flex h-full flex-col items-center">
+      <div className="flex h-16 w-full shrink-0 items-center justify-center">
         <IconButton
           label="Expand navigation"
           icon={<PanelLeftOpen />}
@@ -125,22 +155,21 @@ function SidebarRail({
         />
       </div>
       <ScrollArea className="min-h-0 w-full flex-1">
-        <ul className="flex flex-col items-center gap-1 py-3">
-          {categories.map((category) => (
-            <li key={category.id} className="relative">
-              {category.id === activeCategoryId && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1.5 -left-2.5 h-5 w-0.5 rounded-full bg-paper"
-                />
-              )}
+        <ul className="flex flex-col items-center gap-1 pb-3">
+          {[...READY_CATEGORIES, ...LATER_CATEGORIES].map((category) => (
+            <li
+              key={category.id}
+              className={cn(category === LATER_CATEGORIES[0] && "mt-2 border-t border-rule pt-2")}
+            >
               <IconButton
                 label={category.title}
                 icon={<CategoryIcon icon={category.icon} />}
                 tooltipSide="right"
                 className={cn(
-                  "text-graphite hover:text-paper",
-                  category.id === activeCategoryId && "text-paper",
+                  "[&_svg]:size-5!",
+                  category.id === activeCategoryId
+                    ? "bg-key text-on-key hover:bg-key hover:text-on-key"
+                    : !hasLessons(category) && "text-graphite",
                 )}
                 onClick={() => onOpenCategory(category.id)}
               />
@@ -195,31 +224,43 @@ function SidebarPanel({
     [matches],
   );
   const overall = useMemo(() => getOverallProgress(records, concepts), [records]);
+  const laterId = useId();
+  const later = matches.filter(({ category }) => !hasLessons(category));
+  const categoryItem = ({ category, concepts: categoryConcepts }: CategoryMatch) => (
+    <CategoryItem
+      key={category.id}
+      category={category}
+      concepts={categoryConcepts}
+      records={records}
+      expanded={filtering || expanded.has(category.id)}
+      onToggle={() => onToggleCategory(category.id)}
+    />
+  );
 
   return (
     <nav
       ref={navRef}
       aria-label="Learning navigation"
-      className="flex h-full min-w-0 flex-col bg-hull"
+      className="enamel flex h-full min-w-0 flex-col"
     >
-      <div className="flex h-14 shrink-0 items-center gap-2.5 border-b border-rule pr-2 pl-4">
+      <div className="flex h-16 shrink-0 items-center gap-2.5 pr-2 pl-4">
         <BrandMark />
         <BrandWordmark />
         {shell.layout === "desktop" && (
           <IconButton
             label="Collapse navigation"
             icon={<PanelLeftClose />}
-            className="ml-auto text-graphite hover:text-paper"
+            className="ml-auto"
             onClick={shell.toggleSidebar}
           />
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5 px-3 pt-3 pb-2">
+      <div className="flex shrink-0 items-center gap-1.5 px-3 pb-2">
         <div className="relative min-w-0 flex-1">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-graphite"
+            className="pointer-events-none absolute top-1/2 left-3 size-4.5 -translate-y-1/2 text-graphite"
           />
           <Input
             ref={searchRef}
@@ -239,7 +280,7 @@ function SidebarPanel({
             placeholder="Search concepts"
             aria-label="Search categories and concepts"
             aria-keyshortcuts="/"
-            className="h-9 bg-hull-raised pr-8 pl-8 text-ui placeholder:text-graphite"
+            className="h-10 border-transparent bg-well! pr-9 pl-9.5 text-ui! placeholder:text-graphite"
           />
           {filter.query ? (
             <IconButton
@@ -252,7 +293,7 @@ function SidebarPanel({
           ) : (
             <kbd
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-sm border border-rule-strong px-1.5 font-mono text-label leading-4 text-graphite"
+              className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-sm border border-rule-strong px-1.5 text-label font-semibold text-graphite"
             >
               /
             </kbd>
@@ -283,17 +324,38 @@ function SidebarPanel({
             the filters.
           </p>
         ) : (
-          <ul className="flex flex-col gap-px px-2 pb-4">
-            {matches.map(({ category, concepts: categoryConcepts }) => (
-              <CategoryItem
-                key={category.id}
-                category={category}
-                concepts={categoryConcepts}
-                records={records}
-                expanded={filtering || expanded.has(category.id)}
-                onToggle={() => onToggleCategory(category.id)}
-              />
-            ))}
+          <ul className="flex flex-col gap-0.5 px-3 pt-1 pb-4">
+            {matches.filter(({ category }) => hasLessons(category)).map(categoryItem)}
+            {filtering ? (
+              later.map(categoryItem)
+            ) : (
+              <li className="mt-2">
+                <button
+                  type="button"
+                  aria-expanded={expanded.has(LATER)}
+                  aria-controls={expanded.has(LATER) ? laterId : undefined}
+                  onClick={() => onToggleCategory(LATER)}
+                  className="flex min-h-11 w-full items-center gap-3 rounded-md px-2.5 text-left text-ui hover:bg-hull-hover"
+                >
+                  <ChevronRight
+                    aria-hidden="true"
+                    className={cn(
+                      "size-4.5 shrink-0 transition-transform duration-150",
+                      expanded.has(LATER) && "rotate-90",
+                    )}
+                  />
+                  <span className="flex-1">Coming later</span>
+                  <span className="text-label text-graphite tabular-nums">
+                    {later.length} topics
+                  </span>
+                </button>
+                {expanded.has(LATER) && (
+                  <ul id={laterId} className="flex flex-col gap-0.5">
+                    {later.map(categoryItem)}
+                  </ul>
+                )}
+              </li>
+            )}
           </ul>
         )}
       </ScrollArea>
@@ -329,12 +391,7 @@ function FilterMenu({
               )}
             </span>
           }
-          variant="outline"
-          size="icon"
-          className={cn(
-            "size-9 bg-hull-raised text-graphite hover:text-paper",
-            active && "text-paper",
-          )}
+          className={cn("bg-well! text-graphite hover:text-paper", active && "text-paper")}
         />
       }
     />
@@ -357,12 +414,14 @@ function CategoryItem({
   onToggle,
 }: CategoryItemProps) {
   const listId = useId();
-  const activeCategoryId = useCurrentConcept().concept.categoryId;
-  const isActive = category.id === activeCategoryId;
-  const completed = category.conceptIds.filter(
-    (id) => getConceptStatus(records, id) === "completed",
+  const all = getCategoryConcepts(category);
+  const completed = all.filter(({ id }) => getConceptStatus(records, id) === "completed").length;
+  // Out of what can be learned now, plus planned concepts the learner has marked anyway.
+  const ready = all.filter(
+    (concept) => isAvailable(concept) || getConceptStatus(records, concept.id) === "completed",
   ).length;
-  const total = category.conceptIds.length;
+  // The line runs through the lessons first, then on to the planned stations.
+  const stations = [...items.filter(isAvailable), ...items.filter((item) => !isAvailable(item))];
 
   return (
     <li>
@@ -371,38 +430,31 @@ function CategoryItem({
         aria-expanded={expanded}
         aria-controls={expanded ? listId : undefined}
         onClick={onToggle}
-        className={cn(
-          "group flex w-full items-start gap-2.5 rounded-md px-2 py-2 text-left transition-colors hover:bg-hull-hover",
-          isActive ? "text-paper" : "text-paper/85",
-        )}
+        className="flex min-h-11 w-full items-center gap-3 rounded-md px-2.5 text-left transition-colors hover:bg-hull-hover"
       >
-        <ChevronRight
-          aria-hidden="true"
-          className={cn(
-            "mt-0.5 size-4 shrink-0 text-graphite transition-transform duration-150",
-            expanded && "rotate-90",
-          )}
-        />
-        <CategoryIcon icon={category.icon} className="mt-0.5 size-4 shrink-0 text-graphite" />
-        <span className="min-w-0 flex-1">
-          <span className="block text-ui leading-5 font-medium">{category.title}</span>
-          <span className="mt-1.5 flex items-center gap-2">
-            <ProgressBar value={completed} max={total} className="flex-1" />
-            <span className="text-label text-graphite tabular-nums">
-              {completed}/{total}
-              <span className="sr-only"> concepts completed</span>
-            </span>
-          </span>
+        <CategoryIcon icon={category.icon} className="size-4.5 shrink-0" />
+        <span className="min-w-0 flex-1 text-[1.0625rem] leading-tight font-bold">
+          {category.shortTitle}
+          <span className="sr-only">{`, ${category.title}, `}</span>
+        </span>
+        <span className="text-label text-graphite tabular-nums">
+          {completed > 0
+            ? `${completed} of ${ready} done`
+            : ready > 0
+              ? `${ready} ready`
+              : `${all.length} planned`}
         </span>
       </button>
 
       {expanded && (
-        <ul id={listId} className="mt-0.5 mb-1.5 ml-5.5 border-l border-rule">
-          {items.map((concept) => (
+        <ul id={listId} className="mt-0.5 mb-3 ml-2">
+          {stations.map((concept, index) => (
             <ConceptRow
               key={concept.id}
               concept={concept}
               status={getConceptStatus(records, concept.id)}
+              first={index === 0}
+              next={stations[index + 1]?.availability}
             />
           ))}
         </ul>
@@ -417,34 +469,67 @@ const STATUS_LABEL: Record<ConceptStatus, string> = {
   "not-started": "Not started",
 };
 
-function StatusIcon({ status, available }: { status: ConceptStatus; available: boolean }) {
-  const Icon =
-    status === "completed"
-      ? CircleCheck
-      : status === "in-progress"
-        ? CircleDot
-        : available
-          ? Circle
-          : CircleDashed;
+/** The stretch of line above or below a station: solid to a lesson, dotted to a planned one. */
+function Rail({ half, to }: { half: "top" | "bottom"; to: Concept["availability"] }) {
   return (
-    <Icon
+    <span
       aria-hidden="true"
       className={cn(
-        "size-3.5 shrink-0",
-        status === "completed" ? "text-flow-response" : "text-graphite",
+        "absolute left-2 h-1/2 w-1",
+        half === "top" ? "top-0" : "bottom-0",
+        to === "available"
+          ? "bg-key"
+          : "bg-[repeating-linear-gradient(var(--graphite)_0_4px,transparent_4px_9px)]",
       )}
     />
   );
 }
 
-function ConceptRow({ concept, status }: { concept: Concept; status: ConceptStatus }) {
+function Station({
+  status,
+  available,
+  current,
+}: {
+  status: ConceptStatus;
+  available: boolean;
+  current: boolean;
+}) {
+  const completed = status === "completed";
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "absolute top-1/2 left-2.5 grid -translate-1/2 place-items-center rounded-full",
+        current ? "size-5.5 border-[5px]" : "size-3.5 border-[3px]",
+        available || completed || current ? "border-key" : "border-2 border-graphite",
+        completed && !current ? "bg-key text-on-key" : "bg-hull text-key",
+      )}
+    >
+      {completed && <Check className={cn("size-2.5", current ? "stroke-[5]" : "stroke-[6]")} />}
+      {status === "in-progress" && !current && <span className="size-1 rounded-full bg-key" />}
+    </span>
+  );
+}
+
+function ConceptRow({
+  concept,
+  status,
+  first,
+  next,
+}: {
+  concept: Concept;
+  status: ConceptStatus;
+  first: boolean;
+  /** Availability of the station after this one; undefined at the end of the line. */
+  next: Concept["availability"] | undefined;
+}) {
   const shell = useShell();
   const { concept: current } = useCurrentConcept();
   const isCurrent = concept.id === current.id;
-  const available = concept.availability === "available";
+  const available = isAvailable(concept);
 
   return (
-    <li className="-ml-px">
+    <li>
       <HoverCard>
         <HoverCardTrigger
           delay={500}
@@ -453,23 +538,33 @@ function ConceptRow({ concept, status }: { concept: Concept; status: ConceptStat
               href={`/learn/${concept.id}`}
               aria-current={isCurrent ? "page" : undefined}
               onClick={() => shell.dismissSidebarDrawer()}
-              className={cn(
-                "flex items-center gap-2 border-l py-1.5 pr-2 pl-4 text-caption transition-colors hover:bg-hull-hover hover:text-paper",
-                isCurrent
-                  ? "border-paper bg-hull-hover font-medium text-paper"
-                  : "border-transparent text-paper/75",
-              )}
+              className="group relative flex rounded-md pl-6"
             />
           }
         >
-          <StatusIcon status={status} available={available} />
-          <span className="min-w-0 flex-1 truncate">{concept.title}</span>
+          {!first && <Rail half="top" to={concept.availability} />}
+          {next && <Rail half="bottom" to={next} />}
+          <Station status={status} available={available} current={isCurrent} />
+          <span
+            className={cn(
+              "flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-md px-2.5 py-1.5 text-ui leading-tight transition-colors",
+              isCurrent ? "bg-key font-bold text-on-key" : "group-hover:bg-hull-hover",
+              !available && !isCurrent && "text-graphite",
+            )}
+          >
+            <span className="min-w-0 flex-1">{concept.title}</span>
+            {!available && (
+              <span aria-hidden="true" className="text-xs">
+                Planned
+              </span>
+            )}
+          </span>
           <span className="sr-only">
             {`, ${STATUS_LABEL[status]}${available ? "" : ", visualization planned"}`}
           </span>
         </HoverCardTrigger>
-        <HoverCardContent side="right" align="start" sideOffset={8} className="w-72 p-3">
-          <p className="text-caption font-medium text-paper">{concept.title}</p>
+        <HoverCardContent side="right" align="start" sideOffset={8} className="w-72 p-3.5">
+          <p className="text-ui font-bold text-paper">{concept.title}</p>
           <ConceptSummary conceptId={concept.id} />
           <p className="mt-2 text-label text-graphite">
             {STATUS_LABEL[status]}
@@ -490,7 +585,7 @@ function ConceptSummary({ conceptId }: { conceptId: string }) {
   if (!summaries) {
     return <span aria-hidden="true" className="mt-2 block h-8 rounded-sm bg-hull-hover/70" />;
   }
-  return <p className="mt-1 text-caption text-paper/80">{summaries[conceptId]}</p>;
+  return <p className="mt-1 text-caption text-paper">{summaries[conceptId]}</p>;
 }
 
 function ProgressFooter({ overall }: { overall: ProgressSummary }) {
@@ -500,12 +595,12 @@ function ProgressFooter({ overall }: { overall: ProgressSummary }) {
   const [confirmRequested, setConfirmRequested] = useState(false);
 
   return (
-    <div className="shrink-0 border-t border-rule py-2 pr-2 pl-4">
+    <div className="shrink-0 border-t border-rule py-2 pr-2 pl-5.5">
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2 text-caption">
             <span className="text-graphite">Concepts completed</span>
-            <span className="font-medium text-paper tabular-nums">
+            <span className="font-bold text-paper tabular-nums">
               {overall.completed} of {overall.total}
             </span>
           </div>
@@ -555,8 +650,8 @@ function ProgressBar({
 }) {
   const percent = max > 0 ? Math.round((value / max) * 100) : 0;
   return (
-    <span aria-hidden="true" className={cn("block h-0.5 rounded-full bg-rule", className)}>
-      <span className="block h-full rounded-full bg-paper/80" style={{ width: `${percent}%` }} />
+    <span aria-hidden="true" className={cn("block h-1 rounded-full bg-rule", className)}>
+      <span className="block h-full rounded-full bg-key" style={{ width: `${percent}%` }} />
     </span>
   );
 }

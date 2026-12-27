@@ -18,30 +18,17 @@ function GridPattern({ id, w, h, stroke }: { id: string; w: number; h: number; s
   );
 }
 
-/** Registration mark in one corner of the plate (marks the drawable area). */
-function CornerMark({ className }: { className: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 14 14"
-      className={`pointer-events-none absolute size-3.5 text-rule-strong ${className}`}
-    >
-      <path d="M0.5 14V0.5H14" fill="none" stroke="currentColor" />
-    </svg>
-  );
-}
-
 /**
- * The "drafting plate": the ink surface the learning scene is drawn on. Renders the
- * isometric grid (seen when the 3D scene is unavailable; the 3D scene draws its own), a soft
- * vignette and corner registration marks around the children (scene, overlays, dock).
+ * The surface the learning scene is drawn on. Renders the isometric grid (seen when the 3D
+ * scene is unavailable; the 3D scene draws its own) behind the children (scene, overlays).
+ * Nothing is drawn over the scene: a vignette there would dull the badges near the edges.
  *
  * It is also a CSS container (`@container`) so overlays can adapt to the plate's own width,
  * which depends on panel sizes rather than the viewport.
  */
 export function DraftingPlate({ children }: { children: ReactNode }) {
   return (
-    <div className="@container relative min-h-0 flex-1 overflow-hidden bg-ink">
+    <div className="@container relative min-h-52 flex-1 overflow-hidden bg-ink">
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full">
         <defs>
           <GridPattern id="plate-grid-minor" w={MINOR_W} h={MINOR_H} stroke="var(--rule)" />
@@ -52,22 +39,6 @@ export function DraftingPlate({ children }: { children: ReactNode }) {
       </svg>
 
       {children}
-
-      {/* Drawn over the scene (and under positioned overlays such as the dock): the vignette
-          keeps the centre of the plate brightest, the corner marks frame the drawing. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 75% 70% at 50% 45%, transparent 40%, color-mix(in oklab, var(--hull) 70%, transparent) 100%)",
-        }}
-      />
-
-      <CornerMark className="top-3 left-3" />
-      <CornerMark className="top-3 right-3 rotate-90" />
-      <CornerMark className="right-3 bottom-3 rotate-180" />
-      <CornerMark className="bottom-3 left-3 -rotate-90" />
     </div>
   );
 }

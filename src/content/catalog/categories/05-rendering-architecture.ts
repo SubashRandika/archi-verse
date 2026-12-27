@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const renderingArchitecture: CategoryDefinition = {
   id: "rendering-architecture",
   title: "Rendering Architecture & Browser Internals",
+  shortTitle: "Rendering",
   description:
     "How browsers turn code into pixels, how JavaScript work is scheduled, and the rendering strategies frameworks build on top.",
   icon: "rendering",

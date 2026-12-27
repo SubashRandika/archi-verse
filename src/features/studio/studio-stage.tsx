@@ -69,7 +69,7 @@ function StaticStage({ reason }: { reason: "unsupported" | "lost" }) {
 
   return (
     <>
-      <div className="absolute inset-x-0 top-0 bottom-36 flex items-center justify-center p-8 @3xl:bottom-24">
+      <div className="absolute inset-x-0 top-28 bottom-14 flex items-center justify-center px-6 @xl:top-18">
         <Suspense fallback={null}>
           <IsometricDrawing
             layout={learningModule.layout}
@@ -85,7 +85,7 @@ function StaticStage({ reason }: { reason: "unsupported" | "lost" }) {
       </div>
       <p
         role="note"
-        className="absolute top-3 left-1/2 z-20 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 rounded-sm border border-rule-strong bg-hull-raised/95 px-3 py-1.5 text-center text-caption text-graphite"
+        className="absolute bottom-3 left-1/2 z-20 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 rounded-md bg-hull px-3 py-1.5 text-center text-caption text-graphite"
       >
         {reason === "lost" ? t.webglLost : t.noWebgl}
       </p>

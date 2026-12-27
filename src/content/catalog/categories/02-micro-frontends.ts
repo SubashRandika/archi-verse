@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const microFrontends: CategoryDefinition = {
   id: "micro-frontends",
   title: "Micro-Frontends Architecture",
+  shortTitle: "Micro-frontends",
   description:
     "Splitting a front-end across independent teams and deployments, and the integration, sharing and isolation problems that come with it.",
   icon: "micro-frontends",

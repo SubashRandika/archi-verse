@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test, seesBriefly } from "./support";
+import { gotoReady, moduleTest as test, openScenario, seesBriefly } from "./support";
 
 /**
  * The Request Deduplication module end to end, in the built app. Every step and scenario step is
@@ -79,8 +79,7 @@ test.describe("Request Deduplication module", () => {
 
   test("shares the failure and the retry, then fixes a too-broad key", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^The shared request fails/ }).click();
+    await openScenario(page, "The shared request fails");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: One failure, three errors");
     await expect(sceneLabels(page)).toContainText("503", { timeout: 20_000 });
 

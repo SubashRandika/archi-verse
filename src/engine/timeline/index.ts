@@ -13,4 +13,5 @@ export {
   stepLabel,
   type StepSpan,
 } from "./compile";
+export { labelStates, type LabelState } from "./label-states";
 export { TimelineController, type TimelineEvents } from "./controller";

@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const componentArchitecture: CategoryDefinition = {
   id: "component-architecture",
   title: "Component Architecture & Design Patterns",
+  shortTitle: "Components",
   description:
     "Patterns for structuring components, and the classic design patterns that show up in everyday front-end code.",
   icon: "components",

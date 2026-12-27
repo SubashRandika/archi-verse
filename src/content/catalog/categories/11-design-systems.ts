@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const designSystems: CategoryDefinition = {
   id: "design-systems",
   title: "Design Systems & UI Platform Architecture",
+  shortTitle: "Design systems",
   description:
     "The shared foundations, components, tooling and governance that let many teams build consistent, accessible interfaces.",
   icon: "design-systems",

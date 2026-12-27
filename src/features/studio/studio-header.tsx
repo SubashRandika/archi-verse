@@ -2,8 +2,9 @@
 
 import { BookOpenText, Menu, PanelRightClose, PanelRightOpen } from "lucide-react";
 import { IconButton } from "@/components/icon-button";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Segmented } from "@/components/segmented";
 import { getCategory } from "@/content/catalog";
+import { CategoryIcon } from "@/features/explorer/category-icon";
 import { CompletionToggle } from "@/features/progress/completion-toggle";
 import { useStrings } from "@/features/locale/use-strings";
 import { ThemeMenu } from "@/features/preferences/theme-menu";
@@ -12,6 +13,11 @@ import { useCurrentConcept } from "./current-concept";
 import type { StudioMode } from "./session-store";
 import { useStudioSession } from "./studio-session";
 
+/**
+ * Floats over the canvas: the concept's name on an enamel sign, and the studio's tools. Side
+ * by side when the canvas is wide enough, otherwise the tools go below the sign
+ * (`SIGN_ROW_WIDTH` in step-view.ts follows the same width).
+ */
 export function StudioHeader() {
   const shell = useShell();
   const { concept } = useCurrentConcept();
@@ -20,44 +26,65 @@ export function StudioHeader() {
   const t = useStrings();
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-rule bg-hull px-2 sm:px-3">
-      {shell.layout !== "desktop" && (
-        <IconButton
-          label={t.openNavigation}
-          icon={<Menu />}
-          className="text-graphite hover:text-paper"
-          onClick={shell.openSidebar}
-        />
-      )}
-
-      <div className="min-w-0 flex-1 px-1">
-        {category && <p className="truncate text-label text-graphite">{category.title}</p>}
-        <h1 className="truncate text-[0.9375rem] leading-5 font-semibold text-paper">
-          {concept.title}
-        </h1>
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col items-start gap-2 p-3 @xl:flex-row @xl:justify-between @xl:gap-3 @[44rem]:p-4">
+      <div className="flex max-w-full min-w-0 items-center gap-2 *:pointer-events-auto">
+        {shell.layout !== "desktop" && (
+          <IconButton
+            label={t.openNavigation}
+            icon={<Menu />}
+            className="shrink-0 bg-hull text-paper"
+            onClick={shell.openSidebar}
+          />
+        )}
+        <div
+          data-canvas-control=""
+          className="enamel flex min-h-10 min-w-0 items-center gap-3 rounded-lg px-3.5 py-2"
+        >
+          {category && (
+            <CategoryIcon
+              icon={category.icon}
+              className="hidden size-6.5 shrink-0 @[44rem]:block"
+            />
+          )}
+          <div className="min-w-0">
+            <h1 className="line-clamp-2 text-[1.125rem] leading-[1.2] font-bold text-balance @[44rem]:text-[1.25rem]">
+              {concept.title}
+            </h1>
+            {category && (
+              <p className="hidden truncate text-label text-graphite @[44rem]:block [@media(max-height:480px)]:hidden">
+                {category.title}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
 
-      {hasModule && <ModeToggle />}
+      <div
+        data-canvas-control=""
+        className="pointer-events-auto flex shrink-0 items-center gap-0.5 self-end rounded-lg bg-ink/80 @xl:self-auto"
+      >
+        {hasModule && <ModeToggle />}
 
-      <CompletionToggle conceptId={concept.id} compact={shell.layout === "mobile"} />
+        <CompletionToggle conceptId={concept.id} compact />
 
-      <ThemeMenu />
+        <ThemeMenu />
 
-      {shell.layout === "mobile" ? (
-        <IconButton
-          label={t.openExplanation}
-          icon={<BookOpenText />}
-          className="text-graphite hover:text-paper"
-          onClick={shell.toggleInspector}
-        />
-      ) : (
-        <IconButton
-          label={shell.inspectorCollapsed ? t.showInspector : t.hideInspector}
-          icon={shell.inspectorCollapsed ? <PanelRightOpen /> : <PanelRightClose />}
-          className="text-graphite hover:text-paper"
-          onClick={shell.toggleInspector}
-        />
-      )}
+        {shell.layout === "mobile" ? (
+          <IconButton
+            label={t.openExplanation}
+            icon={<BookOpenText />}
+            className="text-graphite hover:text-paper"
+            onClick={shell.toggleInspector}
+          />
+        ) : (
+          <IconButton
+            label={shell.inspectorCollapsed ? t.showInspector : t.hideInspector}
+            icon={shell.inspectorCollapsed ? <PanelRightOpen /> : <PanelRightClose />}
+            className="text-graphite hover:text-paper"
+            onClick={shell.toggleInspector}
+          />
+        )}
+      </div>
     </header>
   );
 }
@@ -68,23 +95,14 @@ function ModeToggle() {
   const setMode = useStudioSession((session) => session.setMode);
   const t = useStrings();
   return (
-    <ToggleGroup
-      aria-label={t.learningMode}
-      variant="outline"
-      size="sm"
-      spacing={0}
-      value={[mode]}
-      onValueChange={(value) => {
-        const next = value[0] as StudioMode | undefined;
-        if (next) setMode(next);
-      }}
-    >
-      <ToggleGroupItem value="guided" className="px-2.5 text-caption">
-        {t.guided}
-      </ToggleGroupItem>
-      <ToggleGroupItem value="explore" className="px-2.5 text-caption">
-        {t.explore}
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <Segmented<StudioMode>
+      label={t.learningMode}
+      value={mode}
+      options={[
+        { value: "guided", label: t.guided },
+        { value: "explore", label: t.explore },
+      ]}
+      onChange={setMode}
+    />
   );
 }

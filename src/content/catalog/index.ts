@@ -41,6 +41,8 @@ export const categoryDefinitions: readonly CategoryDefinition[] = [
 export interface Category {
   readonly id: string;
   readonly title: string;
+  /** A word or two for the navigation. */
+  readonly shortTitle: string;
   readonly description: string;
   readonly icon: CategoryIcon;
   readonly order: number;

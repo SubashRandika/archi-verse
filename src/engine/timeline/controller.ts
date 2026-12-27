@@ -57,6 +57,13 @@ export class TimelineController {
     return Math.min(Math.max(fraction, 0), 1);
   }
 
+  /** How many of the current step's badges have appeared so far. */
+  get badgesShown() {
+    const time = this.compiled.timeline.time() + EPSILON;
+    const times = this.compiled.steps[this.index]?.badgeTimes ?? [];
+    return times.filter((at) => at <= time).length;
+  }
+
   /** Stops playback and shows the start of a step. */
   seek(stepIndex: number) {
     this.stop();
