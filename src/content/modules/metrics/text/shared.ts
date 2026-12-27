@@ -1,0 +1,243 @@
+import type { MessageCode, StepLinks } from "../../types";
+
+/**
+ * Language-free parts of the Metrics module text: each step's terms and message, the code of
+ * every message, and code used in worked examples. SERVER ONLY (see ../../text.ts).
+ * Source: docs/modules/metrics.md (approved 2026-12-28).
+ *
+ * The shop and its values are illustrative. What's marked "tried out" was run with Node 22
+ * (.playwright-mcp/mt-tryout). Example lines stay under about 38 characters.
+ */
+
+const http = (...lines: string[]): MessageCode => ({ language: "http", lines });
+const text = (...lines: string[]): MessageCode => ({ language: "text", lines });
+
+export const messages: Readonly<Record<string, MessageCode>> = {
+  // Kai and the shop
+  order: http("POST /orders HTTP/1.1", "", '{ "kind": "photo", "pictures": 20 }'),
+  orders: http("POST /orders HTTP/1.1"),
+  poster: http("POST /orders HTTP/1.1", "", '{ "kind": "poster", "pictures": 1 }'),
+  "order-42": http("GET /orders/42 HTTP/1.1"),
+  pictures: http("HTTP/1.1 200 OK", "", '{ "order": 42, "status": "printed" }'),
+  "poster-ready": http("HTTP/1.1 200 OK", "", '{ "kind": "poster",', '  "status": "printed" }'),
+  failed: http("HTTP/1.1 500 Internal Server Error"),
+  // The store's visits
+  visit: http("GET /metrics HTTP/1.1"),
+  numbers: text("orders_total 50000", "orders_waiting 3"),
+  silent: text('up{server="2"} 0'),
+  // Counters and gauges
+  sum: text("50000 + 50000 = 100000"),
+  "count-500": text("orders_total 500"),
+  "count-80": text("orders_total 80"),
+  "grew-200": text("500 - 300 = 200"),
+  "minus-420": text("80 - 500 = -420"),
+  "grew-80": text("80 < 500, so it restarted", "0 + 80 = 80"),
+  "line-3": text("orders_waiting 3"),
+  "line-0": text("orders_waiting 0"),
+  "line-longest": text("orders_waiting 0", "orders_waiting_longest 40"),
+  // Times
+  average: text("average: 0.14 s"),
+  boxes: text(
+    'order_seconds_bucket{le="0.1"}',
+    'order_seconds_bucket{le="0.5"}',
+    'order_seconds_bucket{le="2.5"}',
+  ),
+  "finished-values": text('order_seconds{quantile="0.95"}'),
+  middle: text("(0.08 + 1.9) / 2 = 0.99"),
+  "both-boxes": text("server 1 + server 2,", "box by box"),
+  // Labels
+  "one-number": text("orders_failed_total 3"),
+  "by-kind": text(
+    'orders_total{kind="photo",',
+    '  result="ok"}',
+    'orders_total{kind="poster",',
+    '  result="failed"}',
+    "…",
+  ),
+  "per-customer": text('orders_total{customer="1"} 1', 'orders_total{customer="2"} 1', "…"),
+  nothing: text("no data"),
+  // Mia's desk
+  charts: text("chart 1 of 97", "chart 2 of 97", "…"),
+  "four-signals": text("how many, how long,", "how many fail, how full"),
+  "half-failed": text("orders 2, failed 1"),
+  "alarm-half": text("1 of 2 orders failed"),
+  "fifth-failed": text("orders 100, failed 20"),
+  "alarm-fifth": text("over 5% for 5 minutes:", "20% fail"),
+};
+
+export const exampleCode = {
+  // <examples>
+  howMany: [
+    "const orders = [",
+    '  { by: "Kai", ok: true },',
+    '  { by: "Ana", ok: true },',
+    '  { by: "Ben", ok: false },',
+    "];",
+    "const count = { all: 0, failed: 0 };",
+    "orders.forEach((order) => {",
+    "  count.all++;",
+    "  if (!order.ok) count.failed++;",
+    "});",
+    "",
+    "count; // { all: 3, failed: 1 }",
+    "// whose order failed? It can't say",
+  ],
+  onlyFuller: [
+    "const seen = [300, 500, 80, 180];",
+    "const growth = (a, b) =>",
+    "  b < a ? b : b - a;",
+    "",
+    "seen.at(-1) - seen[0]; // -120",
+    "seen.slice(1).reduce((sum, now, i) =>",
+    "  sum + growth(seen[i], now), 0);",
+    "// 380 = 200 + 80 + 100",
+  ],
+  upAndDown: [
+    "const line = [3, 40, 9, 0, 0, 2, 40];",
+    "// a visit at every fourth value",
+    "const seen = line.filter(",
+    "  (_, i) => i % 4 === 0);",
+    "",
+    "Math.max(...seen); // 3",
+    "Math.max(...line); // 40",
+  ],
+  howLong: [
+    "const times =",
+    "  [40, 60, 90, 300, 2100];",
+    "const edges = [100, 500, 2500];",
+    "const boxes = edges.map((edge) =>",
+    "  times.filter((t) => t <= edge)",
+    "    .length);",
+    "",
+    "boxes;                   // [3, 4, 5]",
+    "boxes[1] / times.length; // 0.8",
+    "// 80% took at most half a second",
+    "times.reduce((a, b) => a + b) / 5;",
+    "// 518, the average. Nobody took that",
+  ],
+  eachKind: [
+    "const jars = {};",
+    "const count = (kind, result) => {",
+    "  const jar = `${kind}, ${result}`;",
+    "  jars[jar] = (jars[jar] ?? 0) + 1;",
+    "};",
+    'count("photo", "ok");',
+    'count("photo", "ok");',
+    'count("poster", "failed");',
+    "",
+    'jars["poster, failed"]; // 1',
+    "Object.keys(jars).length; // 2",
+    '// "photo, failed" is missing, not 0',
+  ],
+  comesAndCounts: [
+    "const visits = [",
+    "  { errors: 0 }, { errors: 0 },",
+    "  null ];",
+    "",
+    "const wrong = visits.map(",
+    "  (v) => v?.errors ?? 0);",
+    "wrong; // [0, 0, 0], so all is well?",
+    "",
+    "const right = visits.map(",
+    '  (v) => v ? v.errors : "silent");',
+    'right; // [0, 0, "silent"]',
+  ],
+  whichOnes: [
+    "const orders = [ // in 2 seconds",
+    "  { ms: 90, ok: true },",
+    "  { ms: 110, ok: true },",
+    "  { ms: 100, ok: true },",
+    "  { ms: 4, ok: false },",
+    "];",
+    "const good = orders.filter(",
+    "  (order) => order.ok);",
+    "",
+    "orders.length / 2; // rate: 2",
+    "1 - good.length / 4; // errors: 0.25",
+    "good.map((o) => o.ms).sort(",
+    "  (a, b) => a - b)[1]; // 100 ms",
+  ],
+  whenToRing: [
+    "// the share that fails, each minute",
+    "const share =",
+    "  [0, 0.5, 0, 0, 0.2, 0.2, 0.2];",
+    "const ringsAt = (minutes) => {",
+    "  let bad = 0;",
+    "  return share.findIndex((s) => {",
+    "    bad = s > 0.05 ? bad + 1 : 0;",
+    "    return bad === minutes;",
+    "  });",
+    "};",
+    "",
+    "ringsAt(1); // 1, for a hiccup",
+    "ringsAt(3); // 6, for the real thing",
+  ],
+  theMiddle: [
+    "const one = { slow: 90, all: 9000 };",
+    "const two = { slow: 300, all: 1000 };",
+    "",
+    "const share = (s) => s.slow / s.all;",
+    "const wrong =",
+    "  (share(one) + share(two)) / 2;",
+    "const right = share({",
+    "  slow: one.slow + two.slow,",
+    "  all: one.all + two.all });",
+    "",
+    "wrong; // 0.155, so 15.5%",
+    "right; // 0.039, so 3.9%",
+  ],
+  allTheBoxes: [
+    "//            quick  medium  slow",
+    "const one = [ 8900,   10,    90 ];",
+    "const two = [  650,   50,   300 ];",
+    "const both = one.map(",
+    "  (n, i) => n + two[i]);",
+    "",
+    "both; // [9550, 60, 390]",
+    "both[0] / 10000; // 0.955",
+    "// more than 95 in 100 were quick",
+  ],
+  oneForEverybody: [
+    "const servers = 2, kinds = 2;",
+    "const results = 2;",
+    "const customers = 1_000_000;",
+    "",
+    "servers * kinds * results; // 8",
+    "servers * kinds * results",
+    "  * customers;",
+    "// 8000000 time series",
+  ],
+  backToAFew: [
+    'const known = ["photo", "poster"];',
+    "const kind = (k) =>",
+    '  known.includes(k) ? k : "other";',
+    "const route = (path) =>",
+    '  path.replace(/\\d+/g, "{id}");',
+    "",
+    'kind("poster"); // poster',
+    'kind("mug");    // other',
+    'route("/orders/42"); // /orders/{id}',
+    'route("/orders/9001"); // the same',
+  ],
+  // </examples>
+} as const;
+
+export const steps: Readonly<Record<string, StepLinks>> = {
+  "how-many": { terms: ["metric", "event", "time-series"], message: "numbers" },
+  "only-fuller": { terms: ["counter", "rate", "counter-reset"], message: "count-80" },
+  "up-and-down": { terms: ["gauge", "snapshot", "peak"], message: "line-longest" },
+  "how-long": { terms: ["histogram", "bucket", "percentile"], message: "boxes" },
+  "each-kind": { terms: ["label", "time-series", "route-template"], message: "by-kind" },
+  "comes-and-counts": {
+    terms: ["scraping", "scrape-interval", "real-user-monitoring"],
+    message: "visit",
+  },
+  "which-ones": { terms: ["red-method", "use-method", "dashboard"], message: "four-signals" },
+  "when-to-ring": { terms: ["alert-rule", "threshold", "false-alarm"], message: "alarm-fifth" },
+  // Scenario: two averages
+  "the-middle": { terms: ["percentile", "weighted-average"], message: "middle" },
+  "all-the-boxes": { terms: ["aggregation", "bucket"], message: "both-boxes" },
+  // Scenario: a million jars
+  "one-for-everybody": { terms: ["cardinality", "time-series"], message: "per-customer" },
+  "back-to-a-few": { terms: ["cardinality", "route-template", "exemplar"], message: "by-kind" },
+};

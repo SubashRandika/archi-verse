@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { metricsText } from "./metrics/text";
 import { loggingText } from "./logging/text";
 import { observabilityText } from "./observability/text";
 import { disasterRecoveryText } from "./disaster-recovery/text";
@@ -71,6 +72,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  metrics: metricsText,
   logging: loggingText,
   observability: observabilityText,
   "disaster-recovery": disasterRecoveryText,

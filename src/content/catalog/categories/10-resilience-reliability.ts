@@ -128,7 +128,18 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "metrics",
       title: "Metrics",
-      keywords: ["RED", "Prometheus", "dashboards"],
+      moduleId: "metrics",
+      keywords: [
+        "RED",
+        "Prometheus",
+        "dashboards",
+        "counter",
+        "gauge",
+        "histogram",
+        "percentiles",
+        "time series",
+        "Grafana",
+      ],
     },
     {
       id: "distributed-tracing",
