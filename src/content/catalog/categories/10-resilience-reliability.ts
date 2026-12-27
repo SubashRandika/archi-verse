@@ -78,7 +78,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "health-checks",
       title: "Health Checks",
-      keywords: ["liveness", "readiness", "probes"],
+      moduleId: "health-checks",
+      keywords: ["liveness", "readiness", "probes", "heartbeat", "health endpoint", "fail open"],
     },
     {
       id: "redundancy",
