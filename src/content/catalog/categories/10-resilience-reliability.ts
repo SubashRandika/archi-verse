@@ -115,7 +115,15 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "logging",
       title: "Logging",
-      keywords: ["structured logs"],
+      moduleId: "logging",
+      keywords: [
+        "structured logs",
+        "log levels",
+        "JSON logs",
+        "log rotation",
+        "console.log",
+        "error tracking",
+      ],
     },
     {
       id: "metrics",
