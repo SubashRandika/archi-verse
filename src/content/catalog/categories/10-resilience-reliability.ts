@@ -83,7 +83,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "redundancy",
       title: "Redundancy",
-      keywords: ["replicas", "failover"],
+      moduleId: "redundancy",
+      keywords: ["replicas", "failover", "standby", "active-active", "N+1"],
     },
     {
       id: "availability-and-reliability",
