@@ -195,3 +195,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [disaster-recovery.text.md](docs/modules/disaster-recovery.text.md)
 - [Observability module](docs/modules/observability.md) — objectives and scene notes; text in
   [observability.text.md](docs/modules/observability.text.md)
+- [Logging module](docs/modules/logging.md) — objectives and scene notes; text in
+  [logging.text.md](docs/modules/logging.text.md)
