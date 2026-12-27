@@ -35,7 +35,7 @@ describe("compileTimeline", () => {
   it("lays steps out back to back with a lead-in and a hold", () => {
     const { steps: spans, timeline } = compile();
     const pad = STEP_LEAD_IN + STEP_HOLD;
-    expect(spans[0]).toEqual({ start: 0, end: pad + 2 });
+    expect(spans[0]).toEqual({ start: 0, end: pad + 2, badgeTimes: [] });
     expect(spans[1]?.start).toBeCloseTo(pad + 2);
     expect(spans[1]!.end - spans[1]!.start).toBeCloseTo(pad + 1.5);
     expect(spans[2]!.end - spans[2]!.start).toBeCloseTo(pad + 1.5);
@@ -64,6 +64,37 @@ describe("compileTimeline", () => {
     timeline.seek(STEP_LEAD_IN + 2.1); // arrived
     expect(packet.opacity).toBe(0);
     expect(packet.progress).toBe(1);
+  });
+
+  it("knows when each badge of a step appears", () => {
+    const compiled = compileTimeline(layout, [
+      steps[0]!,
+      {
+        scene: {
+          focus: ["b"],
+          beats: [
+            { type: "wait", duration: 1 },
+            { type: "status", component: "b", status: { tone: "info", badge: { id: "ok" } } },
+            { type: "status", component: "a", status: { tone: "info" } },
+            { type: "wait", duration: 1 },
+            { type: "status", component: "b", status: { tone: "error", badge: { id: "no" } } },
+          ],
+        },
+      },
+    ]);
+    const { start, badgeTimes } = compiled.steps[1]!;
+    expect(badgeTimes.map((time) => time - start - STEP_LEAD_IN)).toEqual([
+      expect.closeTo(1),
+      expect.closeTo(2),
+    ]);
+
+    const controller = new TimelineController(compiled);
+    controller.seek(1);
+    expect(controller.badgesShown).toBe(0);
+    compiled.timeline.seek(badgeTimes[0]!);
+    expect(controller.badgesShown).toBe(1);
+    controller.seek(1);
+    expect(controller.badgesShown).toBe(0);
   });
 
   it("restores earlier state when seeking backwards", () => {

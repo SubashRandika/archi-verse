@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test, seesBriefly } from "./support";
+import { gotoReady, moduleTest as test, openScenario, seesBriefly } from "./support";
 
 /**
  * The OpenID Connect module end to end, in the built app. Every step and scenario step is also
@@ -25,11 +25,6 @@ async function openModule(page: Page) {
 
 async function openStep(page: Page, name: string) {
   await timeline(page).getByRole("button", { name }).click();
-}
-
-async function openScenario(page: Page, title: string) {
-  await page.getByRole("button", { name: /^Scenario, / }).click();
-  await page.getByRole("menuitemradio", { name: new RegExp(`^${title}`) }).click();
 }
 
 test.describe("OpenID Connect module", () => {

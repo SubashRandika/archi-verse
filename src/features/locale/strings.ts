@@ -44,10 +44,8 @@ const en = {
   timeline: "Timeline",
   stepLabel: (n: number, title: string) => `Step ${n}: ${title}`,
   stepOf: (n: number, count: number) => `Step ${n} of ${count}`,
-  scenario: "Scenario",
   scenarioButton: (title: string) => `Scenario, ${title}`,
   mainPath: "Main path",
-  mainPathSummary: "The request succeeds",
   speed: "Speed",
   speedButton: (speed: string) => `Playback speed, ${speed}`,
 
@@ -83,7 +81,7 @@ const en = {
   limitations: "Limitations",
   finishTitle: "You’ve reached the end of the main path",
   finishText:
-    "Now see what happens when something goes wrong. Each scenario is in the Scenario menu below.",
+    "Now see what happens when something goes wrong. Each scenario branches off the line below.",
   tryScenario: (title: string) => `Try a scenario: ${title}`,
   doneWithConcept: "Done with this concept?",
   scenarioEndTitle: "End of this scenario",
@@ -131,10 +129,8 @@ const si: StudioStrings = {
   timeline: "කාලරේඛාව",
   stepLabel: (n, title) => `පියවර ${n}: ${title}`,
   stepOf: (n, count) => `පියවර ${n} / ${count}`,
-  scenario: "Scenario",
   scenarioButton: (title) => `Scenario, ${title}`,
   mainPath: "ප්‍රධාන මාර්ගය",
-  mainPathSummary: "Request එක සාර්ථක වෙනවා",
   speed: "වේගය",
   speedButton: (speed) => `Playback වේගය, ${speed}`,
 
@@ -169,7 +165,7 @@ const si: StudioStrings = {
   limitations: "සීමාවන්",
   finishTitle: "ඔබ ප්‍රධාන මාර්ගයේ අගට ආවා",
   finishText:
-    "දැන් දේවල් වැරදුණොත් මොකද වෙන්නේ කියලා බලන්න. හැම scenario එකක්ම පහළ Scenario menu එකේ තියෙනවා.",
+    "දැන් දේවල් වැරදුණොත් මොකද වෙන්නේ කියලා බලන්න. හැම scenario එකක්ම පහළ line එකෙන් වෙන් වෙලා යනවා.",
   tryScenario: (title) => `Scenario එකක් බලන්න: ${title}`,
   doneWithConcept: "මේ concept එක ඉවරද?",
   scenarioEndTitle: "මේ scenario එක ඉවරයි",

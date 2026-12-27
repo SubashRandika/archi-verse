@@ -1,5 +1,5 @@
 import { MousePointerClick } from "lucide-react";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import type {
   CodeLanguage,
   ExplanationBlock,
@@ -8,33 +8,44 @@ import type {
 } from "@/content/modules";
 import { cn } from "@/lib/utils";
 
-/** Renders typed explanation blocks (ADR-0005). Block types live in `src/content/modules`. */
-export function ExplanationBlocks({ blocks }: { blocks: readonly ExplanationBlock[] }) {
+type RenderText = (text: string) => ReactNode;
+
+/**
+ * Renders typed explanation blocks (ADR-0005). Block types live in `src/content/modules`.
+ * `renderText` can enrich the sentences (part names); code and tables stay as written.
+ */
+export function ExplanationBlocks({
+  blocks,
+  renderText = (text) => text,
+}: {
+  blocks: readonly ExplanationBlock[];
+  renderText?: RenderText;
+}) {
   return (
     <div className="flex flex-col gap-4">
       {blocks.map((block, index) => (
-        <Block key={index} block={block} />
+        <Block key={index} block={block} renderText={renderText} />
       ))}
     </div>
   );
 }
 
-function Block({ block }: { block: ExplanationBlock }) {
+function Block({ block, renderText }: { block: ExplanationBlock; renderText: RenderText }) {
   switch (block.type) {
     case "paragraph":
-      return <p className="text-reading text-paper/90">{block.text}</p>;
+      return <p className="text-reading text-paper">{renderText(block.text)}</p>;
 
     case "list":
       return (
-        <ul className="flex flex-col gap-2 text-reading text-paper/90">
+        <ul className="flex flex-col gap-2.5 text-reading text-paper">
           {block.items.map((item, index) => (
             <li key={index} className="relative pl-4">
               <span
                 aria-hidden="true"
                 className="absolute top-[0.7em] left-0 size-1 rounded-full bg-graphite"
               />
-              {item.term && <span className="font-medium text-paper">{item.term} </span>}
-              {item.text}
+              {item.term && <span className="font-semibold">{item.term} </span>}
+              {renderText(item.text)}
             </li>
           ))}
         </ul>
@@ -47,7 +58,7 @@ function Block({ block }: { block: ExplanationBlock }) {
       return (
         <p className="flex gap-2.5 rounded-md border border-rule bg-hull-raised/60 px-3 py-2.5 text-caption text-paper/85">
           <MousePointerClick aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-graphite" />
-          <span>{block.text}</span>
+          <span>{renderText(block.text)}</span>
         </p>
       );
 

@@ -22,6 +22,7 @@ export const conceptSummariesSchema = z.record(slug, z.string().min(30).max(260)
 export const categoryDefinitionSchema: z.ZodType<CategoryDefinition> = z.strictObject({
   id: slug,
   title: z.string().min(2),
+  shortTitle: z.string().min(2).max(16),
   description: z.string().min(40).max(300),
   icon: z.enum(CATEGORY_ICONS),
   order: z.number().int().positive(),

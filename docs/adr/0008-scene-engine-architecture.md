@@ -91,8 +91,9 @@ additively blended lines and sprites. Screenshots of the two candidates are in `
 - **Badges are references** (Phase 6): a status carries `{ id, count }`, and the text comes from
   the module's per-language `badges` table. The label layer formats it per frame, so the scene
   switches language without recompiling the timeline (GSAP still animates only an index).
-- **Label placement** (Phase 6): `labelPlacement` ("above", "right", "below") on a component;
-  a label that would leave the view falls back to above. Anchors come from the shape bounds
+- **Label placement** (Phase 6): `labelPlacement` ("above", "below", "right", "left") on a
+  component. Since [ADR-0012](./0012-line-map-design-system.md) it is only the side to try first:
+  labels find a clear place themselves. Anchors come from the shape bounds
   (`labelAnchor`), shared with the fallback drawing.
 - **Fallback drawing** (Phase 6): `engine/static/isometric-drawing.tsx` draws any layout as SVG
   from the same shape data and view direction, replacing the hand-drawn Phase 2 sketch.

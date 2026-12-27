@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const buildDeploymentDevops: CategoryDefinition = {
   id: "build-deployment-devops",
   title: "Build, Deployment & DevOps Architecture",
+  shortTitle: "Build and deploy",
   description:
     "How code gets from a repository to users: bundlers, pipelines, environments, release strategies and repository tooling.",
   icon: "devops",

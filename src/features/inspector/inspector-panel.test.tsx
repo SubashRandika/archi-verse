@@ -1,13 +1,32 @@
-import { screen, within } from "@testing-library/react";
+import { act, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { usePreferencesStore } from "@/features/preferences/preferences-store";
 import { useProgressStore } from "@/features/progress/progress-store";
 import { apiGatewayText } from "@/test/module-text";
 import { renderInStudio } from "@/test/render";
 import { PlaybackDock } from "@/features/playback/playback-dock";
+import type { StudioSessionStore } from "@/features/studio/session-store";
+import { useStudioSessionStore } from "@/features/studio/studio-session";
 import { InspectorPanel } from "./inspector-panel";
 
 const inspector = () => <InspectorPanel text={apiGatewayText} />;
+
+/** The panel with access to its session, to play the part of the 3D scene. */
+function renderWithSession(initialStepIndex: number) {
+  let session!: StudioSessionStore;
+  function Probe() {
+    session = useStudioSessionStore();
+    return null;
+  }
+  renderInStudio(
+    <>
+      <Probe />
+      {inspector()}
+    </>,
+    { initialStepIndex },
+  );
+  return session;
+}
 
 describe("InspectorPanel", () => {
   it("explains the step in simple words with a real-life example, by default", () => {
@@ -23,6 +42,44 @@ describe("InspectorPanel", () => {
       "aria-pressed",
       "true",
     );
+  });
+
+  it("follows the animation in the watch list", () => {
+    const session = renderWithSession(4);
+    const watch = screen.getByRole("region", { name: "Watch in the scene" });
+    const states = () =>
+      within(watch)
+        .getAllByRole("listitem")
+        .map((item) => item.dataset.when);
+    const count = states().length;
+    expect(new Set(states())).toEqual(new Set(["next"]));
+
+    act(() => session.getState().play());
+    expect(states()[0]).toBe("now");
+    expect(within(watch).getAllByRole("listitem")[0]).toHaveAttribute("aria-current", "step");
+
+    act(() => session.getState().completeStep(4));
+    expect(states()).toEqual(Array(count).fill("past"));
+
+    act(() => session.getState().goToStep(5));
+    expect(states()[0]).toBe("now");
+  });
+
+  it("opens a part from its name in the text, and lights it while pointed at", async () => {
+    const user = userEvent.setup();
+    const session = renderWithSession(8);
+    const name = within(screen.getByRole("region", { name: "Watch in the scene" })).getByRole(
+      "button",
+      { name: "PostgreSQL" },
+    );
+
+    await user.hover(name);
+    expect(session.getState().hoveredId).toBe("postgres");
+
+    await user.click(name);
+    expect(session.getState().hoveredId).toBeNull();
+    expect(session.getState().selectedId).toBe("postgres");
+    expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
   });
 
   it("folds the words to know until asked", async () => {
@@ -157,6 +214,28 @@ describe("InspectorPanel", () => {
     );
     // 429 branches from step 6, Rate limiting.
     expect(screen.getByRole("heading", { level: 2, name: "Rate limiting" })).toBeVisible();
+  });
+
+  it("brings what comes next to the top once the last step has played", () => {
+    const session = renderWithSession(11);
+    const order = () =>
+      screen.getAllByRole("region").map((region) => region.getAttribute("aria-label"));
+    // The card is the only region named by its heading instead of a label.
+    expect(order().at(-1)).toBeNull();
+
+    act(() => session.getState().play());
+    act(() => session.getState().completeStep(11));
+    expect(order()[0]).toBeNull();
+  });
+
+  it("does not move what comes next while it holds the focus", () => {
+    const session = renderWithSession(11);
+    act(() => session.getState().play());
+    const button = screen.getByRole("button", { name: "Try a scenario: 401 Unauthorized" });
+    act(() => button.focus());
+    act(() => session.getState().completeStep(11));
+    expect(button).toBeInTheDocument();
+    expect(button).toHaveFocus();
   });
 
   it("does not allow both levels to be deselected", async () => {

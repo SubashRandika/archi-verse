@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const cachingArchitecture: CategoryDefinition = {
   id: "caching-architecture",
   title: "Caching Architecture",
+  shortTitle: "Caching",
   description:
     "Keeping copies of data closer to where they are needed, at every layer from the browser to the database, and keeping those copies correct.",
   icon: "caching",

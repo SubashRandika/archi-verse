@@ -48,16 +48,19 @@ for (const learningModule of Object.values(modules)) {
       expect(errors).toEqual([]);
     });
 
-    for (const [index, scenario] of learningModule.scenarios.entries()) {
+    // The map draws later branches first (nearer the line).
+    const from = (id: string) => learningModule.steps.findIndex((step) => step.id === id);
+    const onTheMap = [...learningModule.scenarios].sort(
+      (a, b) => from(b.branchesFromStepId) - from(a.branchesFromStepId),
+    );
+    for (const scenario of learningModule.scenarios) {
       test(`opens every step of scenario ${scenario.id}`, async ({ page }) => {
         const errors = collectErrors(page);
         await gotoReady(page, `/learn/${learningModule.id}`);
 
-        await page.getByRole("button", { name: /^Scenario, / }).click();
-        // Item 0 is the main path; scenarios follow in module order.
         await page
-          .getByRole("menuitemradio")
-          .nth(index + 1)
+          .getByRole("button", { name: /^Scenario, / })
+          .nth(onTheMap.indexOf(scenario))
           .click();
         const count = scenario.steps.length;
         await visitSteps(page, count, (n) => new RegExp(`· Step ${n} of ${count}`));

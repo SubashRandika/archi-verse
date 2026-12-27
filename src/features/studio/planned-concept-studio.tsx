@@ -29,11 +29,11 @@ export function PlannedConceptStudio({ summary }: { summary: string }) {
   const category = getCategory(concept.categoryId);
 
   return (
-    <main id="studio" tabIndex={-1} className="flex h-full min-w-0 flex-col outline-none">
-      <StudioHeader />
+    <main id="studio" tabIndex={-1} className="flex h-full w-full min-w-0 flex-col outline-none">
       <DraftingPlate>
+        <StudioHeader />
         <div className="absolute inset-0 overflow-y-auto">
-          <div className="flex min-h-full items-center justify-center px-6 py-12">
+          <div className="flex min-h-full items-center justify-center px-6 pt-32 pb-12">
             <article className="flex max-w-lg flex-col items-start gap-5">
               <UnbuiltBlock />
               <p className="text-reading text-paper">{summary}</p>

@@ -5,7 +5,7 @@ import type { ResolvedTheme } from "@/lib/theme";
 import { usePreferencesHydrated, useResolvedTheme } from "./use-resolved-theme";
 
 /** Browser chrome colour per theme (the `--hull` token). */
-const THEME_COLOR: Record<ResolvedTheme, string> = { dark: "#0c1420", light: "#eef2f8" };
+const THEME_COLOR: Record<ResolvedTheme, string> = { dark: "#13241e", light: "#ffffff" };
 
 /**
  * Keeps `<html data-theme>` and the browser's theme colour in step with the learner's choice

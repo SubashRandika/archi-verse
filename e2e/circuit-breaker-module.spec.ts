@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test } from "./support";
+import { gotoReady, moduleTest as test, openScenario } from "./support";
 
 /**
  * The Circuit Breaker module end to end, in the built app. Every step and scenario step is
@@ -45,8 +45,7 @@ test.describe("Circuit Breaker module", () => {
 
   test("plays a scenario and returns to the step it branches from", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^The trial call fails/ }).click();
+    await openScenario(page, "The trial call fails");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: Payments is still sick");
 
     await timeline(page)

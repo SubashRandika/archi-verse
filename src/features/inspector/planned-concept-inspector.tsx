@@ -22,24 +22,24 @@ export function PlannedConceptInspector({ summary }: { summary: string }) {
 
   return (
     <aside aria-label="Explanation" className="flex h-full min-w-0 flex-col bg-hull">
-      <div className="flex h-14 shrink-0 items-center border-b border-rule px-5">
-        <p className="text-caption font-medium text-paper">About this concept</p>
+      <div className="flex h-15 shrink-0 items-center px-5">
+        <p className="text-caption font-semibold text-graphite">About this concept</p>
       </div>
       <ScrollArea className="min-h-0 flex-1">
         <div className="flex flex-col gap-6 px-5 pt-5 pb-8">
           <header>
-            <h2 className="text-title font-semibold text-paper">{concept.title}</h2>
-            <p className="mt-3 text-reading text-paper/90">{summary}</p>
+            <h2 className="text-title font-bold text-paper">{concept.title}</h2>
+            <p className="mt-3 text-reading text-paper">{summary}</p>
           </header>
 
           {concept.keywords.length > 0 && (
-            <section className="border-t border-rule pt-4">
-              <h3 className="mb-2.5 text-caption font-medium text-graphite">Also known as</h3>
+            <section>
+              <h3 className="mb-2.5 text-ui font-bold text-paper">Also known as</h3>
               <ul className="flex flex-wrap gap-1.5">
                 {concept.keywords.map((keyword) => (
                   <li
                     key={keyword}
-                    className="rounded-sm border border-rule bg-hull-raised px-2 py-0.5 text-caption text-paper/90"
+                    className="rounded-sm bg-well px-2.5 py-1 text-caption text-paper"
                   >
                     {keyword}
                   </li>
@@ -49,10 +49,8 @@ export function PlannedConceptInspector({ summary }: { summary: string }) {
           )}
 
           {category && related.length > 0 && (
-            <section className="border-t border-rule pt-4">
-              <h3 className="mb-2.5 text-caption font-medium text-graphite">
-                More in {category.title}
-              </h3>
+            <section>
+              <h3 className="mb-2.5 text-ui font-bold text-paper">More in {category.title}</h3>
               <ul className="flex flex-col gap-1">
                 {related.map((item) => (
                   <li key={item.id}>

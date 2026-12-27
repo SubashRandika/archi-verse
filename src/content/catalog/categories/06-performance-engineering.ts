@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const performanceEngineering: CategoryDefinition = {
   id: "performance-engineering",
   title: "Performance Engineering & Scalability",
+  shortTitle: "Performance",
   description:
     "Measuring and improving how fast an application loads and responds, and keeping it fast as it grows.",
   icon: "performance",

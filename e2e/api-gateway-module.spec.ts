@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test } from "./support";
+import { gotoReady, moduleTest as test, openScenario } from "./support";
 
 /**
  * The API Gateway module end to end: scenarios, languages, resuming and completion, in the
@@ -46,8 +46,7 @@ test.describe("API Gateway module", () => {
 
   test("plays a scenario and returns to the step it branches from", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^Timeout, then retry/ }).click();
+    await openScenario(page, "Timeout, then retry");
 
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: The service is slow");
     await expect(timeline(page).getByRole("button")).toHaveCount(3);
@@ -158,13 +157,11 @@ test.describe("API Gateway module", () => {
     await expect(page.getByRole("button", { name: /^Playback speed/ })).toContainText("1×");
     await page.keyboard.press("Escape");
 
-    const scenario = page.getByRole("button", { name: /^Scenario, / });
+    const scenario = page.getByRole("button", { name: "Scenario, 401 Unauthorized" });
     await scenario.focus();
     await page.keyboard.press("Enter");
-    await page.getByRole("menuitemradio", { name: /^401 Unauthorized/ }).focus();
-    await page.keyboard.press("Enter");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: An expired token arrives");
-    await expect(page.getByRole("button", { name: /^Scenario, / })).toBeFocused();
+    await expect(scenario).toBeFocused();
 
     // Space plays or pauses the step.
     const transport = page.getByRole("button", { name: /^(Play|Pause|Replay step)$/ });
@@ -191,8 +188,7 @@ test.describe("API Gateway module", () => {
 
     // A scenario's last step, in Sinhala, with the message open.
     await explanation(page).getByRole("button", { name: "Back to step 5" }).click();
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^503, rerouted/ }).click();
+    await openScenario(page, "503, rerouted");
     await timeline(page)
       .getByRole("button", { name: /^Step 3:/ })
       .click();

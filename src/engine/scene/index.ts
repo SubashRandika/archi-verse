@@ -3,11 +3,12 @@
  * the WebGL check lives in `./webgl` for that reason.
  */
 export { type CameraRigHandle, CameraRig } from "./camera-rig";
-export { computeFraming, type Framing, type Padding } from "./framing";
+export { computeFraming, type Framing, type Padding, projector } from "./framing";
 export {
   createLabelElements,
   LabelLayer,
   type LabelElements,
+  LabelPlacer,
   LabelProjector,
   type SceneLabel,
 } from "./labels";

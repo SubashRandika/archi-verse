@@ -20,7 +20,7 @@
   They are built on **Base UI**: compose with the `render` prop (not Radix's `asChild`).
 - **Icon-only buttons** always use `IconButton` (`src/components/icon-button.tsx`), which
   guarantees an accessible name and a matching tooltip.
-- **Colour** comes from the design tokens in ADR-0007 (`bg-hull`, `text-graphite`,
+- **Colour** comes from the design tokens in ADR-0012 (`bg-hull`, `text-graphite`,
   `text-flow-request`, …). Flow colours carry meaning only — never use them for decoration.
 - **Copy**: sentence case, plain verbs, no all-caps labels. Errors and empty states say what
   happened and what to do next.
@@ -68,9 +68,10 @@
 - **Badges are references**, never text: `status("gateway", "info", badge("left", 57))`. The
   text is in the module's `badges` table in each language (`"{count} of 60 left"`), so the
   scene follows the learner's language without recompiling its timeline.
-- **Labels:** a component's name sits above it. When a wire or another label would cross it,
-  set `labelPlacement: "right"` or `"below"` in the layout; at the edge of the view it falls
-  back to above. Check every step and scenario in screenshots after changing a layout.
+- **Labels** find a clear place around their part by themselves, per step (ADR-0012).
+  `labelPlacement` in the layout is only the side to try first (above by default).
+  `label-fit.test.ts` fails when labels touch at 1280 × 720: then move a part a little or shorten
+  a badge. Still look at every step and scenario in screenshots after changing a layout.
 - **The no-WebGL fallback is generated** from the layout (`engine/static/isometric-drawing`),
   so a new module needs no extra work for it.
 
@@ -82,7 +83,9 @@
 - **Every step has both levels in every language.** Beginner: "In simple words" written for a
   five-year-old (short sentences, no unexplained jargon) and a "Like in real life" example.
   Advanced: the technical detail and a worked example (numbers, a real header, a query plan).
-  Plus one "Watch in the scene" line that points at something visible.
+  Plus one "Watch in the scene" text that points at something visible. Quote badges in “ ”
+  exactly as the scene shows them, in the order they appear: that is how the text follows the
+  animation. Write a part's name exactly as its label to make it a link to that part.
 - **Sinhala:** friendly spoken style ("කරනවා"); technical terms stay in English, in Latin script
   ("request එක", "token එක"). Glossary terms are English in every language; definitions are
   translated.
@@ -128,6 +131,8 @@ of a flaky test. Every flaky failure so far was a timeout, never a wrong value. 
   starting preference, set only when the browser has no saved preferences.
 - **Specs that check playback speed or default preferences** use the plain `test` from
   `@playwright/test`.
+- **Scenarios open with `openScenario(page, title)`** from `e2e/support.ts`, never by hand: the map
+  can change without touching every spec.
 - **A badge shown for less than about 3 s** (one the step replaces later) is checked with
   `seesBriefly(sceneLabels(page), text)`, which polls every 50 ms. `toContainText` backs off to one
   check per second and can miss it. Badges that stay until the step ends use `toContainText`.

@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const securityArchitecture: CategoryDefinition = {
   id: "security-architecture",
   title: "Security Architecture",
+  shortTitle: "Security",
   description:
     "Protecting users and systems: identity, access control, browser security mechanisms and the common attacks they defend against.",
   icon: "security",

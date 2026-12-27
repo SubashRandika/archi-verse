@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const resilienceReliability: CategoryDefinition = {
   id: "resilience-reliability",
   title: "Resilience, Reliability & Fault Tolerance",
+  shortTitle: "Resilience",
   description:
     "Designing systems that keep working, or fail gracefully, when parts of them break, and observing them so you know when that happens.",
   icon: "resilience",

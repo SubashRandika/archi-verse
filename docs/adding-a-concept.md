@@ -81,8 +81,9 @@ improvement: discuss it first.
 ## 4. Review it (step 12)
 
 - **Screenshots of every step and scenario step, in the dark and the light theme**, at the end
-  of each step: no wire or label crosses another label (use `labelPlacement` or a small
-  position change), focus and badges read clearly.
+  of each step: focus and badges read clearly, and no wire runs through a name. Labels place
+  themselves, and `label-fit.test.ts` checks that they stay apart; when it fails, move a part a
+  little or shorten a badge.
 - **The fallback**: with WebGL turned off, the drawing shows the same layout in both themes.
 - **Performance**: `npm run build && npm run check:bundles` (shell ≤ 296 KB, 3D chunk ≤ 300 KB;
   the module's structure must load as its own chunk, never in a first load).

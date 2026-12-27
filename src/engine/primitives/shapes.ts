@@ -92,7 +92,7 @@ export function componentsBounds(
 /**
  * World point a component's label is attached to, for its placement. In the isometric view the
  * highest point on screen is the top of the back corner, the right-most is the back-right
- * edge and the lowest is the front corner on the ground.
+ * edge, the left-most the front-left edge, and the lowest is the front corner on the ground.
  */
 export function labelAnchor(
   component: { readonly kind: ComponentKind; readonly position: Vec3 },
@@ -103,6 +103,8 @@ export function labelAnchor(
   switch (placement) {
     case "right":
       return [x + max[0], max[1] / 2, z + min[2]];
+    case "left":
+      return [x + min[0], max[1] / 2, z + max[2]];
     case "below":
       return [x + max[0], 0, z + max[2]];
     default:

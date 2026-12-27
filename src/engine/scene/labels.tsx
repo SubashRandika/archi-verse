@@ -3,61 +3,121 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { type RefObject, useEffect, useMemo } from "react";
 import * as THREE from "three";
-import type { LabelPlacement, StatusBadge, Vec3 } from "@/lib/scene-spec";
+import type { SceneComponent, StatusBadge, Vec3 } from "@/lib/scene-spec";
 import { cn } from "@/lib/utils";
+import { labelAnchor } from "../primitives/shapes";
 import { badgeOf, type ComponentChannel } from "../timeline";
+import { type Framing, projector } from "./framing";
+import {
+  DEFAULT_SPOTS,
+  labelCorner,
+  type LabelSpot,
+  labelToPlace,
+  placeLabels,
+  type Rect,
+  type TextSize,
+} from "./label-layout";
 
 export interface SceneLabel {
-  readonly id: string;
-  readonly text: string;
-  /** World point the label is attached to (see `labelAnchor`). */
-  readonly anchor: Vec3;
-  /** Side of the anchor the label sits on. */
-  readonly placement: LabelPlacement;
-  /**
-   * Anchor above the shape, used instead when the label would leave the view on its own side
-   * (a "right" or "below" label on a component at the edge of the frame).
-   */
-  readonly aboveAnchor?: Vec3;
+  readonly component: SceneComponent;
   readonly tone: "normal" | "dimmed" | "selected";
-  /** Per-frame state: its badge (status or busy stage) is shown under the name. */
+  /** Per-frame state: its badge (status or busy stage) is shown over the name. */
   readonly channel?: ComponentChannel;
 }
 
-/** CSS offset from the projected anchor to the label box, per placement. */
-const OFFSET: Record<LabelPlacement, string> = {
-  above: "translate(-50%, calc(-100% - 6px))",
-  right: "translate(8px, -50%)",
-  below: "translate(-50%, 6px)",
-};
-
-interface Size {
-  readonly width: number;
-  readonly height: number;
-}
-
-/** Whether a label placed on its side of (x, y) would run past the view's right or bottom. */
-function overflows(
-  placement: LabelPlacement,
-  x: number,
-  y: number,
-  element: HTMLElement,
-  size: Size,
-): boolean {
-  // Transforms do not affect layout, so reading the size does not force a reflow per frame.
-  if (placement === "right") return x + 8 + element.offsetWidth > size.width;
-  if (placement === "below") return y + 6 + element.offsetHeight > size.height;
-  return false;
-}
-
-/** Label and badge elements by id, shared between the DOM layer and the in-canvas projector. */
+/** Shared between the DOM layer and the in-canvas parts that move it, all by component id. */
 export interface LabelElements {
   readonly labels: Map<string, HTMLElement>;
   readonly badges: Map<string, HTMLElement>;
+  readonly names: Map<string, HTMLElement>;
+  /** Where each label sits in the current step (`LabelPlacer`). */
+  spots: ReadonlyMap<string, LabelSpot>;
 }
 
 export function createLabelElements(): LabelElements {
-  return { labels: new Map(), badges: new Map() };
+  return { labels: new Map(), badges: new Map(), names: new Map(), spots: new Map() };
+}
+
+const sizeOf = (element: HTMLElement): TextSize => ({
+  width: element.offsetWidth,
+  height: element.offsetHeight,
+});
+
+/** The size a badge has with each text, measured in place. The next frame shows its own text. */
+function measureBadge(badge: HTMLElement, texts: ReadonlySet<string>): Map<string, TextSize> {
+  const { hidden, textContent } = badge;
+  badge.hidden = false;
+  const sizes = new Map(
+    [...texts].map((text) => {
+      badge.textContent = text;
+      return [text, sizeOf(badge)] as const;
+    }),
+  );
+  badge.hidden = hidden;
+  badge.textContent = textContent;
+  return sizes;
+}
+
+/**
+ * Finds a clear place for every label, for all the badges of a step, whenever the step, the
+ * language or the size of the view changes. Runs inside the canvas; renders nothing.
+ */
+export function LabelPlacer({
+  labels,
+  dimmed,
+  elementsRef,
+  states,
+  frame,
+  controls,
+  wires,
+}: {
+  labels: readonly SceneLabel[];
+  elementsRef: RefObject<LabelElements>;
+  /** Components outside the step's focus. (Not the label's tone, which selecting changes.) */
+  dimmed: ReadonlySet<string>;
+  /** Badge texts at each moment of the step, by component id. */
+  states: readonly Readonly<Record<string, string>>[];
+  /** Where the camera ends up for this step. */
+  frame: (size: TextSize) => Framing;
+  /** Canvas areas to stay out of, relative to the canvas. */
+  controls: () => readonly Rect[];
+  /** The routes of the connections this step shows. */
+  wires: readonly (readonly Vec3[])[];
+}) {
+  const invalidate = useThree((state) => state.invalidate);
+  const width = useThree((state) => state.size.width);
+  const height = useThree((state) => state.size.height);
+  useEffect(() => {
+    const elements = elementsRef.current;
+    const view = { width, height };
+    if (width === 0 || height === 0) return;
+    const project = projector(frame(view), view);
+    const sizes = new Map<string, Map<string, TextSize>>();
+    for (const [id, badge] of elements.badges) {
+      const texts = new Set(states.flatMap((state) => state[id] ?? []));
+      if (texts.size > 0) sizes.set(id, measureBadge(badge, texts));
+    }
+    elements.spots = placeLabels(
+      labels.flatMap(({ component }) => {
+        const name = elements.names.get(component.id);
+        return name
+          ? [labelToPlace(component, sizeOf(name), !dimmed.has(component.id), project)]
+          : [];
+      }),
+      states.map((state) =>
+        Object.fromEntries(
+          Object.entries(state).flatMap(([id, text]) => {
+            const size = sizes.get(id)?.get(text);
+            return size ? [[id, size]] : [];
+          }),
+        ),
+      ),
+      { controls: controls(), wires: wires.map((wire) => wire.map(project)) },
+      view,
+    );
+    invalidate();
+  }, [labels, dimmed, elementsRef, states, frame, controls, wires, width, height, invalidate]);
+  return null;
 }
 
 /**
@@ -79,30 +139,35 @@ export function LabelProjector({
   const invalidate = useThree((state) => state.invalidate);
   useEffect(() => invalidate(), [formatBadge, invalidate]);
   const point = useMemo(() => new THREE.Vector3(), []);
-  const toScreen = (anchor: Vec3, camera: THREE.Camera, size: Size): [number, number] => {
+  const toScreen = (anchor: Vec3, camera: THREE.Camera, size: TextSize): [number, number] => {
     point.set(...anchor).project(camera);
     return [((point.x + 1) / 2) * size.width, ((1 - point.y) / 2) * size.height];
   };
   useFrame(({ camera, size }) => {
-    for (const label of labels) {
-      const element = elementsRef.current.labels.get(label.id);
+    const elements = elementsRef.current;
+    for (const { component, channel } of labels) {
+      const element = elements.labels.get(component.id);
       if (!element) continue;
-      let placement = label.placement;
-      let [x, y] = toScreen(label.anchor, camera, size);
-      if (label.aboveAnchor && overflows(placement, x, y, element, size)) {
-        placement = "above";
-        [x, y] = toScreen(label.aboveAnchor, camera, size);
+      // The badge first: the label is placed by its size.
+      const badge = elements.badges.get(component.id);
+      if (badge && channel) {
+        const current = badgeOf(channel);
+        const text = channel.stageLabel || (current ? formatBadge(current) : "");
+        const tone = channel.stageLabel ? "stage" : channel.status;
+        if (badge.textContent !== text) badge.textContent = text;
+        if (badge.dataset.tone !== tone) badge.dataset.tone = tone;
+        badge.hidden = text === "";
       }
-      element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) ${OFFSET[placement]}`;
 
-      const badge = elementsRef.current.badges.get(label.id);
-      if (!badge || !label.channel) continue;
-      const current = badgeOf(label.channel);
-      const text = label.channel.stageLabel || (current ? formatBadge(current) : "");
-      const tone = label.channel.stageLabel ? "stage" : label.channel.status;
-      if (badge.textContent !== text) badge.textContent = text;
-      if (badge.dataset.tone !== tone) badge.dataset.tone = tone;
-      badge.hidden = text === "";
+      const spot =
+        elements.spots.get(component.id) ?? DEFAULT_SPOTS[component.labelPlacement ?? "above"];
+      // Transforms do not affect layout, so reading the size only causes a reflow when a badge
+      // has changed.
+      const anchor = toScreen(labelAnchor(component, spot.anchor), camera, size);
+      const [x, y] = labelCorner(spot, anchor, sizeOf(element), size.width);
+      element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      element.style.alignItems =
+        spot.anchor === "right" ? "flex-start" : spot.anchor === "left" ? "flex-end" : "center";
     }
   });
   return null;
@@ -121,45 +186,46 @@ export function LabelLayer({
 }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {labels.map((label) => (
+      {labels.map(({ component, tone }) => (
         <span
-          key={label.id}
+          key={component.id}
           ref={(element) => {
-            if (element) elementsRef.current.labels.set(label.id, element);
-            else elementsRef.current.labels.delete(label.id);
+            if (element) elementsRef.current.labels.set(component.id, element);
+            else elementsRef.current.labels.delete(component.id);
           }}
           // Off-screen until the first frame positions it.
           style={{ transform: "translate3d(-9999px, 0, 0)" }}
-          className={cn(
-            "absolute top-0 left-0 flex flex-col gap-1 whitespace-nowrap select-none",
-            label.placement === "right" ? "items-start" : "items-center",
-          )}
+          className="absolute top-0 left-0 flex w-max flex-col gap-1 whitespace-nowrap select-none"
         >
           <span
             ref={(element) => {
-              if (element) elementsRef.current.badges.set(label.id, element);
-              else elementsRef.current.badges.delete(label.id);
+              if (element) elementsRef.current.badges.set(component.id, element);
+              else elementsRef.current.badges.delete(component.id);
             }}
             hidden
             data-tone="none"
             className={cn(
-              "rounded-sm border px-1.5 py-px font-condensed text-label font-medium tabular-nums",
-              "border-rule-strong bg-hull-raised/90 text-paper",
-              "data-[tone=stage]:border-flow-request/60 data-[tone=stage]:text-flow-request",
-              "data-[tone=warning]:border-flow-warning/60 data-[tone=warning]:text-flow-warning",
-              "data-[tone=error]:border-flow-error/60 data-[tone=error]:text-flow-error",
-              "data-[tone=down]:border-flow-error/60 data-[tone=down]:text-flow-error",
+              "w-max max-w-52 rounded-md bg-key px-2 py-1 text-center text-caption leading-[1.2] font-bold whitespace-normal text-on-key tabular-nums",
+              "data-[tone=warning]:bg-badge-warning data-[tone=warning]:text-on-badge-warning",
+              "data-[tone=error]:bg-badge-error data-[tone=error]:text-on-badge-error",
+              "data-[tone=down]:bg-badge-error data-[tone=down]:text-on-badge-error",
             )}
           />
           <span
+            ref={(element) => {
+              if (element) elementsRef.current.names.set(component.id, element);
+              else elementsRef.current.names.delete(component.id);
+            }}
             className={cn(
-              "font-condensed text-label transition-colors duration-200",
-              label.tone === "normal" && "text-paper",
-              label.tone === "dimmed" && "text-graphite/70",
-              label.tone === "selected" && "font-medium text-flow-selection",
+              "rounded-sm px-1 text-caption transition-colors duration-200",
+              tone === "selected"
+                ? "bg-key font-bold text-on-key"
+                : "[text-shadow:0_0_3px_var(--ink),0_0_6px_var(--ink)]",
+              tone === "normal" && "font-bold text-paper",
+              tone === "dimmed" && "text-graphite",
             )}
           >
-            {label.text}
+            {component.label}
           </span>
         </span>
       ))}

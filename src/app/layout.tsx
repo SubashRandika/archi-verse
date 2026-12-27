@@ -1,42 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import {
-  IBM_Plex_Mono,
-  IBM_Plex_Sans,
-  IBM_Plex_Sans_Condensed,
-  Noto_Sans_Sinhala,
-} from "next/font/google";
+import { IBM_Plex_Mono, National_Park, Noto_Sans_Sinhala } from "next/font/google";
 import { ThemeSync } from "@/features/preferences/theme-sync";
 import { PersistedStateSync } from "@/features/progress/persisted-state";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 /*
- * Typography (ADR-0007): IBM Plex — an engineering-heritage family.
- * - Sans: interface and reading text.
- * - Condensed: drafting-style labels (title block, canvas labels).
- * - Mono: real protocol text only (HTTP lines, headers, JSON) — never decorative labels.
+ * Typography (ADR-0012).
+ * - National Park: everything in the interface. Drawn after routed park signs, so it stays
+ *   clear at label sizes. One variable file covers every weight.
+ * - IBM Plex Mono: real protocol text only (HTTP lines, headers, JSON), never labels.
  */
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
+const nationalPark = National_Park({
+  variable: "--font-national-park",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const plexCondensed = IBM_Plex_Sans_Condensed({
-  variable: "--font-plex-condensed",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  // Next.js has no size data for this font; the stack in globals.css ends in system fonts.
+  adjustFontFallback: false,
 });
 
 /*
- * Sinhala text (Phase 5): Plex has no Sinhala glyphs, so Noto Sans Sinhala follows it in the
+ * Sinhala text (Phase 5): National Park has no Sinhala glyphs, so Noto Sans Sinhala follows it in the
  * font stacks. Its @font-face only covers the Sinhala block (unicode-range), so browsers
  * download it only when Sinhala text is on screen; no preload.
  */
 const notoSinhala = Noto_Sans_Sinhala({
   variable: "--font-noto-sinhala",
   subsets: ["sinhala"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   preload: false,
 });
 
@@ -57,7 +47,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   // ThemeSync updates it when the learner picks the light theme.
-  themeColor: "#0c1420",
+  themeColor: "#13241e",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -68,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${plexSans.variable} ${plexCondensed.variable} ${plexMono.variable} ${notoSinhala.variable} h-full antialiased`}
+      className={`${nationalPark.variable} ${plexMono.variable} ${notoSinhala.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />

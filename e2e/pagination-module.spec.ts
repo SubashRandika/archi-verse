@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test } from "./support";
+import { gotoReady, moduleTest as test, openScenario } from "./support";
 
 /**
  * The Pagination module end to end, in the built app. Every step and scenario step is also
@@ -71,8 +71,7 @@ test.describe("Pagination module", () => {
 
   test("repeats an item with an offset, not with a cursor", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^A product arrives mid-scroll/ }).click();
+    await openScenario(page, "A product arrives mid-scroll");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: Offset repeats an item");
     await expect(sceneLabels(page)).toContainText("added product 10001", { timeout: 20_000 });
     await expect(sceneLabels(page)).toContainText("item 9981 twice", { timeout: 20_000 });
@@ -86,8 +85,7 @@ test.describe("Pagination module", () => {
 
   test("skips ties on price, then fixes them with a tie-breaker", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^Sorting by price/ }).click();
+    await openScenario(page, "Sorting by price");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: Ties get skipped");
     await expect(sceneLabels(page)).toContainText("skipped × 2", { timeout: 20_000 });
 

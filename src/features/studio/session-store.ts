@@ -24,6 +24,11 @@ export interface StudioSessionState {
   /** The current step's animation has played to its end. */
   readonly stepComplete: boolean;
   /**
+   * How many of the step's badges have appeared in the scene. It changes a few times per step
+   * (never per frame), so the explanation panel can follow the animation.
+   */
+  readonly badgesShown: number;
+  /**
    * Increments on every navigation, including to the current step (replay), so the scene
    * knows to seek even when `stepIndex` did not change.
    */
@@ -49,6 +54,8 @@ export interface StudioSessionActions {
   restart(): void;
   /** Called by the scene when a step's animation reached its end. */
   completeStep(index: number): void;
+  /** Called by the scene as the playhead moves. */
+  showBadges(count: number): void;
   /** Switches to a scenario (or the main path) at `index`, and plays it. */
   switchTrack(trackId: string, index?: number): void;
   /** Shows a step without playing it (resuming where the learner left off). Only before any navigation. */
@@ -79,6 +86,7 @@ export function createStudioSession({
       set((state) => ({
         stepIndex: clamp(index, state.trackId),
         stepComplete: false,
+        badgesShown: 0,
         playing: true,
         mode: "guided",
         seekCount: state.seekCount + 1,
@@ -90,6 +98,7 @@ export function createStudioSession({
       stepCount: countOf(MAIN_TRACK),
       playing: false,
       stepComplete: false,
+      badgesShown: 0,
       seekCount: 0,
       mode: "guided",
       selectedId: null,
@@ -114,6 +123,9 @@ export function createStudioSession({
       completeStep(index) {
         if (index === get().stepIndex) set({ playing: false, stepComplete: true });
       },
+      showBadges(count) {
+        if (count !== get().badgesShown) set({ badgesShown: count });
+      },
       switchTrack(trackId, index = 0) {
         if (!(trackId in tracks)) return;
         set((state) => ({
@@ -121,6 +133,7 @@ export function createStudioSession({
           stepCount: countOf(trackId),
           stepIndex: clamp(index, trackId),
           stepComplete: false,
+          badgesShown: 0,
           playing: true,
           mode: "guided",
           inspectedMessage: null,

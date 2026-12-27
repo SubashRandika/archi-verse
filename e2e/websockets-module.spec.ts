@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test } from "./support";
+import { gotoReady, moduleTest as test, openScenario } from "./support";
 
 /**
  * The WebSockets module end to end, in the built app. Every step and scenario step is also
@@ -61,8 +61,7 @@ test.describe("WebSockets module", () => {
 
   test("notices a silent drop, then comes back online", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^The Wi-Fi drops/ }).click();
+    await openScenario(page, "The Wi-Fi drops");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: A silent drop");
     await expect(sceneLabels(page)).toContainText("no pong · offline", { timeout: 20_000 });
 
@@ -76,8 +75,7 @@ test.describe("WebSockets module", () => {
 
   test("stops the message at one server without a bus", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^Without a message bus/ }).click();
+    await openScenario(page, "Without a message bus");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: The message stops at one server");
     await expect(sceneLabels(page)).toContainText("agent not connected here", {
       timeout: 20_000,

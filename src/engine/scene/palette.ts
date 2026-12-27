@@ -4,7 +4,8 @@ import type { ComponentKind } from "@/lib/scene-spec";
  * Scene colours per theme: the "Glossy toy" look (ADR-0010). Each component kind has its own
  * saturated body colour; parts take shades of it by role. Flow colours (request, response,
  * warning, error, selection) carry meaning only: packets, glows, rings and badges, never a
- * body. They mirror the CSS flow tokens in globals.css.
+ * body. The interface has its own shades of them, tuned for text (globals.css). The ground,
+ * tiles and wires belong to the line-map look (ADR-0012).
  */
 
 export type SceneTheme = "dark" | "light";
@@ -63,14 +64,14 @@ const KINDS: Readonly<Record<ComponentKind, string>> = {
 
 export const SCENE_PALETTES: Readonly<Record<SceneTheme, ScenePalette>> = {
   dark: {
-    grid: "#1d3150",
-    gridMajor: "#2b4467",
-    wire: "#34507a",
-    footprint: "#04080f",
-    tile: "#22304f",
+    grid: "#1b332b",
+    gridMajor: "#26483c",
+    wire: "#4c7a68",
+    footprint: "#050d0a",
+    tile: "#2a4a3f",
     screen: "#070b16",
     key: "#e2e8f0",
-    fade: "#0f1b2d",
+    fade: "#10201b",
     request: "#4cc9f0",
     response: "#3dd68c",
     warning: "#f5b83d",
@@ -85,14 +86,14 @@ export const SCENE_PALETTES: Readonly<Record<SceneTheme, ScenePalette>> = {
     footprintOpacity: 0.45,
   },
   light: {
-    grid: "#d5ddea",
-    gridMajor: "#b8c4d8",
-    wire: "#9aa9c2",
-    footprint: "#475569",
+    grid: "#d3dfd8",
+    gridMajor: "#b4c8bd",
+    wire: "#8aa598",
+    footprint: "#3f5a4d",
     tile: "#ffffff",
     screen: "#0f172a",
     key: "#f8fafc",
-    fade: "#f8fafd",
+    fade: "#eef4f0",
     request: "#0ea5e9",
     response: "#16a34a",
     warning: "#d97706",

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { gotoReady } from "./support";
 
 async function expectNoSeriousA11yViolations(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -22,7 +23,7 @@ async function expectNoHorizontalScroll(page: Page) {
 
 test.describe("application shell — desktop", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/learn/api-gateway");
+    await gotoReady(page, "/learn/api-gateway");
   });
 
   test("renders navigation, studio, inspector and playback controls", async ({ page }) => {
@@ -91,7 +92,7 @@ test.describe("application shell — mobile", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test.beforeEach(async ({ page }) => {
-    await page.goto("/learn/api-gateway");
+    await gotoReady(page, "/learn/api-gateway");
   });
 
   test("fits the viewport without horizontal scrolling", async ({ page }) => {
@@ -128,6 +129,23 @@ test.describe("application shell — mobile", () => {
   });
 
   test("has no serious accessibility violations with the explanation open", async ({ page }) => {
+    await page.getByRole("button", { name: "Open explanation" }).click();
+    await expect(page.getByRole("dialog", { name: "Explanation" })).toBeVisible();
+    await expectNoSeriousA11yViolations(page);
+  });
+});
+
+test.describe("application shell — phone held sideways", () => {
+  test.use({ viewport: { width: 844, height: 390 } });
+
+  test("shows the whole studio and opens the explanation in a sheet", async ({ page }) => {
+    await gotoReady(page, "/learn/fault-tolerance");
+    await expectNoHorizontalScroll(page);
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+    for (const name of ["Play", /^Step 8:/, "Main path"]) {
+      await expect(page.getByRole("button", { name }).first()).toBeInViewport({ ratio: 1 });
+    }
+
     await page.getByRole("button", { name: "Open explanation" }).click();
     await expect(page.getByRole("dialog", { name: "Explanation" })).toBeVisible();
     await expectNoSeriousA11yViolations(page);

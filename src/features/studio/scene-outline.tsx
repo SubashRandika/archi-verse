@@ -7,7 +7,7 @@ import { useStudioModule, useStudioSession } from "./studio-session";
 /**
  * Keyboard and screen-reader access to the scene: one button per component, in sync with
  * selection in the 3D view. Visually hidden until it receives focus, then shown as a small
- * panel in the corner of the plate.
+ * panel in the corner of the canvas.
  */
 export function SceneOutline() {
   const learningModule = useStudioModule();

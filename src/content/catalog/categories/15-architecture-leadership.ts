@@ -3,6 +3,7 @@ import type { CategoryDefinition } from "../types";
 export const architectureLeadership: CategoryDefinition = {
   id: "architecture-leadership",
   title: "Architecture Leadership & Technical Decision-Making",
+  shortTitle: "Leadership",
   description:
     "The practices that turn technical knowledge into good decisions across teams: reviews, trade-offs, standards, roadmaps and migrations.",
   icon: "leadership",

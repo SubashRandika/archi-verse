@@ -5,32 +5,66 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Archiverse design tokens — "drafting plate" system (ADR-0007).
+ * Archiverse design tokens: the "line map" system (ADR-0012).
  *
  * Dark is the default theme (tokens on :root); the light theme overrides them under
- * [data-theme="light"] (ADR-0010). A boot script in <head> sets data-theme before first paint.
- * - Chrome (sidebar, inspector, dock) is quiet: hull + paper + graphite, no accent colour.
- * - The canvas ("plate") is ink: the brightest dark surface, so the stage reads first.
+ * [data-theme="light"]. A boot script in <head> sets data-theme before first paint.
+ * - The navigation and the concept sign are bottle-green enamel in both themes (.enamel).
+ * - Everything else is quiet green-black (dark) or white and pale green (light).
+ * - `key` is the line itself: progress, the play button, whatever is chosen.
  * - Flow colours carry meaning only (request, response, warning, error, selection) and are
- *   never used for decoration.
+ *   never used for decoration. These are the shades for text and lines in the interface; the
+ *   3D scene has its own (engine/scene/palette.ts).
  */
 :root {
   /* Base palette */
-  --hull: #0c1420;
-  --hull-raised: #121c2b;
-  --hull-hover: #172437;
-  --ink: #0f1b2d;
-  --rule: #1d3150;
-  --rule-strong: #2b4467;
-  --paper: #e3e9f2;
-  --graphite: #8a97ac;
+  --hull: #13241e;
+  --hull-raised: #1b3029;
+  --hull-hover: #20392f;
+  --well: #0b1713;
+  --ink: #10201b;
+  --rule: #335247;
+  --rule-strong: #4a7061;
+  --paper: #f1f7f3;
+  --graphite: #a3bcb0;
+  --key: #f4faf6;
+  --on-key: #0b3527;
+
+  /* Enamel surfaces (the same in both themes) */
+  --enamel: #0b4a37;
+  --enamel-hover: #13614a;
+  --enamel-well: #083a2b;
+  --enamel-rule: #2b7a61;
+  --enamel-paper: #f4faf6;
+  --enamel-graphite: #b4d8c8;
 
   /* Semantic flow colours */
   --flow-request: #4cc9f0;
   --flow-response: #3dd68c;
   --flow-warning: #f5b83d;
-  --flow-error: #f2577a;
-  --flow-selection: #a78bfa;
+  --flow-error: #ff7d97;
+  --flow-selection: #b9a2ff;
+
+  /* Filled badges over the scene (the same in both themes) */
+  --badge-warning: #ffc34d;
+  --on-badge-warning: #2e1f00;
+  --badge-error: #c01c43;
+  --on-badge-error: #ffffff;
+
+  /* Part names in text are underlined in their part's colour: the scene's colour, or the
+     nearest shade that keeps 3:1 on the surfaces behind it. */
+  --kind-client: #ff8f45;
+  --kind-mobile: #9e76f7;
+  --kind-service: #4b8cf7;
+  --kind-database: #10b981;
+  --kind-gateway: #84cc16;
+  --kind-identity: #db51f0;
+  --kind-breaker: #8390a2;
+  --kind-hop: #94a3b8;
+  --kind-widget: #f472b6;
+  --kind-cache: #1c9ab8;
+  --kind-bucket: #eab308;
+  --kind-document: #d6d3d1;
 
   /* shadcn/ui semantic mapping */
   --background: var(--hull);
@@ -39,11 +73,11 @@
   --card-foreground: var(--paper);
   --popover: var(--hull-raised);
   --popover-foreground: var(--paper);
-  --primary: var(--paper);
-  --primary-foreground: var(--hull);
+  --primary: var(--key);
+  --primary-foreground: var(--on-key);
   --secondary: var(--hull-hover);
   --secondary-foreground: var(--paper);
-  --muted: var(--hull-raised);
+  --muted: var(--hull-hover);
   --muted-foreground: var(--graphite);
   --accent: var(--hull-hover);
   --accent-foreground: var(--paper);
@@ -71,52 +105,115 @@
   color-scheme: dark;
 }
 
-/* Light theme: a cool off-white workspace, white raised surfaces, ink text. Flow colours are
-   darker so they keep their contrast on light backgrounds. */
+/* Light theme: white panels around a pale green canvas. Flow colours are darker so they keep
+   their contrast as text. */
 :root[data-theme="light"] {
-  --hull: #eef2f8;
+  --hull: #ffffff;
   --hull-raised: #ffffff;
-  --hull-hover: #e3e9f3;
-  --ink: #f8fafd;
-  --rule: #d5ddea;
-  --rule-strong: #b8c4d8;
-  --paper: #1d2638;
-  --graphite: #5b6880;
+  --hull-hover: #d6e4dc;
+  --well: #e6eeea;
+  --ink: #eef4f0;
+  --rule: #c0d2c8;
+  --rule-strong: #9fb8ac;
+  --paper: #10291f;
+  --graphite: #4b665a;
+  --key: #0b4a37;
+  --on-key: #ffffff;
 
-  --flow-request: #0ea5e9;
-  --flow-response: #16a34a;
-  --flow-warning: #d97706;
-  --flow-error: #e11d48;
+  --flow-request: #0369a1;
+  --flow-response: #15803d;
+  --flow-warning: #92500a;
+  --flow-error: #be123c;
   --flow-selection: #6d28d9;
+
+  --kind-client: #d6783a;
+  --kind-mobile: #8b5cf6;
+  --kind-service: #3b82f6;
+  --kind-database: #0ea674;
+  --kind-gateway: #679f11;
+  --kind-identity: #d946ef;
+  --kind-breaker: #64748b;
+  --kind-hop: #8593a6;
+  --kind-widget: #e069a7;
+  --kind-cache: #0891b2;
+  --kind-bucket: #b78c06;
+  --kind-document: #928f8e;
 
   color-scheme: light;
 }
 
+/*
+ * Enamel surface: everything inside reads white on bottle green, whatever the theme. The
+ * shadcn/ui tokens the controls inside use are repeated, because they resolve on :root.
+ */
+.enamel {
+  --hull: var(--enamel);
+  --hull-raised: var(--enamel-well);
+  --hull-hover: var(--enamel-hover);
+  --well: var(--enamel-well);
+  --rule: var(--enamel-rule);
+  --rule-strong: var(--enamel-rule);
+  --paper: var(--enamel-paper);
+  --graphite: var(--enamel-graphite);
+  --key: var(--enamel-paper);
+  --on-key: var(--enamel);
+  --flow-request: #4cc9f0;
+  --flow-response: #3dd68c;
+  --flow-warning: #f5b83d;
+  --flow-error: #ff98ac;
+  --flow-selection: #d3c6ff;
+  --kind-client: #ff8f45;
+  --kind-mobile: #9e76f7;
+  --kind-service: #4b8cf7;
+  --kind-database: #10b981;
+  --kind-gateway: #84cc16;
+  --kind-identity: #db51f0;
+  --kind-breaker: #8390a2;
+  --kind-hop: #94a3b8;
+  --kind-widget: #f472b6;
+  --kind-cache: #1c9ab8;
+  --kind-bucket: #eab308;
+  --kind-document: #d6d3d1;
+  --foreground: var(--enamel-paper);
+  --muted: var(--enamel-hover);
+  --muted-foreground: var(--enamel-graphite);
+  --border: var(--enamel-rule);
+  --input: var(--enamel-rule);
+  --ring: var(--flow-selection);
+  background: var(--enamel);
+  color: var(--enamel-paper);
+}
+
 @theme inline {
   /* Fonts (loaded with next/font in app/layout.tsx) */
-  --font-sans: var(--font-plex-sans), var(--font-noto-sinhala);
-  --font-heading: var(--font-plex-sans), var(--font-noto-sinhala);
-  --font-condensed: var(--font-plex-condensed), var(--font-noto-sinhala);
+  --font-sans: var(--font-national-park), var(--font-noto-sinhala), system-ui, sans-serif;
+  --font-heading: var(--font-sans);
   --font-mono: var(--font-plex-mono);
 
-  /* Type scale: 12 / 13 / 14 / 15 (reading) / 20 / 28 */
-  --text-label: 0.75rem;
-  --text-label--line-height: 1rem;
-  --text-caption: 0.8125rem;
-  --text-caption--line-height: 1.125rem;
-  --text-ui: 0.875rem;
-  --text-ui--line-height: 1.25rem;
-  --text-reading: 0.9375rem;
+  /* Type scale: 13 / 14 / 15 / 16.5 (reading) / 26 */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.125rem;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.3rem;
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.375rem;
+  --text-reading: 1.03125rem;
   --text-reading--line-height: 1.6;
-  --text-title: 1.25rem;
-  --text-title--line-height: 1.75rem;
-  --text-display: 1.75rem;
-  --text-display--line-height: 2.125rem;
+  --text-title: 1.625rem;
+  --text-title--line-height: 1.15;
 
   /* Palette as Tailwind colours */
   --color-hull: var(--hull);
   --color-hull-raised: var(--hull-raised);
   --color-hull-hover: var(--hull-hover);
+  --color-well: var(--well);
+  --color-enamel: var(--enamel);
+  --color-key: var(--key);
+  --color-on-key: var(--on-key);
+  --color-badge-warning: var(--badge-warning);
+  --color-on-badge-warning: var(--on-badge-warning);
+  --color-badge-error: var(--badge-error);
+  --color-on-badge-error: var(--on-badge-error);
   --color-ink: var(--ink);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
@@ -184,7 +281,7 @@
     background: color-mix(in oklab, var(--flow-selection) 40%, transparent);
   }
   :focus-visible {
-    outline: 2px solid var(--flow-selection);
+    outline: 3px solid var(--flow-selection);
     outline-offset: 2px;
   }
   /* Search fields provide their own labelled clear button. */

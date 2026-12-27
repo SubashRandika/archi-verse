@@ -22,14 +22,14 @@ test.describe("concept navigation", () => {
   }) => {
     await gotoReady(page, "/learn/api-gateway");
     await nav(page)
-      .getByRole("button", { name: /^Caching Architecture/ })
+      .getByRole("button", { name: /^Caching/ })
       .click();
     await nav(page).getByRole("link", { name: /^ETag/ }).click();
 
     await expect(page).toHaveURL(/\/learn\/etag$/);
     await expect(page.getByRole("heading", { level: 1, name: "ETag" })).toBeVisible();
     // The previously expanded API category is still open: the layout persisted.
-    await expect(nav(page).getByRole("button", { name: /^API Integration/ })).toHaveAttribute(
+    await expect(nav(page).getByRole("button", { name: /^APIs/ })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
@@ -42,7 +42,7 @@ test.describe("concept navigation", () => {
     await expect(nav(page).getByRole("link", { name: /^Rate Limiting/ })).toBeVisible();
     await expect(breaker).toHaveCount(0);
     await nav(page)
-      .getByRole("button", { name: /^Resilience, Reliability/ })
+      .getByRole("button", { name: /^Resilience/ })
       .click();
     await expect(breaker).toHaveCount(1);
     await breaker.click();

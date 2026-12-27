@@ -8,6 +8,11 @@ const currentStepTitle = () =>
   within(screen.getByRole("list", { name: "Timeline" })).getByRole("button", { current: "step" });
 
 describe("PlaybackDock", () => {
+  const { ResizeObserver } = window;
+  afterEach(() => {
+    window.ResizeObserver = ResizeObserver;
+  });
+
   it("starts on the first step of the main path, grouped in four chapters", () => {
     renderInStudio(<PlaybackDock />);
     // Step changes are announced with the position and the title.
@@ -52,30 +57,61 @@ describe("PlaybackDock", () => {
     expect(currentStepTitle()).toHaveAccessibleName("Step 1: Meet the client");
   });
 
-  it("switches to a scenario and back to the step it branches from", async () => {
+  it("shows every scenario as a branch, and returns to the main path at any stop", async () => {
     const user = userEvent.setup();
     renderInStudio(<PlaybackDock />);
 
-    await user.click(screen.getByRole("button", { name: "Scenario, Main path" }));
-    await user.click(await screen.findByRole("menuitemradio", { name: /^401 Unauthorized/ }));
-
+    // The path being played is "Timeline"; the others go by their own name.
+    await user.click(screen.getByRole("button", { name: "Scenario, 401 Unauthorized" }));
     expect(
       within(controls()).getByText("Step 1 of 3: An expired token arrives"),
     ).toBeInTheDocument();
     expect(currentStepTitle()).toHaveAccessibleName("Step 1: An expired token arrives");
-    expect(controls()).toHaveTextContent("401 Unauthorized");
+    expect(screen.getByRole("button", { name: "Scenario, 401 Unauthorized" })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
 
-    await user.click(screen.getByRole("button", { name: "Scenario, 401 Unauthorized" }));
-    await user.click(await screen.findByRole("menuitemradio", { name: /^Main path/ }));
-
+    const mainPath = screen.getByRole("list", { name: "Main path" });
+    await user.click(within(mainPath).getByRole("button", { name: "Step 5: Authentication" }));
     expect(currentStepTitle()).toHaveAccessibleName("Step 5: Authentication");
+    expect(
+      within(screen.getByRole("list", { name: "Scenario: 401 Unauthorized" })).getAllByRole(
+        "button",
+      ),
+    ).toHaveLength(3);
   });
 
-  it("shows the current step's progress track", () => {
+  it("becomes one line with scenario buttons in a narrow studio", async () => {
+    window.ResizeObserver = class {
+      constructor(private notify: ResizeObserverCallback) {}
+      observe() {
+        this.notify([{ contentRect: { width: 354 } } as ResizeObserverEntry], this);
+      }
+      unobserve() {}
+      disconnect() {}
+    };
+    const user = userEvent.setup();
     renderInStudio(<PlaybackDock />);
-    expect(within(currentStepTitle()).getByTestId("step-progress")).toHaveStyle({
-      transform: "scaleX(0)",
-    });
+    expect(screen.queryByRole("list", { name: /^Scenario: / })).not.toBeInTheDocument();
+    const mainPath = screen.getByRole("button", { name: "Main path" });
+    expect(mainPath).toHaveAttribute("aria-current", "true");
+
+    await user.click(screen.getByRole("button", { name: "Scenario, 401 Unauthorized" }));
+    expect(currentStepTitle()).toHaveAccessibleName("Step 1: An expired token arrives");
+
+    // Back to the stop the scenario branches from.
+    await user.click(mainPath);
+    expect(currentStepTitle()).toHaveAccessibleName("Step 5: Authentication");
+    expect(mainPath).toHaveFocus();
+  });
+
+  it("shows how much of the current step has played, also on the last one", async () => {
+    const user = userEvent.setup();
+    renderInStudio(<PlaybackDock />);
+    expect(screen.getByTestId("step-progress")).toHaveStyle({ transform: "scaleX(0)" });
+    await user.click(screen.getByRole("button", { name: "Step 12: The full lifecycle" }));
+    expect(within(currentStepTitle()).getByTestId("step-progress")).toBeInTheDocument();
   });
 
   it("changes the playback speed", async () => {

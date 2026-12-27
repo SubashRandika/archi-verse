@@ -76,7 +76,7 @@ export const learningModuleSchema: z.ZodType<LearningModule> = z.object({
           position: vec3,
           stages: z.array(z.object({ id, label: z.string().min(2) })).optional(),
           decorative: z.boolean().optional(),
-          labelPlacement: z.enum(["above", "right", "below"]).optional(),
+          labelPlacement: z.enum(["above", "right", "below", "left"]).optional(),
         }),
       )
       .min(2),

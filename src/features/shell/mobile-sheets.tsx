@@ -25,7 +25,7 @@ interface SheetProps {
 export function NavigationSheet({ open, onOpenChange, children }: SheetProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="left" className="w-[min(88vw,22rem)] gap-0 bg-hull p-0">
+      <SheetContent side="left" className="enamel w-[min(88vw,22rem)] gap-0 p-0">
         <SheetTitle className="sr-only">Learning navigation</SheetTitle>
         <SheetDescription className="sr-only">Browse categories and concepts.</SheetDescription>
         {children}

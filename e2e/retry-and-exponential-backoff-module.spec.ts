@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test } from "./support";
+import { gotoReady, moduleTest as test, openScenario } from "./support";
 
 /**
  * The Retry and Exponential Backoff module end to end, in the built app. Every step and scenario
@@ -54,8 +54,7 @@ test.describe("Retry and Exponential Backoff module", () => {
 
   test("plays a scenario and returns to the step it branches from", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^The server says when/ }).click();
+    await openScenario(page, "The server says when");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: A 503 with Retry-After");
 
     await timeline(page)

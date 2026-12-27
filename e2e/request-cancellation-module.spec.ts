@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { gotoReady, moduleTest as test, seesBriefly } from "./support";
+import { gotoReady, moduleTest as test, openScenario, seesBriefly } from "./support";
 
 /**
  * The Request Cancellation module end to end, in the built app. Every step and scenario step is
@@ -77,8 +77,7 @@ test.describe("Request Cancellation module", () => {
 
   test("ignores old answers, then answers without prices at the deadline", async ({ page }) => {
     await openModule(page);
-    await page.getByRole("button", { name: /^Scenario, / }).click();
-    await page.getByRole("menuitemradio", { name: /^Just ignore the old answer/ }).click();
+    await openScenario(page, "Just ignore the old answer");
     await expect(currentStep(page)).toHaveAccessibleName("Step 1: Right answer, same traffic");
     await expect(sceneLabels(page)).toContainText("answers ignored × 5", { timeout: 20_000 });
     await expect(sceneLabels(page)).toContainText("searches × 6");

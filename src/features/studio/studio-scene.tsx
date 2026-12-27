@@ -17,21 +17,26 @@ import {
 } from "react";
 import { IconButton } from "@/components/icon-button";
 import type { LearningModule } from "@/content/modules";
-import { type Bounds, componentsBounds, labelAnchor } from "@/engine/primitives";
+import { type Bounds, componentsBounds } from "@/engine/primitives";
 import {
   CameraRig,
   type CameraRigHandle,
   createLabelElements,
   LabelLayer,
   type LabelElements,
+  LabelPlacer,
   LabelProjector,
-  type Padding,
   SceneCanvas,
   type SceneLabel,
   SceneView,
 } from "@/engine/scene";
 import { PerfOverlay } from "@/engine/scene/perf-overlay";
-import { type CompiledTimeline, compileTimeline, TimelineController } from "@/engine/timeline";
+import {
+  type CompiledTimeline,
+  compileTimeline,
+  labelStates,
+  TimelineController,
+} from "@/engine/timeline";
 import { usePreferencesStore } from "@/features/preferences/preferences-store";
 import { useResolvedTheme } from "@/features/preferences/use-resolved-theme";
 import type { StatusBadge } from "@/lib/scene-spec";
@@ -43,19 +48,20 @@ import {
   useStudioSession,
   useStudioSessionStore,
 } from "./studio-session";
-import { useModuleLabels } from "./module-labels";
+import { badgeText, useModuleLabels } from "./module-labels";
+import {
+  badgeTexts,
+  framePadding,
+  stepBounds,
+  stepFraming,
+  stepWires,
+  ZOOM_RANGE,
+} from "./step-view";
 import { allSteps, globalStepIndex, locateStep, trackSteps } from "./tracks";
-
-/** Space kept clear when framing: the header line at the top, the playback dock below. */
-const FRAME_PADDING: Padding = { top: 72, right: 48, bottom: 150, left: 48 };
 
 const noSubscription = () => () => {};
 const readPerfFlag = () => new URLSearchParams(window.location.search).has("perf");
 
-/**
- * Labels sit above a component's top back corner: in the isometric view that is its highest
- * point on screen, so the label never covers the component itself.
- */
 /** The step the scene shows for a session state (none in explore mode). */
 function sceneStep(
   learningModule: LearningModule,
@@ -100,23 +106,15 @@ export default function StudioScene({ onContextLost }: { onContextLost: () => vo
   }, [step]);
 
   // Badge texts follow the learner's language; the timeline only holds badge references.
-  const badgeTexts = useModuleLabels().badges;
-  const formatBadge = useCallback(
-    (badge: StatusBadge) =>
-      (badgeTexts[badge.id] ?? badge.id).replace("{count}", String(badge.count ?? "")),
-    [badgeTexts],
-  );
+  const texts = useModuleLabels().badges;
+  const formatBadge = useCallback((badge: StatusBadge) => badgeText(texts, badge), [texts]);
 
   const labels = useMemo<SceneLabel[]>(
     () =>
       learningModule.layout.components
         .filter((component) => !component.decorative)
         .map((component) => ({
-          id: component.id,
-          text: component.label,
-          anchor: labelAnchor(component, component.labelPlacement),
-          placement: component.labelPlacement ?? "above",
-          aboveAnchor: component.labelPlacement ? labelAnchor(component) : undefined,
+          component,
           channel: compiled.channels.components[component.id],
           tone:
             component.id === selectedId
@@ -128,27 +126,38 @@ export default function StudioScene({ onContextLost }: { onContextLost: () => vo
     [learningModule, compiled, selectedId, dimmed],
   );
 
-  const sceneBounds = useMemo(
-    () => componentsBounds(learningModule.layout.components)!,
-    [learningModule],
-  );
+  const { components } = learningModule.layout;
+  const sceneBounds = useMemo(() => componentsBounds(components)!, [components]);
   /** What the camera should frame: the step's components in guided mode, everything otherwise. */
   const boundsFor = useCallback(
-    (state: Pick<StudioSessionState, "mode" | "trackId" | "stepIndex">): Bounds => {
-      const current = sceneStep(learningModule, state);
-      if (!current) return sceneBounds;
-      const ids = new Set(current.scene.frame ?? current.scene.focus);
-      return (
-        componentsBounds(learningModule.layout.components.filter((c) => ids.has(c.id))) ??
-        sceneBounds
-      );
-    },
-    [learningModule, sceneBounds],
+    (state: Pick<StudioSessionState, "mode" | "trackId" | "stepIndex">) =>
+      stepBounds(learningModule.layout, sceneStep(learningModule, state)),
+    [learningModule],
   );
+  const stage = useRef<HTMLDivElement>(null);
+  /** The badge texts of the step, for finding a place for every label. */
+  const stepBadges = useMemo(
+    () => (step ? badgeTexts(labelStates(learningModule.layout, step.scene), texts) : [{}]),
+    [learningModule, step, texts],
+  );
+  const frame = useCallback(
+    (size: { width: number; height: number }) => stepFraming(learningModule.layout, step, size),
+    [learningModule, step],
+  );
+  const wires = useMemo(() => stepWires(learningModule.layout, step), [learningModule, step]);
+  /** The sign and the buttons that float over the canvas. */
+  const canvasControls = useCallback(() => {
+    const canvas = stage.current?.getBoundingClientRect();
+    if (!canvas) return [];
+    const controls = stage.current?.parentElement?.querySelectorAll("[data-canvas-control]") ?? [];
+    return [...controls].map((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x: x - canvas.x, y: y - canvas.y, width, height };
+    });
+  }, []);
 
   const theme = useResolvedTheme();
   const rig = useRef<CameraRigHandle>(null);
-  const stage = useRef<HTMLDivElement>(null);
   const labelElements = useRef<LabelElements>(createLabelElements());
   const description = `Isometric 3D diagram of ${learningModule.layout.components
     .filter((c) => !c.decorative)
@@ -179,20 +188,34 @@ export default function StudioScene({ onContextLost }: { onContextLost: () => vo
               store.getState().inspectMessage(messageId);
             }}
           />
-          <CameraRig ref={rig} sceneBounds={sceneBounds} padding={FRAME_PADDING} />
+          <CameraRig
+            ref={rig}
+            sceneBounds={sceneBounds}
+            padding={framePadding}
+            zoomRange={ZOOM_RANGE}
+          />
           <CameraDirector rig={rig} boundsFor={boundsFor} animate={!reducedMotion} />
           <TimelineDriver compiled={compiled} learningModule={learningModule} />
+          <LabelPlacer
+            labels={labels}
+            dimmed={dimmed}
+            elementsRef={labelElements}
+            states={stepBadges}
+            frame={frame}
+            controls={canvasControls}
+            wires={wires}
+          />
           <LabelProjector labels={labels} elementsRef={labelElements} formatBadge={formatBadge} />
         </SceneCanvas>
       </div>
       <LabelLayer labels={labels} elementsRef={labelElements} />
 
-      <div className="absolute top-5 right-5 z-20">
+      <div data-canvas-control="" className="absolute right-3 bottom-3 z-20">
         <IconButton
           label="Reset view"
           icon={<Scan />}
           tooltipSide="left"
-          className="bg-hull-raised/80 text-graphite hover:text-paper"
+          className="bg-hull text-graphite hover:text-paper"
           onClick={() => rig.current?.frame(boundsFor(store.getState()), !reducedMotion)}
         />
       </div>
@@ -231,6 +254,7 @@ function TimelineDriver({
     const controller = new TimelineController(compiled, {
       onUpdate: (_, stepProgress) => {
         progress.set(stepProgress);
+        store.getState().showBadges(controller.badgesShown);
         invalidate();
       },
       onStepEnd: (globalIndex) => {
@@ -287,7 +311,7 @@ function CameraDirector({
   animate,
 }: {
   rig: RefObject<CameraRigHandle | null>;
-  boundsFor: (state: StudioSessionState) => Bounds;
+  boundsFor: (state: StudioSessionState) => Bounds[];
   animate: boolean;
 }) {
   const store = useStudioSessionStore();
