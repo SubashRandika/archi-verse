@@ -189,3 +189,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [redundancy.text.md](docs/modules/redundancy.text.md)
 - [Health Checks module](docs/modules/health-checks.md) — objectives and scene notes; text in
   [health-checks.text.md](docs/modules/health-checks.text.md)
+- [Availability and Reliability module](docs/modules/availability-and-reliability.md) — objectives and scene notes; text in
+  [availability-and-reliability.text.md](docs/modules/availability-and-reliability.text.md)
