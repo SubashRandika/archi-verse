@@ -102,7 +102,15 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "observability",
       title: "Observability",
-      keywords: ["telemetry", "monitoring"],
+      moduleId: "observability",
+      keywords: [
+        "telemetry",
+        "monitoring",
+        "logs, metrics and traces",
+        "trace ID",
+        "sampling",
+        "alerts",
+      ],
     },
     {
       id: "logging",

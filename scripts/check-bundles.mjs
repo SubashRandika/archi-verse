@@ -86,6 +86,7 @@ const PAGES = {
   "/learn/health-checks (module)": "learn/health-checks.html",
   "/learn/availability-and-reliability (module)": "learn/availability-and-reliability.html",
   "/learn/disaster-recovery (module)": "learn/disaster-recovery.html",
+  "/learn/observability (module)": "learn/observability.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
