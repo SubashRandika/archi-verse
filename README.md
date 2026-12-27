@@ -185,3 +185,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   notes; text in [progressive-enhancement.text.md](docs/modules/progressive-enhancement.text.md)
 - [Fault Tolerance module](docs/modules/fault-tolerance.md) — objectives and scene notes; text in
   [fault-tolerance.text.md](docs/modules/fault-tolerance.text.md)
+- [Redundancy module](docs/modules/redundancy.md) — objectives and scene notes; text in
+  [redundancy.text.md](docs/modules/redundancy.text.md)

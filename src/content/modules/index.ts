@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { redundancyModule } from "./redundancy/structure";
 import { faultToleranceModule } from "./fault-tolerance/structure";
 import { progressiveEnhancementModule } from "./progressive-enhancement/structure";
 import { gracefulDegradationModule } from "./graceful-degradation/structure";
@@ -65,6 +66,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [redundancyModule.id]: redundancyModule,
   [faultToleranceModule.id]: faultToleranceModule,
   [progressiveEnhancementModule.id]: progressiveEnhancementModule,
   [gracefulDegradationModule.id]: gracefulDegradationModule,
