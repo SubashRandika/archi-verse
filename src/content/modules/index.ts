@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { disasterRecoveryModule } from "./disaster-recovery/structure";
 import { availabilityAndReliabilityModule } from "./availability-and-reliability/structure";
 import { healthChecksModule } from "./health-checks/structure";
 import { redundancyModule } from "./redundancy/structure";
@@ -68,6 +69,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [disasterRecoveryModule.id]: disasterRecoveryModule,
   [availabilityAndReliabilityModule.id]: availabilityAndReliabilityModule,
   [healthChecksModule.id]: healthChecksModule,
   [redundancyModule.id]: redundancyModule,
