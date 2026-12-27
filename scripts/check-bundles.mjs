@@ -84,6 +84,7 @@ const PAGES = {
   "/learn/fault-tolerance (module)": "learn/fault-tolerance.html",
   "/learn/redundancy (module)": "learn/redundancy.html",
   "/learn/health-checks (module)": "learn/health-checks.html",
+  "/learn/availability-and-reliability (module)": "learn/availability-and-reliability.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

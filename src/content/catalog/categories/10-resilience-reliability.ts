@@ -90,7 +90,8 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "availability-and-reliability",
       title: "Availability and Reliability",
-      keywords: ["SLA", "SLO", "SLI", "uptime", "nines"],
+      moduleId: "availability-and-reliability",
+      keywords: ["SLA", "SLO", "SLI", "uptime", "nines", "error budget", "MTTR"],
     },
     {
       id: "disaster-recovery",
