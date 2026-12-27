@@ -83,6 +83,7 @@ const PAGES = {
   "/learn/progressive-enhancement (module)": "learn/progressive-enhancement.html",
   "/learn/fault-tolerance (module)": "learn/fault-tolerance.html",
   "/learn/redundancy (module)": "learn/redundancy.html",
+  "/learn/health-checks (module)": "learn/health-checks.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
