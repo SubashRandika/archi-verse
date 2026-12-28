@@ -1,8 +1,11 @@
 export {
   badgeOf,
+  lookOf,
   compileTimeline,
   type CompiledTimeline,
   type CompileOptions,
+  type LensChannel,
+  type TimelineLayout,
   type ComponentChannel,
   type StageChannel,
   type WireChannel,

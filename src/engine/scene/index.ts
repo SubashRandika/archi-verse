@@ -4,14 +4,8 @@
  */
 export { type CameraRigHandle, CameraRig } from "./camera-rig";
 export { computeFraming, type Framing, type Padding, projector } from "./framing";
-export {
-  createLabelElements,
-  LabelLayer,
-  type LabelElements,
-  LabelPlacer,
-  LabelProjector,
-  type SceneLabel,
-} from "./labels";
+export { createLabelElements, LabelLayer, type LabelElements } from "./label-layer";
+export { LabelPlacer, LabelProjector, type SceneLabel } from "./labels";
 export {
   type PartRole,
   roleColor,

@@ -2,10 +2,11 @@ import gsap from "gsap";
 import {
   type ActivityTone,
   BEAT_DEFAULTS,
+  type BoardLook,
+  type ComponentStage,
   type ComponentStatus,
   type LinkState,
   type FlowKind,
-  type SceneLayout,
   type StatusBadge,
   type StatusTone,
   type StepScene,
@@ -56,12 +57,23 @@ export interface ComponentChannel {
   readonly badges: readonly (StatusBadge | undefined)[];
   /** Label of the stage currently busy ("" when none); shown as a badge. */
   stageLabel: string;
+  /**
+   * What a board part shows, as an index in `looks` (0: its resting look). A number, because
+   * GSAP takes a look such as "orange" for a colour and rewrites it.
+   */
+  look: number;
+  readonly looks: readonly (BoardLook | undefined)[];
   readonly stages: Readonly<Record<string, StageChannel>>;
 }
 
 /** The badge a component shows now (`undefined` when none). Its text depends on the language. */
 export function badgeOf(channel: ComponentChannel): StatusBadge | undefined {
   return channel.badges[channel.badge];
+}
+
+/** What a board part shows now, or undefined for its resting look. */
+export function lookOf(channel: ComponentChannel): BoardLook | undefined {
+  return channel.looks[channel.look];
 }
 
 export interface WireChannel {
@@ -78,7 +90,16 @@ export interface WireChannel {
   flow: FlowKind;
 }
 
+/** The X-ray lens of a board, in board units. */
+export interface LensChannel {
+  x: number;
+  y: number;
+  /** 1 while it is on the board, else 0. */
+  visible: number;
+}
+
 export interface SceneChannels {
+  readonly lens: LensChannel;
   readonly packets: readonly PacketChannel[];
   readonly components: Readonly<Record<string, ComponentChannel>>;
   readonly wires: Readonly<Record<string, WireChannel>>;
@@ -130,8 +151,17 @@ export function stepLabel(index: number) {
   return `step-${index}`;
 }
 
+/** What the timeline needs to know about a 3D scene or a board. */
+export interface TimelineLayout {
+  readonly components: readonly {
+    readonly id: string;
+    readonly stages?: readonly ComponentStage[];
+  }[];
+  readonly connections: readonly { readonly id: string }[];
+}
+
 export function compileTimeline(
-  layout: SceneLayout,
+  layout: TimelineLayout,
   steps: readonly { readonly scene: StepScene }[],
   { reducedMotion = false }: CompileOptions = {},
 ): CompiledTimeline {
@@ -150,6 +180,11 @@ export function compileTimeline(
     badges.push(value);
     return badgeKeys.push(key) - 1;
   };
+  const looks: (BoardLook | undefined)[] = [undefined];
+  const lookIndex = (value: BoardLook | undefined) => {
+    const index = looks.indexOf(value);
+    return index !== -1 ? index : looks.push(value) - 1;
+  };
   const components: Record<string, ComponentChannel> = Object.fromEntries(
     layout.components.map((component) => [
       component.id,
@@ -160,6 +195,9 @@ export function compileTimeline(
         badge: 0,
         badges,
         stageLabel: "",
+        // The start of the timeline is not rendered before the playhead first moves.
+        look: lookIndex(steps[0]?.scene.initial?.looks?.[component.id]),
+        looks,
         stages: Object.fromEntries(
           (component.stages ?? []).map((stage) => [
             stage.id,
@@ -175,6 +213,7 @@ export function compileTimeline(
       { activity: 0, open: 0, broken: 0, flow: "request" } satisfies WireChannel,
     ]),
   );
+  const lens: LensChannel = { x: 0, y: 0, visible: 0 };
   const packets: PacketChannel[] = [];
   const spans: StepSpan[] = [];
   const travelEase = reducedMotion ? jump : "power1.inOut";
@@ -228,11 +267,14 @@ export function compileTimeline(
     // any step shows the same thing as playing up to it.
     for (const [id, channel] of Object.entries(components)) {
       setStatus(channel, step.scene.initial?.status?.[id], start);
+      at(channel, { look: lookIndex(step.scene.initial?.looks?.[id]) }, start);
     }
     for (const [id, wire] of Object.entries(wires)) {
       setLink(wire, step.scene.initial?.links?.[id], start);
       at(wire, { flow: calmFlow(step.scene, id) }, start);
     }
+    at(lens, { visible: 0 }, start);
+    let lensShown = false;
     time += STEP_LEAD_IN;
     let last = time;
     const badgeTimes: number[] = [];
@@ -307,6 +349,23 @@ export function compileTimeline(
         case "link":
           setLink(wireAt(beat.connection, stepIndex), beat.state, time);
           break;
+        case "look":
+          at(componentAt(beat.component, stepIndex), { look: lookIndex(beat.look) }, time);
+          break;
+        case "lens": {
+          if (!beat.to) {
+            at(lens, { visible: 0 }, time);
+            lensShown = false;
+            break;
+          }
+          const [x, y] = beat.to;
+          const duration = beat.duration ?? BEAT_DEFAULTS.lens;
+          if (lensShown) timeline.to(lens, { x, y, duration, ease: travelEase }, time);
+          else at(lens, { x, y, visible: 1 }, time);
+          lensShown = true;
+          time += duration;
+          break;
+        }
         case "wait":
           time += beat.duration;
           break;
@@ -320,5 +379,5 @@ export function compileTimeline(
   // Make sure the timeline is as long as the last hold, even if it ends with a wait.
   timeline.set({}, {}, time);
 
-  return { timeline, channels: { packets, components, wires }, steps: spans };
+  return { timeline, channels: { packets, components, wires, lens }, steps: spans };
 }

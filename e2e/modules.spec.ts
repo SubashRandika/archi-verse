@@ -41,7 +41,9 @@ for (const learningModule of Object.values(modules)) {
     test("opens every step of the main path", async ({ page }) => {
       const errors = collectErrors(page);
       await gotoReady(page, `/learn/${learningModule.id}`);
-      await expect(page.locator("[data-scene-stage] canvas")).toBeVisible();
+      await expect(
+        page.locator("[data-scene-stage]").locator("canvas, [data-board]"),
+      ).toBeVisible();
 
       const count = learningModule.steps.length;
       await visitSteps(page, count, (n) => new RegExp(`Step ${n} of ${count}`));

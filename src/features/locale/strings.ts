@@ -26,7 +26,9 @@ const en = {
 
   // Scene
   sceneComponents: "Scene components",
-  loadingScene: "Loading the 3D scene…",
+  loadingScene: "Loading the scene…",
+  /** The X-ray lens of a board, for screen readers. */
+  lens: "X-ray lens. Drag it, or move it with the arrow keys.",
   staticDrawing: (parts: string) => `Drawing of the architecture: ${parts}.`,
   noWebgl:
     "This browser can’t show the 3D view, so this is a static drawing. Steps and explanations still work.",
@@ -112,7 +114,8 @@ const si: StudioStrings = {
   themeButton: (name) => `තේමාව, ${name}`,
 
   sceneComponents: "Scene එකේ කොටස්",
-  loadingScene: "3D scene එක load වෙනවා…",
+  loadingScene: "Scene එක load වෙනවා…",
+  lens: "X-ray lens එක. ඇදගෙන යන්න, නැත්නම් arrow keys වලින් ගෙනියන්න.",
   staticDrawing: (parts: string) => `Architecture එකේ චිත්‍රය: ${parts}.`,
   noWebgl:
     "මේ browser එකට 3D view එක පෙන්නන්න බැහැ, ඒ නිසා මේ තියෙන්නේ සරල චිත්‍රයක්. පියවර සහ පැහැදිලි කිරීම් තවමත් වැඩ කරනවා.",

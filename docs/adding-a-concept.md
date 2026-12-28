@@ -15,7 +15,10 @@ before writing code. It covers:
 2. **Learning objectives**: what the learner can explain afterwards (4–6 points).
 3. **Beginner level**: the everyday analogy that will run through every step.
 4. **Advanced level**: the technical points, numbers and trade-offs worth showing.
-5. **Parts of the scene**: the components and connections. Reuse the existing shapes
+5. **The visual window**: a 3D scene or a 2D board (ADR-0013). Does the learner need to see
+   _inside_ the parts? Then a board. Is it about what travels _between_ them? Then 3D. The plan
+   says which one, and why.
+6. **Parts of the scene**: the components and connections. Reuse the existing shapes
    (`client`, `mobile`, `gateway`, `service`, `database`, `identity`, `breaker`, `hop`, `widget`
    for a UI component, `cache` for any in-memory store, `bucket` for an allowance of tokens,
    `document` for a file such as an API description) where they fit. Add a new kind (`COMPONENT_KINDS` in `lib/scene-spec`) only when no existing shape
@@ -29,23 +32,29 @@ before writing code. It covers:
      is the token `bucket` (`#eab308`, approved 2026-11-29): its tokens are coins, and gold
      makes that obvious; its empty state still reads clearly through the amber warning ring
      and its "empty" badge.
-6. **The 3D picture**: a sketch of the layout on the grid, which parts each step focuses on.
-7. **Animations and interactions**: per step, the beats (packets, work, statuses, badges) and
+     On a board, a part names a drawing and shows one of its looks (`BOARD_DRAWINGS` in
+     `lib/scene-spec`, drawn in `src/engine/board/drawings.tsx`). A new drawing needs a size, a
+     complete first look, text of at least `DRAWING_FONT`, and no flow colours.
+7. **The picture**: a sketch of the layout, on the grid (3D) or in board units (2D), and which
+   parts each step focuses on.
+8. **Animations and interactions**: per step, the beats (packets, work, statuses, badges) and
    what to click. A status can also mark stages as used up, so their parts fade out until a
    later status leaves them out (the token bucket's tokens: `status(id, tone, badge, used)`).
    A connection that stays open (a WebSocket) is `link(id, "open")`; `"broken"` marks a
    dropped one and `null` closes it. Steps can start with links set through `initial.links`.
    An `"error"` packet turns its wire red until a normal packet uses that wire or the step ends;
-   wires that are held open keep their steady colour.
-8. **Scenarios**: the failure or alternative paths that teach something the main path cannot,
+   wires that are held open keep their steady colour. On a board, `look(id, "orange")` changes
+   what a part shows until the step ends (`initial.looks` sets the start), and `lens([x, y])`
+   moves the X-ray lens. Boards have no `signal` and `link`.
+9. **Scenarios**: the failure or alternative paths that teach something the main path cannot,
    and the main step each one branches from.
-9. **The learning sequence**: chapters and steps, each with one idea and one "watch" line.
+10. **The learning sequence**: chapters and steps, each with one idea and one "watch" line.
 
 ## 2. Build it (step 10)
 
 ```bash
 npm run new:module <concept-id>     # the id from src/content/catalog/categories
-npx prettier --write src/content
+npx prettier --write src/content/modules/<concept-id> src/content/modules/*.ts
 ```
 
 The scaffold creates `src/content/modules/<id>/`, registers it (the server registry
@@ -85,7 +94,7 @@ improvement: discuss it first.
   themselves, and `label-fit.test.ts` checks that they stay apart; when it fails, move a part a
   little or shorten a badge.
 - **The fallback**: with WebGL turned off, the drawing shows the same layout in both themes.
-- **Performance**: `npm run build && npm run check:bundles` (shell ≤ 296 KB, 3D chunk ≤ 300 KB;
+- **Performance**: `npm run build && npm run check:bundles` (shell ≤ 296 KB, 3D chunk ≤ 300 KB, 2D board ≤ 60 KB;
   the module's structure must load as its own chunk, never in a first load).
   On real hardware, `/learn/<id>?perf` shows the frame rate (60 fps while animating) and draw
   calls.

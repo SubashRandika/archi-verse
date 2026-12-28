@@ -9,6 +9,7 @@
  * - Module structures must not be in any page's first load (one lazy chunk per module).
  * - The 3D chunk = lazily loaded chunks containing three.js (found by content, since chunk
  *   names are hashes), plus any chunk only they pull in.
+ * - The 2D board (ADR-0013) = the chunks that load together with the board. No three.js there.
  *
  * Budgets: docs/ARCHITECTURE.md → Performance budgets.
  */
@@ -20,7 +21,7 @@ const OUT = "out";
 const CHUNKS = path.join(OUT, "_next/static/chunks");
 // Shell: 271 KB measured after the page-budget task (without the noModule polyfills) + 25 KB
 // headroom (ADR-0009, ADR-0011). Raising it needs approval.
-const BUDGET_KB = { shell: 296, threeChunk: 300 };
+const BUDGET_KB = { shell: 296, threeChunk: 300, board: 60 };
 const PAGES = {
   "/ (resume)": "index.html",
   "/learn/api-gateway (module)": "learn/api-gateway.html",
@@ -90,6 +91,7 @@ const PAGES = {
   "/learn/logging (module)": "learn/logging.html",
   "/learn/metrics (module)": "learn/metrics.html",
   "/learn/distributed-tracing (module)": "learn/distributed-tracing.html",
+  "/learn/design-system-architecture (board)": "learn/design-system-architecture.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
@@ -157,6 +159,27 @@ if (leaked.length > 0) {
   console.log(`\n✗ three.js found in first-load chunks: ${leaked.join(", ")}`);
 } else {
   console.log("\n✓ three.js is not in any page's first-load JS");
+}
+
+const read = (file) => readFileSync(path.join(CHUNKS, file), "utf8");
+const allChunks = readdirSync(CHUNKS).filter((file) => file.endsWith(".js"));
+const boardChunk = allChunks.find((file) => read(file).includes('"data-board":'));
+// The list of chunks that the studio loads for the board: `["static/chunks/a.js", …]`.
+const boardLoads = allChunks
+  .flatMap((file) => read(file).match(/\[(?:"static\/chunks\/[^"]+\.js",?)+\]/g) ?? [])
+  .filter((list) => boardChunk && list.includes(boardChunk))
+  .map((list) => JSON.parse(list).map((file) => path.basename(file)));
+const board = [...new Set(boardLoads.flat())].filter((file) => !allInitial.has(file));
+
+console.log("\nLazy 2D board (gzip)");
+report(
+  "2D board total",
+  kb(board.reduce((sum, file) => sum + gzipSize(path.join(CHUNKS, file)), 0)),
+  BUDGET_KB.board,
+);
+if (board.length === 0 || board.some((file) => read(file).includes("WebGLRenderer"))) {
+  failed = true;
+  console.log(board.length === 0 ? "✗ no board chunk found" : "✗ three.js found in the 2D board");
 }
 
 // Each module's structure is its own lazy chunk (ADR-0011): a new module must add nothing to

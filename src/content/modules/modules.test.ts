@@ -2,6 +2,7 @@ import { concepts } from "@/content/catalog";
 import { getModule, modules } from "./index";
 import { learningModuleSchema, moduleTextSchema } from "./schema";
 import { LOCALES } from "@/lib/locale";
+import { BOARD_DRAWINGS, isBoard } from "@/lib/scene-spec";
 import { getModuleLabels, getModuleText } from "./text";
 
 describe.each(Object.values(modules))("module $id", (learningModule) => {
@@ -77,6 +78,28 @@ describe.each(Object.values(modules))("module $id", (learningModule) => {
             stages.map((stage) => stage.id),
             step.id,
           ).toContain(beat.stage);
+        }
+      }
+    }
+  });
+
+  it("only uses what its visual window can show", () => {
+    const { layout } = learningModule;
+    const looksOf = (id: string): readonly string[] =>
+      isBoard(layout)
+        ? BOARD_DRAWINGS[layout.components.find((part) => part.id === id)!.drawing]
+        : [];
+    const notOnThisView = isBoard(layout) ? ["signal", "link"] : ["look", "lens"];
+    for (const step of allSteps) {
+      for (const [id, look] of Object.entries(step.scene.initial?.looks ?? {})) {
+        expect(componentIds, step.id).toContain(id);
+        expect(looksOf(id), `${step.id}: ${id}`).toContain(look);
+      }
+      for (const beat of step.scene.beats) {
+        expect(notOnThisView, step.id).not.toContain(beat.type);
+        if (beat.type === "look") {
+          expect(componentIds, step.id).toContain(beat.component);
+          expect(looksOf(beat.component), `${step.id}: ${beat.component}`).toContain(beat.look);
         }
       }
     }

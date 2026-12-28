@@ -2,7 +2,7 @@
 
 import { type CSSProperties, Fragment } from "react";
 import { useStudioModule, useStudioSession } from "@/features/studio/studio-session";
-import type { SceneComponent } from "@/lib/scene-spec";
+import type { LayoutPart } from "@/lib/scene-spec";
 import { usePartButton } from "./part-selection";
 import { splitNames } from "./split-names";
 
@@ -22,7 +22,7 @@ export function PartNames({ text }: { text: string }) {
   });
 }
 
-function PartName({ part }: { part: SceneComponent }) {
+function PartName({ part }: { part: LayoutPart }) {
   return (
     <button
       type="button"

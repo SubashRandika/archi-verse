@@ -77,6 +77,8 @@ export interface LabelToPlace {
   readonly anchors: Readonly<Record<LabelPlacement, Point>>;
   /** Screen area of the part itself, which other labels should not cover. */
   readonly body: Rect;
+  /** The label stays off its own part, too (a drawing on a board has something to show). */
+  readonly solid?: boolean;
   /** The step is about this part: keeping its label clear matters most. */
   readonly focused: boolean;
   readonly name: TextSize;
@@ -243,7 +245,7 @@ export function placeLabels(
         if (anyOverlap(own, controls)) cost += label.focused ? COST.controls : COST.dimmed;
         if (own.some(outside)) cost += label.focused ? COST.cutOff : COST.dimmed;
         for (const other of labels) {
-          if (other === label || !anyOverlap(own, [other.body])) continue;
+          if ((other === label && !label.solid) || !anyOverlap(own, [other.body])) continue;
           cost += label.focused && other.focused ? COST.part : COST.dimmed;
         }
       }

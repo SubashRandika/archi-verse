@@ -73,6 +73,85 @@ export interface SceneLayout {
   readonly connections: readonly SceneConnection[];
 }
 
+/** A point on a board, in board units: x to the right, y down. */
+export type Point2 = readonly [x: number, y: number];
+
+export interface BoardBox {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+/**
+ * The drawings a 2D board knows, and what each can show (its looks). The first look is the
+ * resting one, shown in explore mode and in the part's picture (ADR-0013).
+ */
+export const BOARD_DRAWINGS = {
+  /** A designer's sheet with outlines and a pencil. */
+  sketch: ["blue", "orange"],
+  /** Ink pots: named design decisions. */
+  inks: ["blue", "orange", "empty"],
+  /**
+   * A tray of interface parts: a button, a label and a card made of both. `clock`: with one more
+   * part. `switches`: a button with far too many options. `variants`: a button with three looks.
+   * `v2`: the next big version, with square corners.
+   */
+  kit: ["blue", "orange", "empty", "clock", "switches", "variants", "v2"],
+  /** An open book of samples: at the button, the label, the clock, or the three looks. */
+  book: ["blue", "orange", "empty", "label", "clock", "variants"],
+  /** A parcel with a version on it. */
+  parcel: ["v1-0", "v1-1", "empty", "v1-2", "v2-0"],
+  /**
+   * A web page in a browser window. `own`: its buttons don't match anything. `plain`: no
+   * label yet. `mixed`: parts of two versions.
+   */
+  page: ["blue", "orange", "own", "plain", "clock", "variants", "mixed", "v2"],
+  /** The same shop window as an app on a phone. */
+  phone: ["blue", "orange", "own", "clock", "variants"],
+} as const;
+export type BoardDrawing = keyof typeof BOARD_DRAWINGS;
+export type BoardLook = (typeof BOARD_DRAWINGS)[BoardDrawing][number];
+
+/** A part of a 2D board: a drawing that shows what is inside it. */
+export interface BoardPart {
+  readonly id: string;
+  /** Gives the part's name its colour in the text (the board draws `drawing`). */
+  readonly kind: ComponentKind;
+  readonly drawing: BoardDrawing;
+  readonly label: string;
+  readonly role: string;
+  readonly box: BoardBox;
+  readonly decorative?: undefined;
+  readonly stages?: undefined;
+  /** Preferred side for its name (default "above"). */
+  readonly labelPlacement?: LabelPlacement;
+}
+
+export interface BoardConnection {
+  readonly id: string;
+  readonly from: string;
+  readonly to: string;
+  /** Corners between the middles of the two parts. */
+  readonly via?: readonly Point2[];
+  /** Drawn only while a step uses it. */
+  readonly hidden?: boolean;
+}
+
+/** A 2D board: for concepts where seeing inside the parts teaches more (ADR-0013). */
+export interface BoardLayout {
+  readonly view: "board";
+  readonly components: readonly BoardPart[];
+  readonly connections: readonly BoardConnection[];
+}
+
+/** A part of either visual window. */
+export type LayoutPart = SceneComponent | BoardPart;
+
+export function isBoard(layout: SceneLayout | BoardLayout): layout is BoardLayout {
+  return "view" in layout;
+}
+
 export type FlowKind = "request" | "response" | "error";
 /** Colour of a busy glow: normal work, slow, failing. */
 export type ActivityTone = "active" | "warning" | "error";
@@ -154,6 +233,21 @@ export type Beat =
       readonly connection: string;
       readonly state: LinkState | null;
     }
+  | {
+      /** Boards only: a part shows something else from now on. Lasts until the step ends. */
+      readonly type: "look";
+      readonly component: string;
+      readonly look: BoardLook;
+    }
+  | {
+      /**
+       * Boards only: the X-ray lens appears at a spot, or moves there if it is already shown.
+       * `null` puts it away. It is gone when the next step starts.
+       */
+      readonly type: "lens";
+      readonly to: Point2 | null;
+      readonly duration?: number;
+    }
   | { readonly type: "wait"; readonly duration: number };
 
 /** Lasting state of a connection (see the `link` beat). */
@@ -170,9 +264,11 @@ export interface StepScene {
     readonly status?: Readonly<Record<string, ComponentStatus>>;
     /** Connections already open (or broken) when the step starts. */
     readonly links?: Readonly<Record<string, LinkState>>;
+    /** What board parts show when the step starts (default: their resting look). */
+    readonly looks?: Readonly<Record<string, BoardLook>>;
   };
   readonly beats: readonly Beat[];
 }
 
 /** Default beat durations (seconds at 1× speed). */
-export const BEAT_DEFAULTS = { packet: 1.6, process: 1.2, signal: 0.8 } as const;
+export const BEAT_DEFAULTS = { packet: 1.6, process: 1.2, signal: 0.8, lens: 1.2 } as const;

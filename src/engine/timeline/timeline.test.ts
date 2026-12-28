@@ -1,5 +1,5 @@
-import type { Beat, FlowKind, SceneLayout, StepScene } from "@/lib/scene-spec";
-import { badgeOf, compileTimeline, STEP_HOLD, STEP_LEAD_IN } from "./compile";
+import type { Beat, BoardLayout, FlowKind, SceneLayout, StepScene } from "@/lib/scene-spec";
+import { badgeOf, compileTimeline, lookOf, STEP_HOLD, STEP_LEAD_IN } from "./compile";
 import { TimelineController } from "./controller";
 
 const layout: SceneLayout = {
@@ -586,5 +586,92 @@ describe("timing edge cases", () => {
       expect(compiled.channels.components.b?.status).toBe("warning");
       expect(compiled.channels.packets.every((packet) => packet.opacity === 0)).toBe(true);
     }
+  });
+});
+
+describe("boards", () => {
+  const board: BoardLayout = {
+    view: "board",
+    components: [
+      {
+        id: "kit",
+        kind: "service",
+        drawing: "kit",
+        label: "Kit",
+        role: "Library",
+        box: { x: 0, y: 0, width: 100, height: 100 },
+      },
+      {
+        id: "page",
+        kind: "client",
+        drawing: "page",
+        label: "Page",
+        role: "Website",
+        box: { x: 200, y: 0, width: 100, height: 100 },
+      },
+    ],
+    connections: [{ id: "kit-page", from: "kit", to: "page" }],
+  };
+  const boardSteps: { scene: StepScene }[] = [
+    {
+      scene: {
+        focus: ["kit"],
+        initial: { looks: { page: "own" } },
+        beats: [
+          { type: "wait", duration: 1 },
+          { type: "look", component: "kit", look: "orange" },
+          { type: "wait", duration: 1 },
+        ],
+      },
+    },
+    {
+      scene: {
+        focus: ["page"],
+        beats: [
+          { type: "lens", to: [10, 20], duration: 1 },
+          { type: "lens", to: [30, 60], duration: 2 },
+        ],
+      },
+    },
+    { scene: { focus: ["page"], beats: [{ type: "wait", duration: 1 }] } },
+  ];
+
+  it("changes what a part shows, and restores it when jumping back", () => {
+    const { channels, steps: spans, timeline } = compileTimeline(board, boardSteps);
+    const { kit, page } = channels.components;
+    timeline.seek(0.1);
+    expect([lookOf(kit!), lookOf(page!)]).toEqual([undefined, "own"]);
+    timeline.seek(STEP_LEAD_IN + 1.5);
+    expect([lookOf(kit!), lookOf(page!)]).toEqual(["orange", "own"]);
+    timeline.seek(spans[1]!.start + 0.1);
+    expect([lookOf(kit!), lookOf(page!)]).toEqual([undefined, undefined]);
+    timeline.seek(STEP_LEAD_IN + 0.5);
+    expect([lookOf(kit!), lookOf(page!)]).toEqual([undefined, "own"]);
+  });
+
+  it("starts the first step with its own looks in the app's controller", () => {
+    const compiled = compileTimeline(board, boardSteps);
+    const controller = new TimelineController(compiled, {});
+    controller.seek(0);
+    expect(lookOf(compiled.channels.components.page!)).toBe("own");
+    controller.dispose();
+  });
+
+  it("shows the lens at its first spot, moves it on, and puts it away for the next step", () => {
+    const { channels, steps: spans, timeline } = compileTimeline(board, boardSteps);
+    const first = spans[1]!.start + STEP_LEAD_IN;
+    timeline.seek(first - 0.1);
+    expect(channels.lens.visible).toBe(0);
+    timeline.seek(first + 0.5);
+    expect(channels.lens).toMatchObject({ x: 10, y: 20, visible: 1 });
+    timeline.seek(first + 2); // halfway to the second spot
+    expect(channels.lens.x).toBeCloseTo(20);
+    expect(channels.lens.y).toBeCloseTo(40);
+    timeline.seek(first + 3.2);
+    expect(channels.lens).toMatchObject({ x: 30, y: 60, visible: 1 });
+    timeline.seek(spans[2]!.start + 0.1);
+    expect(channels.lens.visible).toBe(0);
+    timeline.seek(first + 0.5);
+    expect(channels.lens).toMatchObject({ x: 10, y: 20, visible: 1 });
   });
 });

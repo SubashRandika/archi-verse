@@ -15,7 +15,7 @@ Decisions are recorded as ADRs in [`docs/adr/`](./adr/). The approved product pl
    │         Owns UI state and connects content to the engine.
    ├──────────────┐
  engine/      content/
-   │            │   engine/  — domain-agnostic 3D scene + timeline engine (R3F, GSAP).
+   │            │   engine/  — domain-agnostic 3D scene, 2D board + timeline engine (R3F, SVG, GSAP).
    │            │   content/ — pure learning data (catalog, modules, steps, component docs).
    └──────┬─────┘
         lib/     Framework-free utilities, scene-spec types (content ↔ engine contract).
@@ -55,6 +55,7 @@ Status: ✅ exists · ⏳ planned.
 | `src/engine/scene/`         | Canvas, isometric camera rig + framing, labels, stats, WebGL       | ✅ 4    |
 | `src/engine/primitives/`    | Reusable 3D parts: component shapes, wires, packets, resources     | ✅ 4    |
 | `src/engine/timeline/`      | Beats → GSAP timeline compiler, step playback controller           | ✅ 4    |
+| `src/engine/board/`         | The 2D board: drawings and their looks, geometry, X-ray lens (SVG) | ✅ 7    |
 | `src/engine/static/`        | No-WebGL fallback: an SVG isometric drawing of any layout          | ✅ 6    |
 | `src/content/catalog/`      | 16 categories, 291 concepts; summaries in their own file           | ✅ 2–5  |
 | `src/content/modules/`      | Module registry, types, schema, beat kit (`beats.ts`), text blocks | ✅ 4–6  |
@@ -175,6 +176,10 @@ have appeared (`badgesShown`) does go through the store: it changes a few times 
   draws the part pictures in the explanation panel) with the
   same steps, explanations and controls. Reduced motion makes packets jump between
   stations and the camera cut instead of fly.
+- **The 2D board** (`features/studio/studio-board.tsx` + `engine/board`) is the visual window of
+  lessons whose layout has `view: "board"` (ADR-0013). It is a lazy chunk of its own without
+  three.js, and needs no WebGL. `StudioStage` picks the window; `use-stage.ts` and
+  `use-timeline-driver.ts` hold what both windows share.
 - `cacheComponents` is disabled because it is incompatible with static export (ADR-0001), so
   routes unmount normally on navigation; GPU resources are disposed on unmount.
 
@@ -231,6 +236,9 @@ support ES modules never load them):
 The tables above count the polyfills (about 39 KB), so their figures are not directly
 comparable: before this task the module page was 325 KB counted that way, 286 KB without them.
 A new module now adds nothing to any page's first load.
+
+**The 2D board** (Phase 7, ADR-0013): 43 KB, limit 60 KB, loaded only by board lessons. GSAP moved
+into a chunk that both windows load, so the 3D chunk itself is 262 KB now.
 
 **Phase 4 split budget (approved):** the original "≤ 450 KB studio total" could not hold three.js
 on top of the shell, so the budget is split into the first load (what blocks the page) and the

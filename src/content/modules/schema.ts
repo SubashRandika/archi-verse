@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { COMPONENT_KINDS } from "@/lib/scene-spec";
+import { BOARD_DRAWINGS, type BoardDrawing, COMPONENT_KINDS } from "@/lib/scene-spec";
 import type { LearningModule, ModuleText } from "./types";
 
 /*
@@ -10,6 +10,10 @@ import type { LearningModule, ModuleText } from "./types";
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "kebab-case id");
 const vec3 = z.tuple([z.number(), z.number(), z.number()]);
+const point2 = z.tuple([z.number(), z.number()]);
+const drawing = z.enum(Object.keys(BOARD_DRAWINGS) as BoardDrawing[]);
+const boardLook = z.enum(Object.values(BOARD_DRAWINGS).flat());
+const labelPlacement = z.enum(["above", "right", "below", "left"]).optional();
 const status = z.object({
   tone: z.enum(["info", "warning", "error", "down"]),
   badge: z.object({ id, count: z.number().int().min(0).optional() }).optional(),
@@ -46,6 +50,12 @@ const beat = z.discriminatedUnion("type", [
     connection: id,
     state: z.enum(["open", "broken"]).nullable(),
   }),
+  z.object({ type: z.literal("look"), component: id, look: boardLook }),
+  z.object({
+    type: z.literal("lens"),
+    to: point2.nullable(),
+    duration: z.number().positive().optional(),
+  }),
   z.object({ type: z.literal("wait"), duration: z.number().positive() }),
 ]);
 
@@ -56,6 +66,7 @@ const stepScene = z.object({
     .object({
       status: z.record(id, status).optional(),
       links: z.record(id, z.enum(["open", "broken"])).optional(),
+      looks: z.record(id, boardLook).optional(),
     })
     .optional(),
   beats: z.array(beat).min(1),
@@ -63,34 +74,63 @@ const stepScene = z.object({
 
 const step = z.object({ id, scene: stepScene });
 
-export const learningModuleSchema: z.ZodType<LearningModule> = z.object({
-  id,
-  layout: z.object({
-    components: z
-      .array(
-        z.object({
-          id,
-          kind: z.enum(COMPONENT_KINDS),
-          label: z.string().min(2),
-          role: z.string().min(2),
-          position: vec3,
-          stages: z.array(z.object({ id, label: z.string().min(2) })).optional(),
-          decorative: z.boolean().optional(),
-          labelPlacement: z.enum(["above", "right", "below", "left"]).optional(),
-        }),
-      )
-      .min(2),
-    connections: z.array(
+const sceneLayout = z.strictObject({
+  components: z
+    .array(
       z.object({
         id,
-        from: id,
-        to: id,
-        via: z.array(vec3).optional(),
-        style: z.enum(["solid", "dashed"]).optional(),
-        hidden: z.boolean().optional(),
+        kind: z.enum(COMPONENT_KINDS),
+        label: z.string().min(2),
+        role: z.string().min(2),
+        position: vec3,
+        stages: z.array(z.object({ id, label: z.string().min(2) })).optional(),
+        decorative: z.boolean().optional(),
+        labelPlacement,
       }),
-    ),
-  }),
+    )
+    .min(2),
+  connections: z.array(
+    z.object({
+      id,
+      from: id,
+      to: id,
+      via: z.array(vec3).optional(),
+      style: z.enum(["solid", "dashed"]).optional(),
+      hidden: z.boolean().optional(),
+    }),
+  ),
+});
+
+const size = z.number().positive();
+const boardLayout = z.strictObject({
+  view: z.literal("board"),
+  components: z
+    .array(
+      z.strictObject({
+        id,
+        kind: z.enum(COMPONENT_KINDS),
+        drawing,
+        label: z.string().min(2),
+        role: z.string().min(2),
+        box: z.object({ x: z.number(), y: z.number(), width: size, height: size }),
+        labelPlacement,
+      }),
+    )
+    .min(2),
+  connections: z.array(
+    z.strictObject({
+      id,
+      from: id,
+      to: id,
+      via: z.array(point2).optional(),
+      hidden: z.boolean().optional(),
+    }),
+  ),
+});
+
+export const learningModuleSchema: z.ZodType<LearningModule> = z.object({
+  id,
+  layout: z.union([sceneLayout, boardLayout]),
   chapters: z.array(z.object({ id })).min(1),
   steps: z.array(step.extend({ chapterId: id })).min(1),
   scenarios: z.array(
