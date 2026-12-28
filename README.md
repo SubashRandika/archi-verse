@@ -199,3 +199,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [logging.text.md](docs/modules/logging.text.md)
 - [Metrics module](docs/modules/metrics.md) — objectives and scene notes; text in
   [metrics.text.md](docs/modules/metrics.text.md)
+- [Distributed Tracing module](docs/modules/distributed-tracing.md) — objectives and scene notes; text in
+  [distributed-tracing.text.md](docs/modules/distributed-tracing.text.md)

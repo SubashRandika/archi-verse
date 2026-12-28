@@ -89,6 +89,7 @@ const PAGES = {
   "/learn/observability (module)": "learn/observability.html",
   "/learn/logging (module)": "learn/logging.html",
   "/learn/metrics (module)": "learn/metrics.html",
+  "/learn/distributed-tracing (module)": "learn/distributed-tracing.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
