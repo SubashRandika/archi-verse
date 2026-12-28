@@ -109,6 +109,23 @@ export const BOARD_DRAWINGS = {
   page: ["blue", "orange", "own", "plain", "clock", "variants", "mixed", "v2"],
   /** The same shop window as an app on a phone. */
   phone: ["blue", "orange", "own", "clock", "variants"],
+  /** Who uses a page: with a pointer (`hand`), with keys, with a screen reader (`ears`). */
+  visitors: ["all", "hand", "keys", "ears"],
+  /** One part pulled apart, a picker for animals: its look, */
+  clothes: ["blue", "picked", "lion", "plain", "orange", "empty"],
+  /** its behaviour (closed, or open at an animal), */
+  body: ["closed", "first", "second", "third", "empty"],
+  /** and what a screen reader says about it. */
+  words: ["name", "item", "picked", "lion", "empty"],
+  /** Ready-made parts: with a look, without one, as a pattern to copy. `parcel`: one of our own. */
+  shelf: ["all", "dressed", "bare", "pattern", "parcel", "dusty"],
+  /** A clipboard with the tests of a part: all passed, only the first one, or stuck at the keys. */
+  checks: ["done", "machine", "failing", "empty"],
+  /**
+   * A web page with the picker in it. `own`: a home-made one. `mixed`: the paint landed on the
+   * picture. `named`: with a picture, and the field is orange.
+   */
+  visit: ["blue", "picked", "lion", "plain", "own", "orange", "mixed", "named"],
 } as const;
 export type BoardDrawing = keyof typeof BOARD_DRAWINGS;
 export type BoardLook = (typeof BOARD_DRAWINGS)[BoardDrawing][number];

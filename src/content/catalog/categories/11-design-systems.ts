@@ -24,6 +24,8 @@ export const designSystems: CategoryDefinition = {
     {
       id: "component-libraries",
       title: "Component Libraries",
+      keywords: ["shadcn/ui", "Base UI", "Radix", "MUI", "component API"],
+      moduleId: "component-libraries",
     },
     {
       id: "design-tokens",

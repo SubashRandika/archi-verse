@@ -40,13 +40,15 @@ describe.each(["dark", "light"] as const)("board drawings (%s)", (theme) => {
 });
 
 it("has readable text under the lens", () => {
-  for (const Xray of Object.values(XRAYS)) {
+  const shows = { page: "color.brand", visit: "behaviour" };
+  for (const [drawing, text] of Object.entries(shows)) {
+    const Xray = XRAYS[drawing as keyof typeof shows]!;
     const { container } = render(
       <svg>
         <Xray look="blue" />
       </svg>,
     );
-    expect(container).toHaveTextContent("color.brand");
+    expect(container).toHaveTextContent(text);
     expect(weakTexts(container)).toEqual([]);
   }
 });
