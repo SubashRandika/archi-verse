@@ -62,7 +62,7 @@ These decisions are confirmed and must be treated as product requirements.
 | Area                | Decision                                               |
 | ------------------- | ------------------------------------------------------ |
 | Product purpose     | Personal learning platform                             |
-| Visualization style | 3D isometric (stylized, not photorealistic)            |
+| Visualization style | 3D isometric (stylized, not photorealistic), or a 2D board where seeing inside the parts teaches more. Chosen per concept, with the plan |
 | Learning experience | Guided learning                                        |
 | Interactivity       | Both guided demonstrations and independent exploration |
 | Content depth       | Beginner and advanced explanations                     |
@@ -1149,7 +1149,7 @@ For each new concept:
 3. Define beginner-level explanations.
 4. Define advanced-level explanations.
 5. Identify the required architecture components.
-6. Plan the 3D visualization.
+6. Plan the visualization (3D or 2D).
 7. Define animations and interactions.
 8. Identify possible scenarios.
 9. Design the learning sequence.
@@ -1490,7 +1490,7 @@ Wait for my answers and explicit approval of the Phase 0 plan.
 
 The most important principle of this project is:
 
-**Make complex software architecture concepts understandable through interactive, guided 3D isometric experiences.**
+**Make complex software architecture concepts understandable through interactive, guided visual experiences, in 3D isometric or on a 2D board.**
 
 Do not prioritize the number of concepts, features, or screens.
 

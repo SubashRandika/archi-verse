@@ -9,7 +9,7 @@ import {
   useStudioModule,
   useStudioSession,
 } from "@/features/studio/studio-session";
-import type { SceneComponent } from "@/lib/scene-spec";
+import type { LayoutPart } from "@/lib/scene-spec";
 import { PartButton } from "./part-button";
 import { PartNames } from "./part-names";
 import { PartPicture } from "./part-picture";
@@ -22,7 +22,7 @@ export function PartView({
   level,
   strings: t,
 }: {
-  part: SceneComponent;
+  part: LayoutPart;
   doc: ComponentDoc | undefined;
   level: ExplanationLevel;
   strings: StudioStrings;
@@ -47,7 +47,7 @@ export function PartView({
 
       <header>
         <div className="flex items-center gap-4.5">
-          <PartPicture kind={part.kind} className="size-23 rounded-lg bg-well p-2" />
+          <PartPicture part={part} className="size-23 rounded-lg bg-well p-2" />
           <div className="min-w-0">
             <h2
               data-view-heading

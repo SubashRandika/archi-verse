@@ -1,4 +1,4 @@
-import { modules } from "@/content/modules";
+import { type LearningModule, modules, type ModuleStep } from "@/content/modules";
 import { getModuleLabels } from "@/content/modules/text";
 import {
   labelBoxes,
@@ -10,7 +10,12 @@ import {
 import { projector } from "@/engine/scene/framing";
 import { labelStates } from "@/engine/timeline/label-states";
 import { type Locale, LOCALES } from "@/lib/locale";
-import { badgeTexts, stepFraming, stepWires } from "./step-view";
+import { DRAWING_FONT } from "@/engine/board/drawings";
+import { boardLabelToPlace, boardRoute, fitBoard, toScreen } from "@/engine/board/geometry";
+import { isBoard } from "@/lib/scene-spec";
+import { badgeTexts } from "./module-labels";
+import { boardPadding, framedParts } from "./step-frame";
+import { stepFraming, stepWires } from "./step-view";
 import { allSteps } from "./tracks";
 
 /*
@@ -53,6 +58,35 @@ function badgeSize(text: string): TextSize {
   return { width: Math.min(width, BADGE_MAX), height: 8 + lines * 17 };
 }
 
+/** Where a step's labels and lines land on the canvas, in the lesson's visual window. */
+function onCanvas(layout: LearningModule["layout"], step: ModuleStep) {
+  const focused = (id: string) => step.scene.focus.includes(id);
+  if (isBoard(layout)) {
+    const boxes = framedParts(layout.components, step).map((part) => part.box);
+    const camera = fitBoard(boxes, CANVAS, boardPadding(CANVAS));
+    const used = new Set(
+      step.scene.beats.flatMap((beat) => ("connection" in beat ? [beat.connection] : [])),
+    );
+    return {
+      labels: layout.components.map((part) =>
+        boardLabelToPlace(part, nameSize(part.label), focused(part.id), camera),
+      ),
+      wires: layout.connections
+        .filter((wire) => !wire.hidden || used.has(wire.id))
+        .map((wire) => boardRoute(layout, wire).map((point) => toScreen(camera, point))),
+    };
+  }
+  const project = projector(stepFraming(layout, step, CANVAS), CANVAS);
+  return {
+    labels: layout.components
+      .filter((component) => !component.decorative)
+      .map((component) =>
+        labelToPlace(component, nameSize(component.label), focused(component.id), project),
+      ),
+    wires: stepWires(layout, step).map((wire) => wire.map(project)),
+  };
+}
+
 const touch = (a: readonly Rect[], b: readonly Rect[]) =>
   a.some((one) =>
     b.some(
@@ -71,18 +105,7 @@ describe.each(
     const problems = new Set<string>();
 
     for (const step of allSteps(learningModule)) {
-      const project = projector(stepFraming(layout, step, CANVAS), CANVAS);
-      const labels = layout.components
-        .filter((component) => !component.decorative)
-        .map((component) =>
-          labelToPlace(
-            component,
-            nameSize(component.label),
-            step.scene.focus.includes(component.id),
-            project,
-          ),
-        );
-      const wires = stepWires(layout, step).map((wire) => wire.map(project));
+      const { labels, wires } = onCanvas(layout, step);
       const states = badgeTexts(labelStates(layout, step.scene), texts).map((state) =>
         Object.fromEntries(Object.entries(state).map(([key, text]) => [key, badgeSize(text)])),
       );
@@ -100,6 +123,9 @@ describe.each(
             }
           }
           if (!label.focused) return;
+          if (label.solid && labels.some(({ focused, body }) => focused && touch(boxes, [body]))) {
+            problems.add(`${step.id}: ${label.id} covers a drawing`);
+          }
           if (touch(boxes, CONTROLS[locale])) {
             problems.add(`${step.id}: ${label.id} is under a control`);
           }
@@ -111,4 +137,16 @@ describe.each(
     }
     expect([...problems]).toEqual([]);
   });
+});
+
+it.each(
+  Object.values(modules).flatMap(({ id, layout, ...rest }) =>
+    isBoard(layout) ? [[id, layout, allSteps({ id, layout, ...rest })] as const] : [],
+  ),
+)("text in the drawings of %s is at least 12 px high", (_, layout, steps) => {
+  for (const step of steps) {
+    const boxes = framedParts(layout.components, step).map((part) => part.box);
+    const { scale } = fitBoard(boxes, CANVAS, boardPadding(CANVAS));
+    expect(scale * DRAWING_FONT, step.id).toBeGreaterThanOrEqual(12);
+  }
 });

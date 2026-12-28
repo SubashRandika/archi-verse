@@ -17,3 +17,4 @@ ADRs are immutable once accepted; a changed decision gets a new ADR that superse
 | [0010](./0010-glossy-toy-style-and-light-theme.md) | "Glossy toy" components and a light theme           | Accepted                            |
 | [0011](./0011-module-structures-load-per-page.md)  | Module structures load per page; budget as loaded   | Accepted                            |
 | [0012](./0012-line-map-design-system.md)           | "Line map" design system                            | Accepted                            |
+| [0013](./0013-2d-board-second-visual-window.md)    | A 2D board as a second visual window                | Accepted                            |

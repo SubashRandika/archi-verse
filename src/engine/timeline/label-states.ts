@@ -1,4 +1,5 @@
-import type { Beat, SceneLayout, StatusBadge, StepScene } from "@/lib/scene-spec";
+import type { Beat, StatusBadge, StepScene } from "@/lib/scene-spec";
+import type { TimelineLayout } from "./compile";
 
 /** What stands above the names at one moment: a badge, or the label of the busy stage. */
 export type LabelState = Readonly<Record<string, StatusBadge | string>>;
@@ -6,7 +7,7 @@ export type LabelState = Readonly<Record<string, StatusBadge | string>>;
 /** False when the next beat starts at once, so nothing shown now is ever seen. */
 function takesTime(beat: Beat): boolean {
   if (beat.type === "packet") return beat.next !== 0;
-  return beat.type !== "status" && beat.type !== "link";
+  return beat.type !== "status" && beat.type !== "link" && beat.type !== "look";
 }
 
 /**
@@ -14,7 +15,7 @@ function takesTime(beat: Beat): boolean {
  * each label a place that works for the whole step. Badges that change at the same instant
  * count once: only time-taking beats show what is there.
  */
-export function labelStates(layout: SceneLayout, scene: StepScene): LabelState[] {
+export function labelStates(layout: TimelineLayout, scene: StepScene): LabelState[] {
   let badges: Record<string, StatusBadge> = {};
   for (const [id, status] of Object.entries(scene.initial?.status ?? {})) {
     if (status?.badge) badges[id] = status.badge;

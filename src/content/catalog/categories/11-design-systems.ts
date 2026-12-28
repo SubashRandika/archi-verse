@@ -12,6 +12,14 @@ export const designSystems: CategoryDefinition = {
     {
       id: "design-system-architecture",
       title: "Design System Architecture",
+      moduleId: "design-system-architecture",
+      keywords: [
+        "UI kit",
+        "pattern library",
+        "foundations",
+        "primitives",
+        "single source of truth",
+      ],
     },
     {
       id: "component-libraries",

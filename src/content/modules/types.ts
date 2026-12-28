@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/locale";
-import type { SceneLayout, StepScene } from "@/lib/scene-spec";
+import type { BoardLayout, SceneLayout, StepScene } from "@/lib/scene-spec";
 
 /*
  * A learning module has two halves:
@@ -36,7 +36,8 @@ export interface ModuleScenario {
 export interface LearningModule {
   /** Matches `ConceptDefinition.moduleId` in the catalog. */
   readonly id: string;
-  readonly layout: SceneLayout;
+  /** The visual window: a 3D scene, or a 2D board (ADR-0013). */
+  readonly layout: SceneLayout | BoardLayout;
   readonly chapters: readonly ModuleChapter[];
   readonly steps: readonly MainStep[];
   readonly scenarios: readonly ModuleScenario[];

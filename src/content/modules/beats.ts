@@ -1,8 +1,10 @@
 import {
   BEAT_DEFAULTS,
   type Beat,
+  type BoardLook,
   type FlowKind,
   type LinkState,
+  type Point2,
   type StatusBadge,
   type StatusTone,
 } from "@/lib/scene-spec";
@@ -105,6 +107,16 @@ export function link(connection: string, state: LinkState | null): Beat {
   return { type: "link", connection, state };
 }
 
+/** Boards only: a part shows something else until the step ends. */
+export function look(component: string, shown: BoardLook): Beat {
+  return { type: "look", component, look: shown };
+}
+
+/** Boards only: the X-ray lens appears at a spot or moves there; `null` puts it away. */
+export function lens(to: Point2 | null, duration?: number): Beat {
+  return { type: "lens", to, duration };
+}
+
 /** Nothing happens for a while. */
 export function wait(duration: number): Beat {
   return { type: "wait", duration };
@@ -127,8 +139,11 @@ function holds(beat: Beat): number {
       return beat.duration ?? BEAT_DEFAULTS.signal;
     case "wait":
       return beat.duration;
+    case "lens":
+      return beat.to ? (beat.duration ?? BEAT_DEFAULTS.lens) : 0;
     case "status":
     case "link":
+    case "look":
       return 0;
   }
 }
