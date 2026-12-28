@@ -144,7 +144,17 @@ export const resilienceReliability: CategoryDefinition = {
     {
       id: "distributed-tracing",
       title: "Distributed Tracing",
-      keywords: ["OpenTelemetry", "spans", "traces"],
+      moduleId: "distributed-tracing",
+      keywords: [
+        "OpenTelemetry",
+        "spans",
+        "traces",
+        "waterfall",
+        "critical path",
+        "span links",
+        "root span",
+        "Jaeger",
+      ],
     },
   ],
 };
