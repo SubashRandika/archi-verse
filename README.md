@@ -203,3 +203,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   [distributed-tracing.text.md](docs/modules/distributed-tracing.text.md)
 - [Design System Architecture module](docs/modules/design-system-architecture.md) — objectives and board notes;
   text in [design-system-architecture.text.md](docs/modules/design-system-architecture.text.md)
+- [Component Libraries module](docs/modules/component-libraries.md) — objectives and board notes;
+  text in [component-libraries.text.md](docs/modules/component-libraries.text.md)

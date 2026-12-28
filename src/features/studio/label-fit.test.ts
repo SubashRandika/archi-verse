@@ -10,7 +10,7 @@ import {
 import { projector } from "@/engine/scene/framing";
 import { labelStates } from "@/engine/timeline/label-states";
 import { type Locale, LOCALES } from "@/lib/locale";
-import { DRAWING_FONT } from "@/engine/board/drawings";
+import { DRAWING_FONT } from "@/engine/board/primitives";
 import { boardLabelToPlace, boardRoute, fitBoard, toScreen } from "@/engine/board/geometry";
 import { isBoard } from "@/lib/scene-spec";
 import { badgeTexts } from "./module-labels";
