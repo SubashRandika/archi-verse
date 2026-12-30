@@ -18,7 +18,7 @@ export const THEME_SIZES = {
   lions: [230, 190],
 } as const;
 
-interface Theme {
+export interface Theme {
   readonly page: string;
   readonly card: string;
   readonly text: string;
@@ -28,7 +28,7 @@ interface Theme {
   readonly soft: string;
 }
 
-const DAY: Theme = {
+export const DAY: Theme = {
   page: PAPER,
   card: PAPER,
   text: INK,
@@ -269,7 +269,7 @@ export function NightList({ look, palette }: DrawingProps) {
 }
 
 /** A browser window with a header. */
-function Frame({
+export function Frame({
   width,
   height,
   title,
@@ -414,6 +414,16 @@ export function ZooPage({ look, palette }: DrawingProps) {
   );
 }
 
+export const Lion = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r={39} fill="#a85c1f" />
+    <circle r={26} fill="#f2c063" />
+    <circle cx={-9} cy={-6} r={3.5} fill={INK} />
+    <circle cx={9} cy={-6} r={3.5} fill={INK} />
+    <path d="M-6 4h12l-6 7zM0 10v5" fill={INK} stroke={INK} strokeWidth={2} />
+  </g>
+);
+
 /** The second zoo's page: other brand, same page and text. */
 export function LionsPage({ look, palette }: DrawingProps) {
   const [width, height] = THEME_SIZES.lions;
@@ -428,13 +438,7 @@ export function LionsPage({ look, palette }: DrawingProps) {
   };
   return (
     <Frame {...{ width, height, theme, palette }} title="Lions">
-      <g transform="translate(62 122)">
-        <circle r={39} fill="#a85c1f" />
-        <circle r={26} fill="#f2c063" />
-        <circle cx={-9} cy={-6} r={3.5} fill={INK} />
-        <circle cx={9} cy={-6} r={3.5} fill={INK} />
-        <path d="M-6 4h12l-6 7zM0 10v5" fill={INK} stroke={INK} strokeWidth={2} />
-      </g>
+      <Lion x={62} y={122} />
       <Text on={theme.page} x={118} y={92} fill={theme.text}>
         Roar!
       </Text>

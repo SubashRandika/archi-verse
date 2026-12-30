@@ -44,7 +44,13 @@ describe.each(["dark", "light"] as const)("board drawings (%s)", (theme) => {
 });
 
 it("has readable text under the lens", () => {
-  const shows = { page: "color.brand", visit: "behaviour", pool: "water", "zoo-page": "card" };
+  const shows = {
+    page: "color.brand",
+    visit: "behaviour",
+    pool: "water",
+    "zoo-page": "card",
+    "penguins-page": "card__title",
+  };
   for (const [drawing, text] of Object.entries(shows)) {
     const Xray = XRAYS[drawing as keyof typeof shows]!;
     const { container } = render(
