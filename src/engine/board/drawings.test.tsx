@@ -13,9 +13,13 @@ const contrast = (a: string, b: string) => {
   const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (light! + 0.05) / (dark! + 0.05);
 };
+/** Texts that are hard to read, but not marked as such (or marked, although they're fine). */
 const weakTexts = (container: HTMLElement) =>
   [...container.querySelectorAll("text")]
-    .filter((text) => contrast(text.getAttribute("fill")!, text.dataset.on!) < 4.5)
+    .filter(
+      (text) =>
+        contrast(text.getAttribute("fill")!, text.dataset.on!) < 4.5 !== "weak" in text.dataset,
+    )
     .map((text) => `${text.textContent}: ${text.getAttribute("fill")} on ${text.dataset.on}`);
 
 const drawings = Object.keys(BOARD_DRAWINGS) as BoardDrawing[];
@@ -40,7 +44,7 @@ describe.each(["dark", "light"] as const)("board drawings (%s)", (theme) => {
 });
 
 it("has readable text under the lens", () => {
-  const shows = { page: "color.brand", visit: "behaviour", pool: "water" };
+  const shows = { page: "color.brand", visit: "behaviour", pool: "water", "zoo-page": "card" };
   for (const [drawing, text] of Object.entries(shows)) {
     const Xray = XRAYS[drawing as keyof typeof shows]!;
     const { container } = render(

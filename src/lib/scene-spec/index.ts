@@ -151,6 +151,33 @@ export const BOARD_DRAWINGS = {
   pool: ["blue", "orange", "flood", "button", "hover", "messy", "lost", "bare"],
   /** The same page in an app for phones. */
   "pool-app": ["blue", "orange"],
+  /** Who decides about light and dark: the device, */
+  tablet: ["day", "night"],
+  /** the visitor's own choice, */
+  "theme-menu": ["device", "light", "dark", "empty"],
+  /** and a script that runs before the page is painted (`late`: after it). */
+  "start-script": ["first", "late", "empty"],
+  /** The colours for the day. `alias`: a name that asks for another one. `brands`: two zoos. */
+  "day-list": ["day", "alias", "weak-brand", "brands"],
+  /** The same names for the night. `first`: with the brand and the card from the day. */
+  "night-list": ["night", "first", "alias", "brands", "empty"],
+  /**
+   * The penguins' page. `bright-parts`: the browser's own parts are still white. `corner`: its
+   * card is dark. `corner-wrong`: but not the text on it. `forgotten`: one text can't be seen.
+   */
+  "zoo-page": [
+    "day",
+    "night",
+    "first",
+    "inverted",
+    "bright-parts",
+    "corner",
+    "corner-wrong",
+    "forgotten",
+    "empty",
+  ],
+  /** The second zoo's page. `weak`: its orange is hard to read on white. */
+  lions: ["day", "night", "weak", "empty"],
 } as const;
 export type BoardDrawing = keyof typeof BOARD_DRAWINGS;
 export type BoardLook = (typeof BOARD_DRAWINGS)[BoardDrawing][number];

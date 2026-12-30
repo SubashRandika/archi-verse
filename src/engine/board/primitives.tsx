@@ -69,18 +69,31 @@ export function Pill({
   );
 }
 
-/** A penguin about 64 × 84 units, standing at (x, y). */
-export function Penguin({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
+/** A penguin about 64 × 84 units, standing at (x, y). `inverted`: like a photo negative. */
+export function Penguin({
+  x,
+  y,
+  size = 1,
+  inverted,
+}: {
+  x: number;
+  y: number;
+  size?: number;
+  inverted?: boolean;
+}) {
+  const [ink, paper, orange] = inverted
+    ? ["#ecdbe1", "#000000", "#1f85d0"]
+    : [INK, PAPER, "#e07a2f"];
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`}>
-      <path d="M-23 -1h18M5 -1h18" stroke="#e07a2f" strokeWidth={7} strokeLinecap="round" />
-      <ellipse cy={-43} rx={31} ry={41} fill={INK} />
-      <ellipse cy={-31} rx={20} ry={26} fill={PAPER} />
-      <circle cx={-10} cy={-64} r={5.5} fill={PAPER} />
-      <circle cx={10} cy={-64} r={5.5} fill={PAPER} />
-      <circle cx={-9} cy={-63} r={2.4} fill={INK} />
-      <circle cx={9} cy={-63} r={2.4} fill={INK} />
-      <path d="M-7 -57h14l-7 10z" fill="#e07a2f" />
+      <path d="M-23 -1h18M5 -1h18" stroke={orange} strokeWidth={7} strokeLinecap="round" />
+      <ellipse cy={-43} rx={31} ry={41} fill={ink} />
+      <ellipse cy={-31} rx={20} ry={26} fill={paper} />
+      <circle cx={-10} cy={-64} r={5.5} fill={paper} />
+      <circle cx={10} cy={-64} r={5.5} fill={paper} />
+      <circle cx={-9} cy={-63} r={2.4} fill={ink} />
+      <circle cx={9} cy={-63} r={2.4} fill={ink} />
+      <path d="M-7 -57h14l-7 10z" fill={orange} />
     </g>
   );
 }
