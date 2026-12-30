@@ -205,3 +205,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [design-system-architecture.text.md](docs/modules/design-system-architecture.text.md)
 - [Component Libraries module](docs/modules/component-libraries.md) — objectives and board notes;
   text in [component-libraries.text.md](docs/modules/component-libraries.text.md)
+- [Design Tokens module](docs/modules/design-tokens.md) — objectives and board notes;
+  text in [design-tokens.text.md](docs/modules/design-tokens.text.md)
