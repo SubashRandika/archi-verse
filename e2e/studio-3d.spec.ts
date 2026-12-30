@@ -89,10 +89,14 @@ test.describe("3D studio", () => {
 
   test("pauses mid-step and keeps its place", async ({ page }) => {
     await openStudio(page);
+    // Step 1 is short: at full speed it can end before the click lands, on a "Play" button again.
+    await setSpeed(page, "0.5×");
     await page.getByRole("button", { name: "Play", exact: true }).click();
-    await page.waitForTimeout(800);
+    await expect(page.getByTestId("step-progress")).not.toHaveAttribute("style", /scaleX\(0\)/);
     await page.getByRole("button", { name: "Pause" }).click();
 
+    await expect(page.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+    await expect(currentStep(page)).toHaveAccessibleName("Step 1: Meet the client");
     const progress = await page.getByTestId("step-progress").getAttribute("style");
     expect(progress).not.toMatch(/scaleX\((0|1)\)/);
     await expectIdle(page);
