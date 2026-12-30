@@ -36,7 +36,8 @@ export const designSystems: CategoryDefinition = {
     {
       id: "theming",
       title: "Theming",
-      keywords: ["dark mode"],
+      keywords: ["dark mode", "light mode", "dark theme", "color-scheme", "white label"],
+      moduleId: "theming",
     },
     {
       id: "css-architecture",

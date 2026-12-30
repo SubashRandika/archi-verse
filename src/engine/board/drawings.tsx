@@ -37,6 +37,17 @@ import {
   TOKEN_SIZES,
   Translator,
 } from "./token-drawings";
+import {
+  DayList,
+  LionsPage,
+  NightList,
+  StartScript,
+  Tablet,
+  THEME_SIZES,
+  ThemeMenu,
+  ZooPage,
+  ZooXray,
+} from "./theme-drawings";
 
 /*
  * The drawings of a 2D board. Each shows what is inside a part, and has a fixed set of looks
@@ -54,6 +65,7 @@ export const DRAWING_SIZES: Readonly<Record<BoardDrawing, readonly [number, numb
   phone: [130, 240],
   ...PICKER_SIZES,
   ...TOKEN_SIZES,
+  ...THEME_SIZES,
 };
 
 /** A small text with a line around it, e.g. "new". */
@@ -479,6 +491,13 @@ const DRAWINGS: Readonly<Record<BoardDrawing, (props: DrawingProps) => ReactNode
   translator: Translator,
   pool: PoolPage,
   "pool-app": PoolApp,
+  tablet: Tablet,
+  "theme-menu": ThemeMenu,
+  "start-script": StartScript,
+  "day-list": DayList,
+  "night-list": NightList,
+  "zoo-page": ZooPage,
+  lions: LionsPage,
 };
 
 /** A drawing in one of its looks (by default the resting one). */
@@ -556,4 +575,4 @@ function PageXray({ look }: { look: BoardLook }) {
 /** Drawings the lens can look into. */
 export const XRAYS: Partial<
   Readonly<Record<BoardDrawing, (props: { look: BoardLook }) => ReactNode>>
-> = { page: PageXray, visit: VisitXray, pool: PoolXray };
+> = { page: PageXray, visit: VisitXray, pool: PoolXray, "zoo-page": ZooXray };
