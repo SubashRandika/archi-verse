@@ -93,6 +93,7 @@ const PAGES = {
   "/learn/distributed-tracing (module)": "learn/distributed-tracing.html",
   "/learn/design-system-architecture (board)": "learn/design-system-architecture.html",
   "/learn/component-libraries (board)": "learn/component-libraries.html",
+  "/learn/design-tokens (board)": "learn/design-tokens.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

@@ -30,7 +30,8 @@ export const designSystems: CategoryDefinition = {
     {
       id: "design-tokens",
       title: "Design Tokens",
-      keywords: ["tokens"],
+      keywords: ["tokens", "Style Dictionary", "semantic tokens", "aliases", "DTCG"],
+      moduleId: "design-tokens",
     },
     {
       id: "theming",

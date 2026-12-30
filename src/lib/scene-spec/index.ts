@@ -126,6 +126,31 @@ export const BOARD_DRAWINGS = {
    * picture. `named`: with a picture, and the field is orange.
    */
   visit: ["blue", "picked", "lion", "plain", "own", "orange", "mixed", "named"],
+  /** A token file, pulled apart: raw values in numbered pots (or sizes, or as text in the file), */
+  pots: ["colours", "sizes", "file", "typo", "empty"],
+  /** names with a purpose that point to them, */
+  names: [
+    "blue",
+    "orange",
+    "bad-names",
+    "sizes",
+    "file",
+    "renamed",
+    "both-names",
+    "circle",
+    "empty",
+  ],
+  /** and names for a single part. `name-parts`: what a name is made of. */
+  notes: ["brand", "extra", "action", "name-parts", "many", "file", "empty"],
+  /** Turns the file into code for the website and the app. */
+  translator: ["ready", "stopped"],
+  /**
+   * The penguins' page. `orange`: its header and button. `flood`: the water as well. `button`:
+   * only the button. `lost`: the button has no colour. `bare`: neither has the header.
+   */
+  pool: ["blue", "orange", "flood", "button", "hover", "messy", "lost", "bare"],
+  /** The same page in an app for phones. */
+  "pool-app": ["blue", "orange"],
 } as const;
 export type BoardDrawing = keyof typeof BOARD_DRAWINGS;
 export type BoardLook = (typeof BOARD_DRAWINGS)[BoardDrawing][number];

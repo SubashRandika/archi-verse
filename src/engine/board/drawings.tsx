@@ -27,6 +27,16 @@ import {
   Words,
 } from "./picker-drawings";
 import { bar, type DrawingProps, Inside, Penguin, Pill, SOFT, Text, Tray } from "./primitives";
+import {
+  Names,
+  Notes,
+  PoolApp,
+  PoolPage,
+  PoolXray,
+  Pots,
+  TOKEN_SIZES,
+  Translator,
+} from "./token-drawings";
 
 /*
  * The drawings of a 2D board. Each shows what is inside a part, and has a fixed set of looks
@@ -43,6 +53,7 @@ export const DRAWING_SIZES: Readonly<Record<BoardDrawing, readonly [number, numb
   page: [270, 205],
   phone: [130, 240],
   ...PICKER_SIZES,
+  ...TOKEN_SIZES,
 };
 
 /** A small text with a line around it, e.g. "new". */
@@ -462,6 +473,12 @@ const DRAWINGS: Readonly<Record<BoardDrawing, (props: DrawingProps) => ReactNode
   shelf: Shelf,
   checks: Checks,
   visit: Visit,
+  pots: Pots,
+  names: Names,
+  notes: Notes,
+  translator: Translator,
+  pool: PoolPage,
+  "pool-app": PoolApp,
 };
 
 /** A drawing in one of its looks (by default the resting one). */
@@ -539,4 +556,4 @@ function PageXray({ look }: { look: BoardLook }) {
 /** Drawings the lens can look into. */
 export const XRAYS: Partial<
   Readonly<Record<BoardDrawing, (props: { look: BoardLook }) => ReactNode>>
-> = { page: PageXray, visit: VisitXray };
+> = { page: PageXray, visit: VisitXray, pool: PoolXray };
