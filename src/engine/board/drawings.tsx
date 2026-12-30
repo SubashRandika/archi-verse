@@ -28,6 +28,17 @@ import {
 } from "./picker-drawings";
 import { bar, type DrawingProps, Inside, Penguin, Pill, SOFT, Text, Tray } from "./primitives";
 import {
+  BaseRules,
+  HelperRules,
+  LibraryRules,
+  LionsRulesPage,
+  PartRules,
+  PenguinsPage,
+  PenguinsXray,
+  RULE_SIZES,
+  Verdict,
+} from "./rule-drawings";
+import {
   Names,
   Notes,
   PoolApp,
@@ -66,6 +77,7 @@ export const DRAWING_SIZES: Readonly<Record<BoardDrawing, readonly [number, numb
   ...PICKER_SIZES,
   ...TOKEN_SIZES,
   ...THEME_SIZES,
+  ...RULE_SIZES,
 };
 
 /** A small text with a line around it, e.g. "new". */
@@ -498,6 +510,13 @@ const DRAWINGS: Readonly<Record<BoardDrawing, (props: DrawingProps) => ReactNode
   "night-list": NightList,
   "zoo-page": ZooPage,
   lions: LionsPage,
+  "base-rules": BaseRules,
+  "part-rules": PartRules,
+  "helper-rules": HelperRules,
+  "library-rules": LibraryRules,
+  verdict: Verdict,
+  "penguins-page": PenguinsPage,
+  "lions-page": LionsRulesPage,
 };
 
 /** A drawing in one of its looks (by default the resting one). */
@@ -575,4 +594,10 @@ function PageXray({ look }: { look: BoardLook }) {
 /** Drawings the lens can look into. */
 export const XRAYS: Partial<
   Readonly<Record<BoardDrawing, (props: { look: BoardLook }) => ReactNode>>
-> = { page: PageXray, visit: VisitXray, pool: PoolXray, "zoo-page": ZooXray };
+> = {
+  page: PageXray,
+  visit: VisitXray,
+  pool: PoolXray,
+  "zoo-page": ZooXray,
+  "penguins-page": PenguinsXray,
+};

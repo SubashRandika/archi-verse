@@ -95,6 +95,7 @@ const PAGES = {
   "/learn/component-libraries (board)": "learn/component-libraries.html",
   "/learn/design-tokens (board)": "learn/design-tokens.html",
   "/learn/theming (board)": "learn/theming.html",
+  "/learn/css-architecture (board)": "learn/css-architecture.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

@@ -237,7 +237,7 @@ The tables above count the polyfills (about 39 KB), so their figures are not dir
 comparable: before this task the module page was 325 KB counted that way, 286 KB without them.
 A new module now adds nothing to any page's first load.
 
-**The 2D board** (Phase 7, ADR-0013): 49 KB, limit 60 KB, loaded only by board lessons. GSAP moved
+**The 2D board** (Phase 7, ADR-0013): 51 KB, limit 60 KB, loaded only by board lessons. GSAP moved
 into a chunk that both windows load, so the 3D chunk itself is 262 KB now.
 
 **Phase 4 split budget (approved):** the original "≤ 450 KB studio total" could not hold three.js

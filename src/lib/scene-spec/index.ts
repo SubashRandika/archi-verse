@@ -178,6 +178,72 @@ export const BOARD_DRAWINGS = {
   ],
   /** The second zoo's page. `weak`: its orange is hard to read on white. */
   lions: ["day", "night", "weak", "empty"],
+  /**
+   * CSS rules as notes, in boxes with a number (layers) or loose. The simple ones: `exact` names
+   * more than it needs to, `old` has a box of old notes under it.
+   */
+  "base-rules": [
+    "boxed",
+    "loose",
+    "blue",
+    "orange",
+    "exact",
+    "exact-boxed",
+    "old",
+    "old-loud",
+    "old-fewer",
+  ],
+  /** The rules for each part. `clash`: two of them use one name. `fenced`: each stays at home. */
+  "part-rules": [
+    "boxed",
+    "loose",
+    "exact",
+    "two",
+    "loud",
+    "clash",
+    "fenced",
+    "dates",
+    "reversed",
+    "empty",
+  ],
+  /** Small rules that do one thing each. */
+  "helper-rules": ["boxed", "orange", "loud", "orange-boxed", "reversed", "empty"],
+  /** The rules that come with a library. */
+  "library-rules": ["boxed", "loose", "empty"],
+  /** The browser compares the rules that fit: the first one wins. */
+  verdict: [
+    "boxes",
+    "one",
+    "one-orange",
+    "exact",
+    "last",
+    "quiet",
+    "loud",
+    "both-loud",
+    "names",
+    "base-wins",
+    "helper",
+    "clash",
+    "fenced",
+    "library",
+    "library-boxed",
+    "old",
+    "old-loud",
+    "in-order",
+    "reversed",
+  ],
+  /** The pages, named after the colour of their button. */
+  "penguins-page": [
+    "orange",
+    "blue",
+    "teal",
+    "wide",
+    "clash",
+    "fenced",
+    "calendar",
+    "calendar-orange",
+  ],
+  "lions-page": ["blue", "orange", "clash", "fenced", "old", "renewed"],
 } as const;
 export type BoardDrawing = keyof typeof BOARD_DRAWINGS;
 export type BoardLook = (typeof BOARD_DRAWINGS)[BoardDrawing][number];

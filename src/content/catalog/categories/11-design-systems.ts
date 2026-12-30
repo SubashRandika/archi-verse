@@ -42,7 +42,8 @@ export const designSystems: CategoryDefinition = {
     {
       id: "css-architecture",
       title: "CSS Architecture",
-      keywords: ["BEM", "ITCSS", "cascade layers"],
+      keywords: ["BEM", "ITCSS", "cascade layers", "@layer", "specificity", "!important"],
+      moduleId: "css-architecture",
     },
     {
       id: "css-modules",
