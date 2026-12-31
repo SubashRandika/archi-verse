@@ -1,0 +1,200 @@
+import type { MessageCode, StepLinks } from "../../types";
+
+/**
+ * Language-free parts of the CSS-in-JS module text: each step's terms and message, the
+ * code of every message, and code used in worked examples. SERVER ONLY (see ../../text.ts).
+ * Source: docs/modules/css-in-js.md (approved 2026-12-31).
+ *
+ * The zoo and its values are illustrative. What's marked "tried out" was run with styled-components and vanilla-extract in Chromium
+ * (.playwright-mcp/cij-tryout). Example lines stay under about 38 characters.
+ */
+const css = (...lines: string[]): MessageCode => ({ language: "text", lines });
+
+export const messages: Readonly<Record<string, MessageCode>> = {
+  "own-look": css("const Button = styled.button`", "  background: blue;", "`;"),
+  "rule-few": css(
+    "const Button = styled.button`",
+    "  background: ${(p) =>",
+    '    p.$left < 5 ? "orange"',
+    '                : "blue"};',
+    "`;",
+  ),
+  "rule-blue": css(".k7 { background: blue; }"),
+  "rule-orange": css(".m4 { background: orange; }"),
+  "name-k7": css('class="k7"'),
+  "name-m4": css('class="m4"'),
+  "count-3": css("$left = 3"),
+  "count-50": css("$left = 50"),
+  "count-40": css("$left = 40"),
+  "count-30": css("$left = 30"),
+  "first-code": css("app.js: React, the library,", "and the button"),
+  "bag-styles": css("<style>", "  .k7 { background: blue; }", "</style>"),
+  "bag-html": css('<button class="k7">Buy</button>'),
+  "html-only": css('<button class="k7">Buy</button>', "", "<!-- but no rule for k7 -->"),
+  "rule-w40": css(".w40 { width: 40%; }"),
+  "rule-w30": css(".w30 { width: 30%; }"),
+  "name-w40": css('class="w40"'),
+  "name-w30": css('class="w30"'),
+  "rule-belt": css("const Bar = styled.div`", "  width: var(--n);", "`;"),
+  "rule-v1": css(".v1 { width: var(--n); }"),
+  "set-n": css('style="--n: 40%"'),
+  "two-looks": css(
+    "// button.css.ts",
+    "styleVariants({",
+    '  plenty: { background: "blue" },',
+    '  few: { background: "orange" },',
+    "});",
+  ),
+  "css-file": css("/* styles.css */", ".k7 { background: blue; }", ".m4 { background: orange; }"),
+  "load-file": css('<link rel="stylesheet"', '  href="styles.css">'),
+  "ask-width": css("// button.css.ts", "style({ width: left })"),
+  "night-belt": css("// button.css.ts", "const n = createVar();", "style({ width: n })"),
+  "css-file-belt": css(
+    "/* styles.css */",
+    ".k7 { background: blue; }",
+    ".m4 { background: orange; }",
+    ".v1 { width: var(--n); }",
+  ),
+  "made-inside": css(
+    "const Page = () => {",
+    "  const Field = styled.input`…`;",
+    "  return <Field />;",
+    "};",
+  ),
+  "made-outside": css("const Field = styled.input`…`;", "", "const Page = () => <Field />;"),
+  "rule-fields": css(".f2 { border-color: plum; }", ".f3 { border-color: plum; }"),
+  "rule-field": css(".f1 { border-color: plum; }"),
+  "name-f3": css('class="f3"'),
+  "name-f1": css('class="f1"'),
+};
+
+export const exampleCode = {
+  // <examples>
+  ownClothes: [
+    "const Button = {",
+    '  text: "Buy",',
+    '  look: "background: blue",',
+    "};",
+    "",
+    'Button.look; // "background: blue"',
+  ],
+  threeLeft: [
+    "const look = ({ left }) =>",
+    '  left < 5 ? "orange" : "blue";',
+    "",
+    'look({ left: 50 }); // "blue"',
+    'look({ left: 3 }); // "orange"',
+  ],
+  sameClothes: [
+    "const made = new Map();",
+    "const nameOf = (css) => {",
+    "  if (!made.has(css))",
+    '    made.set(css, "c" + made.size);',
+    "  return made.get(css);",
+    "};",
+    "",
+    'nameOf("blue"); // "c0"',
+    'nameOf("orange"); // "c1"',
+    'nameOf("blue"); // "c0"',
+  ],
+  whileYouWait: [
+    "// milliseconds, made up",
+    "const script = 300;",
+    "const sewing = 20;",
+    "const cssFile = 80;",
+    "",
+    "script + sewing; // 320",
+    "script + sewing - cssFile; // 240",
+  ],
+  firstVisit: [
+    'const css = ".k7{color:blue}";',
+    "const html = (styles) =>",
+    "  `<style>${styles}</style>` +",
+    '  `<button class="k7">`;',
+    "",
+    'html(css).includes(".k7"); // true',
+    'html("").includes(".k7"); // false',
+  ],
+  everyNumber: [
+    "const rules = (f) => new Set(",
+    "  Array.from({ length: 300 }, f),",
+    ").size;",
+    "",
+    "rules((_, n) => `width: ${n}px`);",
+    "// 300",
+    'rules(() => "width: var(--n)");',
+    "// 1",
+  ],
+  nightBefore: [
+    "const look = {",
+    '  plenty: "k7",',
+    '  few: "m4",',
+    "};",
+    "const pick = (left) =>",
+    '  look[left < 5 ? "few" : "plenty"];',
+    "",
+    'pick(50); // "k7"',
+    'pick(3); // "m4"',
+  ],
+  whichOne: [
+    "const tailor = ({ values }) =>",
+    '  values === "a few"',
+    '    ? "build time"',
+    '    : "CSS variable";',
+    "",
+    'tailor({ values: "a few" });',
+    '// "build time"',
+    'tailor({ values: "endless" });',
+    '// "CSS variable"',
+  ],
+  forgottenClothes: [
+    "const rules = [];",
+    "const styled = (name) =>",
+    "  rules.includes(name);",
+    "",
+    'styled("k7"); // false',
+    'rules.push("k7"); // 1',
+    'styled("k7"); // true',
+  ],
+  oneBag: [
+    "const dressed = ({ html, css }) =>",
+    "  css.includes(html);",
+    "",
+    'dressed({ html: "k7", css: [] });',
+    "// false",
+    'dressed({ html: "k7",',
+    '  css: ["k7"] });',
+    "// true",
+  ],
+  newField: [
+    'const make = () => () => "field";',
+    "",
+    "make()() === make()(); // true",
+    "make() === make(); // false",
+  ],
+  makeItOnce: [
+    'const Field = () => "field";',
+    "const page = () => Field;",
+    "",
+    "page() === page(); // true",
+  ],
+  // </examples>
+} as const;
+
+export const steps: Readonly<Record<string, StepLinks>> = {
+  "own-clothes": { terms: ["css-in-js", "component"], message: "own-look" },
+  "three-left": { terms: ["props", "css-in-js"], message: "rule-few" },
+  "same-clothes": { terms: ["hash", "css-in-js"], message: "name-k7" },
+  "while-you-wait": { terms: ["runtime", "bundle"], message: "first-code" },
+  "first-visit": { terms: ["server-side-rendering", "hydration"], message: "bag-styles" },
+  "every-number": { terms: ["css-variable", "runtime"], message: "rule-v1" },
+  "night-before": { terms: ["build-time", "css-variable", "type-check"], message: "two-looks" },
+  "which-one": { terms: ["server-component", "theme", "build-time"], message: "css-file" },
+  "forgotten-clothes": {
+    terms: ["flash-of-unstyled-content", "server-side-rendering"],
+    message: "html-only",
+  },
+  "one-bag": { terms: ["server-side-rendering", "hydration"], message: "bag-styles" },
+  "new-field": { terms: ["component", "state"], message: "made-inside" },
+  "make-it-once": { terms: ["component", "state"], message: "made-outside" },
+};

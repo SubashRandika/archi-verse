@@ -288,6 +288,52 @@ export const BOARD_DRAWINGS = {
   /** The two pages, mostly named after the colour of their title. `half`: with wide letters. */
   "fish-page": ["sale", "blue", "orange", "plain", "teal-text", "lined", "teal"],
   "roar-page": ["button", "orange", "plain", "teal-text", "party", "old", "half"],
+  /** A button's code, with its look. `belt`: a CSS variable. `inside`: a field made in the page. */
+  "button-code": ["few", "plain", "blue", "bar", "belt", "fixed", "inside", "outside", "empty"],
+  "ticket-count": ["left-50", "left-40", "left-30", "left-3"],
+  /** What the server sends. `html`: it forgot the styles. */
+  "first-page": ["bag", "html", "empty"],
+  /** A tailor sews styles while the page is open, and the other one the night before. */
+  tailor: [
+    "both",
+    "blue",
+    "bar-1",
+    "bar-2",
+    "bar-3",
+    "belt",
+    "only-belt",
+    "field",
+    "fields",
+    "empty",
+  ],
+  "night-tailor": ["both", "unknown", "belt", "empty"],
+  /** The rules in the page. `mixed`: some from a file, and some that are sewn. */
+  "page-styles": [
+    "both",
+    "none",
+    "blue",
+    "bar-1",
+    "bar-2",
+    "bar-3",
+    "belt",
+    "mixed",
+    "field",
+    "fields",
+  ],
+  /** The page. `bar-40`: with a bar for 40 tickets. `bare`: without styles. `blank`: nothing yet. */
+  "ticket-page": [
+    "blue",
+    "blue-40",
+    "orange",
+    "bare",
+    "blank",
+    "bar-50",
+    "bar-40",
+    "bar-30",
+    "bar-3",
+    "field",
+    "typed",
+  ],
 } as const;
 export type BoardDrawing = keyof typeof BOARD_DRAWINGS;
 export type BoardLook = (typeof BOARD_DRAWINGS)[BoardDrawing][number];

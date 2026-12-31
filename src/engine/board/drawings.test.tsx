@@ -51,6 +51,7 @@ it("has readable text under the lens", () => {
     "zoo-page": "card",
     "penguins-page": "card__title",
     "fish-page": "title_17",
+    "ticket-page": "button .k7",
   };
   for (const [drawing, text] of Object.entries(shows)) {
     const Xray = XRAYS[drawing as keyof typeof shows]!;
