@@ -244,6 +244,50 @@ export const BOARD_DRAWINGS = {
     "calendar-orange",
   ],
   "lions-page": ["blue", "orange", "clash", "fenced", "old", "renewed"],
+  /** CSS files, and the names in them. `tag`: a rule for every `p`. */
+  "penguins-file": ["sale", "title", "tag", "text", "banner", "teal"],
+  /** `setting`: gives a CSS variable a value. `copied`: uses a finished name. `hook`: an attribute. */
+  "lions-file": ["title", "setting", "copied", "hook", "empty"],
+  "shared-file": ["button", "setting", "old", "old-fewer", "empty"],
+  /** The build tool: every name gets a number. `alone`, `open`: it passes the names on as they are. */
+  cloakroom: [
+    "numbers",
+    "alone",
+    "open",
+    "first",
+    "shared",
+    "banner",
+    "tag",
+    "text",
+    "old",
+    "half",
+    "moved",
+    "copied",
+    "new-number",
+    "hook",
+    "empty",
+  ],
+  /** The CSS that the browser gets. `pages`: a file for each page, and one for both. */
+  "finished-css": [
+    "numbers",
+    "title",
+    "clash",
+    "shared",
+    "tag",
+    "text",
+    "setting",
+    "pages",
+    "clean",
+    "old",
+    "half",
+    "moved",
+    "copied",
+    "new-number",
+    "hook",
+  ],
+  /** The two pages, mostly named after the colour of their title. `half`: with wide letters. */
+  "fish-page": ["sale", "blue", "orange", "plain", "teal-text", "lined", "teal"],
+  "roar-page": ["button", "orange", "plain", "teal-text", "party", "old", "half"],
 } as const;
 export type BoardDrawing = keyof typeof BOARD_DRAWINGS;
 export type BoardLook = (typeof BOARD_DRAWINGS)[BoardDrawing][number];

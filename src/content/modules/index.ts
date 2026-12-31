@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { cssModulesModule } from "./css-modules/structure";
 import { cssArchitectureModule } from "./css-architecture/structure";
 import { themingModule } from "./theming/structure";
 import { designTokensModule } from "./design-tokens/structure";
@@ -78,6 +79,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [cssModulesModule.id]: cssModulesModule,
   [cssArchitectureModule.id]: cssArchitectureModule,
   [themingModule.id]: themingModule,
   [designTokensModule.id]: designTokensModule,

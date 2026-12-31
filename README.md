@@ -211,3 +211,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [theming.text.md](docs/modules/theming.text.md)
 - [CSS Architecture module](docs/modules/css-architecture.md) — objectives and board notes;
   text in [css-architecture.text.md](docs/modules/css-architecture.text.md)
+- [CSS Modules module](docs/modules/css-modules.md) — objectives and board notes;
+  text in [css-modules.text.md](docs/modules/css-modules.text.md)

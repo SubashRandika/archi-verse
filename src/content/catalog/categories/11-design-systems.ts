@@ -48,6 +48,8 @@ export const designSystems: CategoryDefinition = {
     {
       id: "css-modules",
       title: "CSS Modules",
+      keywords: ["module.css", "composes", "scoped CSS", "class names", ":global"],
+      moduleId: "css-modules",
     },
     {
       id: "css-in-js",
