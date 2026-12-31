@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { cssModulesText } from "./css-modules/text";
 import { cssArchitectureText } from "./css-architecture/text";
 import { themingText } from "./theming/text";
 import { designTokensText } from "./design-tokens/text";
@@ -78,6 +79,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "css-modules": cssModulesText,
   "css-architecture": cssArchitectureText,
   theming: themingText,
   "design-tokens": designTokensText,

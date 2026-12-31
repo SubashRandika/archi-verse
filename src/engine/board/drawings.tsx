@@ -16,6 +16,17 @@ import {
   XRAY,
 } from "./colours";
 import {
+  Cloakroom,
+  FinishedCss,
+  FishPage,
+  FishXray,
+  LionsFile,
+  MODULE_SIZES,
+  PenguinsFile,
+  RoarPage,
+  SharedFile,
+} from "./module-drawings";
+import {
   Behaviour,
   Checks,
   Clothes,
@@ -78,6 +89,7 @@ export const DRAWING_SIZES: Readonly<Record<BoardDrawing, readonly [number, numb
   ...TOKEN_SIZES,
   ...THEME_SIZES,
   ...RULE_SIZES,
+  ...MODULE_SIZES,
 };
 
 /** A small text with a line around it, e.g. "new". */
@@ -517,6 +529,13 @@ const DRAWINGS: Readonly<Record<BoardDrawing, (props: DrawingProps) => ReactNode
   verdict: Verdict,
   "penguins-page": PenguinsPage,
   "lions-page": LionsRulesPage,
+  "penguins-file": PenguinsFile,
+  "lions-file": LionsFile,
+  "shared-file": SharedFile,
+  cloakroom: Cloakroom,
+  "finished-css": FinishedCss,
+  "fish-page": FishPage,
+  "roar-page": RoarPage,
 };
 
 /** A drawing in one of its looks (by default the resting one). */
@@ -600,4 +619,5 @@ export const XRAYS: Partial<
   pool: PoolXray,
   "zoo-page": ZooXray,
   "penguins-page": PenguinsXray,
+  "fish-page": FishXray,
 };
