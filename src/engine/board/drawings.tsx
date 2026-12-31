@@ -27,6 +27,17 @@ import {
   SharedFile,
 } from "./module-drawings";
 import {
+  ButtonCode,
+  FirstPage,
+  Library,
+  NightTailor,
+  PageStyles,
+  TAILOR_SIZES,
+  TicketCount,
+  TicketPage,
+  TicketXray,
+} from "./tailor-drawings";
+import {
   Behaviour,
   Checks,
   Clothes,
@@ -90,6 +101,7 @@ export const DRAWING_SIZES: Readonly<Record<BoardDrawing, readonly [number, numb
   ...THEME_SIZES,
   ...RULE_SIZES,
   ...MODULE_SIZES,
+  ...TAILOR_SIZES,
 };
 
 /** A small text with a line around it, e.g. "new". */
@@ -536,6 +548,13 @@ const DRAWINGS: Readonly<Record<BoardDrawing, (props: DrawingProps) => ReactNode
   "finished-css": FinishedCss,
   "fish-page": FishPage,
   "roar-page": RoarPage,
+  "button-code": ButtonCode,
+  "ticket-count": TicketCount,
+  "first-page": FirstPage,
+  tailor: Library,
+  "night-tailor": NightTailor,
+  "page-styles": PageStyles,
+  "ticket-page": TicketPage,
 };
 
 /** A drawing in one of its looks (by default the resting one). */
@@ -620,4 +639,5 @@ export const XRAYS: Partial<
   "zoo-page": ZooXray,
   "penguins-page": PenguinsXray,
   "fish-page": FishXray,
+  "ticket-page": TicketXray,
 };

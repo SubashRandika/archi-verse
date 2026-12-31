@@ -54,7 +54,15 @@ export const designSystems: CategoryDefinition = {
     {
       id: "css-in-js",
       title: "CSS-in-JS",
-      keywords: ["styled-components", "Emotion", "vanilla-extract"],
+      moduleId: "css-in-js",
+      keywords: [
+        "styled-components",
+        "Emotion",
+        "vanilla-extract",
+        "StyleX",
+        "zero-runtime",
+        "styled",
+      ],
     },
     {
       id: "tailwind-css",
