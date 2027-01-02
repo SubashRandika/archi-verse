@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { BOARD_DRAWINGS, type BoardDrawing } from "@/lib/scene-spec";
-import { BoardDrawingContent, XRAYS } from "./drawings";
+import { BoardDrawingContent, loadDrawings } from "./drawings";
+import type { DrawingSet } from "./primitives";
 
 const luminance = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -23,6 +24,13 @@ const weakTexts = (container: HTMLElement) =>
     .map((text) => `${text.textContent}: ${text.getAttribute("fill")} on ${text.dataset.on}`);
 
 const drawings = Object.keys(BOARD_DRAWINGS) as BoardDrawing[];
+
+// The drawings load on demand. Once loaded, they render at once, as on a board.
+const sets: DrawingSet = Object.assign({}, ...(await Promise.all(loadDrawings(drawings))));
+
+it("finds every drawing in the file it is looked for", () => {
+  expect(Object.keys(sets).sort()).toEqual([...drawings].sort());
+});
 
 describe.each(["dark", "light"] as const)("board drawings (%s)", (theme) => {
   it.each(drawings.flatMap((drawing) => BOARD_DRAWINGS[drawing].map((look) => [drawing, look])))(
@@ -53,8 +61,11 @@ it("has readable text under the lens", () => {
     "fish-page": "title_17",
     "ticket-page": "button .k7",
   };
+  expect(drawings.filter((drawing) => sets[drawing]!.Xray).sort()).toEqual(
+    Object.keys(shows).sort(),
+  );
   for (const [drawing, text] of Object.entries(shows)) {
-    const Xray = XRAYS[drawing as keyof typeof shows]!;
+    const Xray = sets[drawing as keyof typeof shows]!.Xray!;
     const { container } = render(
       <svg>
         <Xray look="blue" />

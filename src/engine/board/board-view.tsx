@@ -36,7 +36,7 @@ import { DEFAULT_SPOTS, placeLabels, type Rect, type TextSize } from "../scene/l
 import { SCENE_PALETTES, type SceneTheme } from "../scene/palette";
 import { type ComponentChannel, lookOf, type SceneChannels } from "../timeline";
 import { BOARD_PALETTES } from "./colours";
-import { BoardDrawingContent, DRAWING_SIZES, XRAYS } from "./drawings";
+import { BoardDrawingContent, useDrawings } from "./drawings";
 import {
   around,
   type BoardCamera,
@@ -161,6 +161,7 @@ export function BoardView({
   onInspectMessage,
   onLensGrab,
 }: BoardViewProps) {
+  const drawings = useDrawings(layout.components.map((part) => part.drawing));
   const root = useRef<HTMLDivElement>(null);
   const world = useRef<SVGGElement>(null);
   const lensPicture = useRef<SVGGElement>(null);
@@ -503,7 +504,7 @@ export function BoardView({
           })}
 
           {layout.components.map(({ id, drawing, box }) => {
-            const [width, height] = DRAWING_SIZES[drawing];
+            const [width, height] = drawings[drawing]!.size;
             const look = lookFor(id);
             return (
               <g
@@ -546,8 +547,10 @@ export function BoardView({
             {/* An X-ray needs a dark back, glass would show the drawing twice. */}
             <g clipPath={`url(#${clipId})`}>
               {layout.components.map(({ id, drawing, box }) => {
-                const Xray = XRAYS[drawing];
-                const [width, height] = DRAWING_SIZES[drawing];
+                const {
+                  size: [width, height],
+                  Xray,
+                } = drawings[drawing]!;
                 return (
                   Xray && (
                     <svg key={id} {...box} viewBox={`0 0 ${width} ${height}`}>

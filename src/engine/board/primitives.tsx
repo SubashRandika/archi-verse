@@ -1,6 +1,6 @@
 import type { ReactNode, SVGProps } from "react";
-import type { BoardLook } from "@/lib/scene-spec";
-import { type BoardPalette, type Brand, INK, PAPER } from "./colours";
+import type { BoardDrawing, BoardLook } from "@/lib/scene-spec";
+import { type BoardPalette, type Brand, BRANDS, INK, PAPER } from "./colours";
 
 /* Pieces that several drawings of a 2D board share. */
 
@@ -8,6 +8,18 @@ export interface DrawingProps {
   readonly look: BoardLook;
   readonly palette: BoardPalette;
 }
+
+/** The drawings of one lesson. Each file with drawings exports one set, which loads on its own. */
+export type DrawingSet = {
+  readonly [Name in BoardDrawing]?: {
+    /** The size it is made for. A part's box should keep its proportions. */
+    readonly size: readonly [number, number];
+    readonly Drawing: (props: DrawingProps) => ReactNode;
+    /** What the lens shows inside it. */
+    readonly Xray?: (props: { look: BoardLook }) => ReactNode;
+  };
+};
+
 /** Colours change softly, unless the learner prefers less motion. */
 export const SOFT = "motion-safe:transition-[fill,stroke,opacity] motion-safe:duration-400";
 /** The smallest text in a drawing: 12 px or more on the smallest supported desktop. */
@@ -131,3 +143,73 @@ export function Tray({
     />
   );
 }
+
+/** The colours of a page in a drawing. */
+export interface Theme {
+  readonly page: string;
+  readonly card: string;
+  readonly text: string;
+  readonly brand: string;
+  readonly onBrand: string;
+  /** Lines that stand for text. */
+  readonly soft: string;
+}
+
+export const DAY: Theme = {
+  page: PAPER,
+  card: PAPER,
+  text: INK,
+  brand: BRANDS.blue.fill,
+  onBrand: PAPER,
+  soft: "#9fb8ac",
+};
+
+/** A browser window with a header. */
+export function Frame({
+  width,
+  height,
+  title,
+  theme,
+  palette,
+  children,
+}: {
+  width: number;
+  height: number;
+  title: string;
+  theme: Theme;
+  palette: BoardPalette;
+  children: ReactNode;
+}) {
+  return (
+    <>
+      <rect
+        x={1}
+        y={1}
+        width={width - 2}
+        height={height - 2}
+        rx={10}
+        fill={theme.page}
+        stroke={palette.trayEdge}
+        strokeWidth={2.5}
+        className={SOFT}
+      />
+      <circle cx={16} cy={13} r={4.5} fill={theme.soft} />
+      <circle cx={31} cy={13} r={4.5} fill={theme.soft} />
+      <rect x={2} y={25} width={width - 4} height={36} fill={theme.brand} className={SOFT} />
+      <Text on={theme.brand} x={16} y={50} fontWeight={700} fill={theme.onBrand}>
+        {title}
+      </Text>
+      {children}
+    </>
+  );
+}
+
+export const Lion = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r={39} fill="#a85c1f" />
+    <circle r={26} fill="#f2c063" />
+    <circle cx={-9} cy={-6} r={3.5} fill={INK} />
+    <circle cx={9} cy={-6} r={3.5} fill={INK} />
+    <path d="M-6 4h12l-6 7zM0 10v5" fill={INK} stroke={INK} strokeWidth={2} />
+  </g>
+);

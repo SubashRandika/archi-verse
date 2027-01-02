@@ -1,14 +1,25 @@
 import type { BoardLook } from "@/lib/scene-spec";
 import { type Brand, BRANDS, INK, PAPER, XRAY } from "./colours";
-import { bar, type DrawingProps, Inside, Penguin, SOFT, Text, Tray } from "./primitives";
-import { DAY, Frame, Lion } from "./theme-drawings";
+import {
+  bar,
+  DAY,
+  type DrawingProps,
+  type DrawingSet,
+  Frame,
+  Inside,
+  Lion,
+  Penguin,
+  SOFT,
+  Text,
+  Tray,
+} from "./primitives";
 
 /*
  * CSS files with short names, the build tool that gives each name a number (a cloakroom), the
  * finished CSS, and the two pages that use it (the lesson CSS Modules).
  */
 
-export const MODULE_SIZES = {
+const SIZES = {
   "penguins-file": [250, 100],
   "lions-file": [250, 100],
   "shared-file": [250, 100],
@@ -71,9 +82,9 @@ const SHARED: Looks<readonly Rule[]> = {
 };
 
 /** A CSS file: a sheet with a folded corner, and the names in it. */
-const file = (drawing: keyof typeof MODULE_SIZES, looks: Looks<readonly Rule[]>) =>
+const file = (drawing: keyof typeof SIZES, looks: Looks<readonly Rule[]>) =>
   function File({ look, palette }: DrawingProps) {
-    const [width, height] = MODULE_SIZES[drawing];
+    const [width, height] = SIZES[drawing];
     const rules = looks[look];
     if (!rules) return <Tray {...{ look, palette, width, height }} />;
     return (
@@ -100,9 +111,9 @@ const file = (drawing: keyof typeof MODULE_SIZES, looks: Looks<readonly Rule[]>)
     );
   };
 
-export const PenguinsFile = file("penguins-file", PENGUINS);
-export const LionsFile = file("lions-file", LIONS);
-export const SharedFile = file("shared-file", SHARED);
+const PenguinsFile = file("penguins-file", PENGUINS);
+const LionsFile = file("lions-file", LIONS);
+const SharedFile = file("shared-file", SHARED);
 
 /** A name on a hook, with its numbers. Without one, it goes through as it is. */
 type Hook = readonly [name: string, brand?: Brand, ...numbers: number[]];
@@ -131,8 +142,8 @@ const HOOKS: Looks<readonly Hook[]> = {
 };
 
 /** The build tool as a cloakroom: a rail with hooks, and a number for each name. */
-export function Cloakroom({ look, palette }: DrawingProps) {
-  const [width, height] = MODULE_SIZES.cloakroom;
+function Cloakroom({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.cloakroom;
   const hooks = HOOKS[look] ?? [];
   return (
     <>
@@ -205,8 +216,8 @@ const FINISHED: Looks<readonly (readonly Rule[])[]> = {
 };
 
 /** The CSS that the browser gets. */
-export function FinishedCss({ look, palette }: DrawingProps) {
-  const [width, height] = MODULE_SIZES["finished-css"];
+function FinishedCss({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["finished-css"];
   const groups = FINISHED[look];
   if (!groups) return <Tray {...{ look, palette, width, height }} />;
   const size = groups.length > 1 ? 32 : 36;
@@ -275,7 +286,7 @@ const ROAR: Looks<Style> = {
 
 const page = (name: string, drawing: "fish-page" | "roar-page", looks: Looks<Style>) =>
   function StyledPage({ look, palette }: DrawingProps) {
-    const [width, height] = MODULE_SIZES[drawing];
+    const [width, height] = SIZES[drawing];
     const { title, text, button, wide, lined } = looks[look] ?? {};
     const fish = drawing === "fish-page";
     return (
@@ -328,12 +339,12 @@ const page = (name: string, drawing: "fish-page" | "roar-page", looks: Looks<Sty
     );
   };
 
-export const FishPage = page("Penguins", "fish-page", FISH);
-export const RoarPage = page("Lions", "roar-page", ROAR);
+const FishPage = page("Penguins", "fish-page", FISH);
+const RoarPage = page("Lions", "roar-page", ROAR);
 
 /** What the lens shows: the names that are really on the page. */
-export function FishXray({ look }: { look: BoardLook }) {
-  const [width, height] = MODULE_SIZES["fish-page"];
+function FishXray({ look }: { look: BoardLook }) {
+  const [width, height] = SIZES["fish-page"];
   const pieces = [
     ["title_17", 14, 70, 242, 38],
     ["p", 118, 114, 126, 46],
@@ -384,3 +395,13 @@ export function FishXray({ look }: { look: BoardLook }) {
     </>
   );
 }
+
+export const drawings = {
+  "penguins-file": { size: SIZES["penguins-file"], Drawing: PenguinsFile },
+  "lions-file": { size: SIZES["lions-file"], Drawing: LionsFile },
+  "shared-file": { size: SIZES["shared-file"], Drawing: SharedFile },
+  cloakroom: { size: SIZES.cloakroom, Drawing: Cloakroom },
+  "finished-css": { size: SIZES["finished-css"], Drawing: FinishedCss },
+  "fish-page": { size: SIZES["fish-page"], Drawing: FishPage, Xray: FishXray },
+  "roar-page": { size: SIZES["roar-page"], Drawing: RoarPage },
+} satisfies DrawingSet;

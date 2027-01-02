@@ -1,14 +1,27 @@
 import type { BoardLook } from "@/lib/scene-spec";
 import { type Brand, BRANDS, INK, PAPER, XRAY } from "./colours";
-import { bar, type DrawingProps, Inside, Penguin, Pill, SOFT, Text, Tray } from "./primitives";
-import { DAY, Frame, Lion, type Theme } from "./theme-drawings";
+import {
+  bar,
+  DAY,
+  type DrawingProps,
+  type DrawingSet,
+  Frame,
+  Inside,
+  Lion,
+  Penguin,
+  Pill,
+  SOFT,
+  Text,
+  type Theme,
+  Tray,
+} from "./primitives";
 
 /*
  * CSS rules as notes for a painter, the browser that decides which one wins, and the two pages
  * it paints (the lesson CSS Architecture).
  */
 
-export const RULE_SIZES = {
+const SIZES = {
   "base-rules": [310, 62],
   "part-rules": [310, 62],
   "helper-rules": [310, 62],
@@ -111,9 +124,9 @@ const Dot = ({ x, y, brand }: { x: number; y: number; brand?: Brand }) => (
 );
 
 /** A pile of notes: loose sheets, or a box with its number on the side. */
-const rules = (drawing: keyof typeof RULE_SIZES, piles: Piles) =>
+const rules = (drawing: keyof typeof SIZES, piles: Piles) =>
   function Rules({ look, palette }: DrawingProps) {
-    const [width, height] = RULE_SIZES[drawing];
+    const [width, height] = SIZES[drawing];
     const { boxes, notes } = piles[look] ?? { notes: [] };
     const left = boxes ? 42 : 0;
     const row = (i: number) => (notes.length === 1 ? 38 : 25 + i * 27);
@@ -177,10 +190,10 @@ const rules = (drawing: keyof typeof RULE_SIZES, piles: Piles) =>
     );
   };
 
-export const BaseRules = rules("base-rules", BASE);
-export const PartRules = rules("part-rules", PARTS);
-export const HelperRules = rules("helper-rules", HELPERS);
-export const LibraryRules = rules("library-rules", LIBRARY);
+const BaseRules = rules("base-rules", BASE);
+const PartRules = rules("part-rules", PARTS);
+const HelperRules = rules("helper-rules", HELPERS);
+const LibraryRules = rules("library-rules", LIBRARY);
 
 /** The winner comes first. `both`: nobody loses. */
 interface Result {
@@ -297,8 +310,8 @@ const RESULTS: Partial<Record<BoardLook, Result>> = {
 };
 
 /** What the browser paints, and the notes that fit: the winner, and the ones that lost. */
-export function Verdict({ look, palette }: DrawingProps) {
-  const [width, height] = RULE_SIZES.verdict;
+function Verdict({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.verdict;
   const { notes, both, shows = "Tickets" } = RESULTS[look] ?? RESULTS.boxes!;
   return (
     <>
@@ -375,8 +388,8 @@ const Fence = ({ width, y }: { width: number; y: number }) => (
 const BUTTONS: Partial<Record<BoardLook, Brand>> = { blue, teal, clash: blue, fenced: blue };
 
 /** The penguins' page, with a button, and sometimes a calendar from a library. */
-export function PenguinsPage({ look, palette }: DrawingProps) {
-  const [width, height] = RULE_SIZES["penguins-page"];
+function PenguinsPage({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["penguins-page"];
   const calendar = look === "calendar" || look === "calendar-orange";
   return (
     <Frame
@@ -437,8 +450,8 @@ export function PenguinsPage({ look, palette }: DrawingProps) {
 }
 
 /** The lions' page. `old` and `renewed`: made long ago, and with its first new button. */
-export function LionsRulesPage({ look, palette }: DrawingProps) {
-  const [width, height] = RULE_SIZES["lions-page"];
+function LionsRulesPage({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["lions-page"];
   const aged = look === "old" || look === "renewed";
   const header = aged ? brown : look === "clash" || look === "fenced" ? orange : blue;
   return (
@@ -464,8 +477,8 @@ export function LionsRulesPage({ look, palette }: DrawingProps) {
 }
 
 /** What the lens shows: every piece has one name of its own. */
-export function PenguinsXray() {
-  const [width, height] = RULE_SIZES["penguins-page"];
+function PenguinsXray() {
+  const [width, height] = SIZES["penguins-page"];
   const names = [
     ["header", 4, 27, 290, 32],
     ["card", 14, 72, 272, 116],
@@ -505,3 +518,13 @@ export function PenguinsXray() {
     </>
   );
 }
+
+export const drawings = {
+  "base-rules": { size: SIZES["base-rules"], Drawing: BaseRules },
+  "part-rules": { size: SIZES["part-rules"], Drawing: PartRules },
+  "helper-rules": { size: SIZES["helper-rules"], Drawing: HelperRules },
+  "library-rules": { size: SIZES["library-rules"], Drawing: LibraryRules },
+  verdict: { size: SIZES.verdict, Drawing: Verdict },
+  "penguins-page": { size: SIZES["penguins-page"], Drawing: PenguinsPage, Xray: PenguinsXray },
+  "lions-page": { size: SIZES["lions-page"], Drawing: LionsRulesPage },
+} satisfies DrawingSet;

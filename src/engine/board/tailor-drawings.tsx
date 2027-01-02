@@ -1,7 +1,16 @@
 import type { BoardLook } from "@/lib/scene-spec";
 import { type Brand, BRANDS, INK, PAPER, XRAY } from "./colours";
-import { type DrawingProps, Inside, Penguin, SOFT, Text, Tray } from "./primitives";
-import { DAY, Frame } from "./theme-drawings";
+import {
+  DAY,
+  type DrawingProps,
+  type DrawingSet,
+  Frame,
+  Inside,
+  Penguin,
+  SOFT,
+  Text,
+  Tray,
+} from "./primitives";
 
 /*
  * A button's code with its look, the number of tickets left, the library that sews styles while
@@ -9,7 +18,7 @@ import { DAY, Frame } from "./theme-drawings";
  * and the page (the lesson CSS-in-JS).
  */
 
-export const TAILOR_SIZES = {
+const SIZES = {
   "button-code": [250, 110],
   "ticket-count": [250, 90],
   "first-page": [250, 110],
@@ -48,8 +57,8 @@ const CODE: Looks<readonly Line[]> = {
 };
 
 /** The button's code, with its look in the same file. */
-export function ButtonCode({ look, palette }: DrawingProps) {
-  const [width, height] = TAILOR_SIZES["button-code"];
+function ButtonCode({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["button-code"];
   const lines = CODE[look];
   if (!lines) return <Tray {...{ look, palette, width, height }} />;
   return (
@@ -79,8 +88,8 @@ export function ButtonCode({ look, palette }: DrawingProps) {
 const LEFT: Looks<number> = { "left-50": 50, "left-40": 40, "left-30": 30, "left-3": 3 };
 
 /** How many tickets are left: a ticket with a number on it. */
-export function TicketCount({ look, palette }: DrawingProps) {
-  const [width, height] = TAILOR_SIZES["ticket-count"];
+function TicketCount({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["ticket-count"];
   const mid = height / 2;
   return (
     <>
@@ -142,7 +151,7 @@ const Shirt = ({ x, y, brand, belt }: { x: number; y: number; brand: Brand; belt
 
 const tailor = (drawing: "tailor" | "night-tailor") =>
   function Tailor({ look, palette }: DrawingProps) {
-    const [width, height] = TAILOR_SIZES[drawing];
+    const [width, height] = SIZES[drawing];
     const night = drawing === "night-tailor";
     const dresses = DRESSES[look] ?? [];
     return (
@@ -213,8 +222,8 @@ const tailor = (drawing: "tailor" | "night-tailor") =>
     );
   };
 
-export const Library = tailor("tailor");
-export const NightTailor = tailor("night-tailor");
+const Library = tailor("tailor");
+const NightTailor = tailor("night-tailor");
 
 const rule = ({ name, brand }: Dress): Line => [`.${name}`, brand];
 const SHEETS: Looks<readonly (readonly Line[])[]> = {
@@ -231,8 +240,8 @@ const SHEETS: Looks<readonly (readonly Line[])[]> = {
 };
 
 /** The rules that the page has. With two groups, the first is a file, and the second is sewn. */
-export function PageStyles({ look, palette }: DrawingProps) {
-  const [width, height] = TAILOR_SIZES["page-styles"];
+function PageStyles({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["page-styles"];
   const groups = SHEETS[look] ?? [[]];
   let top = 3;
   return groups.map((lines, g) => {
@@ -268,8 +277,8 @@ export function PageStyles({ look, palette }: DrawingProps) {
 }
 
 /** What the server sends: the page's HTML, and its styles if somebody remembers them. */
-export function FirstPage({ look, palette }: DrawingProps) {
-  const [width, height] = TAILOR_SIZES["first-page"];
+function FirstPage({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["first-page"];
   const things: readonly Line[] = [
     ["HTML", { fill: "#33473f", text: PAPER }],
     ...(look === "html" ? [] : [["styles", blue] as const]),
@@ -327,8 +336,8 @@ const SHOPS: Looks<Shop> = {
 };
 
 /** The page that sells tickets. */
-export function TicketPage({ look, palette }: DrawingProps) {
-  const [width, height] = TAILOR_SIZES["ticket-page"];
+function TicketPage({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["ticket-page"];
   const shop = SHOPS[look];
   if (!shop)
     return (
@@ -409,8 +418,8 @@ export function TicketPage({ look, palette }: DrawingProps) {
 }
 
 /** What the lens shows: the name that the button really has. */
-export function TicketXray({ look }: { look: BoardLook }) {
-  const [width, height] = TAILOR_SIZES["ticket-page"];
+function TicketXray({ look }: { look: BoardLook }) {
+  const [width, height] = SIZES["ticket-page"];
   const pieces = [
     ["p", 114, 74, 130, 36],
     [look === "orange" ? "button .m4" : "button .k7", 110, 164, 142, 52],
@@ -441,3 +450,13 @@ export function TicketXray({ look }: { look: BoardLook }) {
     </>
   );
 }
+
+export const drawings = {
+  "button-code": { size: SIZES["button-code"], Drawing: ButtonCode },
+  "ticket-count": { size: SIZES["ticket-count"], Drawing: TicketCount },
+  "first-page": { size: SIZES["first-page"], Drawing: FirstPage },
+  tailor: { size: SIZES.tailor, Drawing: Library },
+  "night-tailor": { size: SIZES["night-tailor"], Drawing: NightTailor },
+  "ticket-page": { size: SIZES["ticket-page"], Drawing: TicketPage, Xray: TicketXray },
+  "page-styles": { size: SIZES["page-styles"], Drawing: PageStyles },
+} satisfies DrawingSet;

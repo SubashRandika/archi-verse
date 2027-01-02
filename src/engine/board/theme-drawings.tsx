@@ -1,14 +1,27 @@
-import type { ReactNode } from "react";
 import type { BoardLook } from "@/lib/scene-spec";
-import { type BoardPalette, BRANDS, INK, PAPER, XRAY } from "./colours";
-import { bar, type DrawingProps, Inside, Penguin, Pill, SOFT, Text, Tray } from "./primitives";
+import { BRANDS, INK, PAPER, XRAY } from "./colours";
+import {
+  bar,
+  DAY,
+  type DrawingProps,
+  type DrawingSet,
+  Frame,
+  Inside,
+  Lion,
+  Penguin,
+  Pill,
+  SOFT,
+  Text,
+  type Theme,
+  Tray,
+} from "./primitives";
 
 /*
  * A page with a list of colours for the day and one for the night, and who decides which one it
  * takes (the lesson Theming). The pages keep their colours whatever theme this app is in.
  */
 
-export const THEME_SIZES = {
+const SIZES = {
   tablet: [170, 150],
   "theme-menu": [170, 150],
   "start-script": [200, 100],
@@ -18,24 +31,6 @@ export const THEME_SIZES = {
   lions: [230, 190],
 } as const;
 
-export interface Theme {
-  readonly page: string;
-  readonly card: string;
-  readonly text: string;
-  readonly brand: string;
-  readonly onBrand: string;
-  /** Lines that stand for text. */
-  readonly soft: string;
-}
-
-export const DAY: Theme = {
-  page: PAPER,
-  card: PAPER,
-  text: INK,
-  brand: BRANDS.blue.fill,
-  onBrand: PAPER,
-  soft: "#9fb8ac",
-};
 const NIGHT: Theme = {
   page: INK,
   card: "#29443a",
@@ -88,7 +83,7 @@ const moon = (x: number, y: number, colour: string) => (
 );
 
 /** Nila's tablet, with its switch for day and night. */
-export function Tablet({ look, palette }: DrawingProps) {
+function Tablet({ look, palette }: DrawingProps) {
   const night = look === "night";
   const { page, text } = night ? NIGHT : DAY;
   return (
@@ -115,8 +110,8 @@ export function Tablet({ look, palette }: DrawingProps) {
 }
 
 /** The zoo's own menu: light, dark, or the same as the device. */
-export function ThemeMenu({ look, palette }: DrawingProps) {
-  const [width, height] = THEME_SIZES["theme-menu"];
+function ThemeMenu({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["theme-menu"];
   return (
     <>
       <Tray {...{ look, palette, width, height }} />
@@ -143,8 +138,8 @@ export function ThemeMenu({ look, palette }: DrawingProps) {
 }
 
 /** What happens first when the page starts: choosing the list, or painting. */
-export function StartScript({ look, palette }: DrawingProps) {
-  const [width, height] = THEME_SIZES["start-script"];
+function StartScript({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["start-script"];
   const order = look === "late" ? ["paint", "choose"] : ["choose", "paint"];
   return (
     <>
@@ -250,13 +245,13 @@ function List({
 }
 
 /** The colours for the day, on white paper. */
-export const DayList = ({ look, palette }: DrawingProps) => (
+const DayList = ({ look, palette }: DrawingProps) => (
   <List entries={DAY_LISTS[look] ?? lines(DAY)} on={PAPER} edge={palette.sheetEdge} fill={INK} />
 );
 
 /** The same names with the colours for the night, on dark paper. */
-export function NightList({ look, palette }: DrawingProps) {
-  const [width, height] = THEME_SIZES["night-list"];
+function NightList({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["night-list"];
   if (look === "empty") return <Tray {...{ look, palette, width, height }} />;
   return (
     <List
@@ -265,46 +260,6 @@ export function NightList({ look, palette }: DrawingProps) {
       edge={palette.trayEdge}
       fill={NIGHT.text}
     />
-  );
-}
-
-/** A browser window with a header. */
-export function Frame({
-  width,
-  height,
-  title,
-  theme,
-  palette,
-  children,
-}: {
-  width: number;
-  height: number;
-  title: string;
-  theme: Theme;
-  palette: BoardPalette;
-  children: ReactNode;
-}) {
-  return (
-    <>
-      <rect
-        x={1}
-        y={1}
-        width={width - 2}
-        height={height - 2}
-        rx={10}
-        fill={theme.page}
-        stroke={palette.trayEdge}
-        strokeWidth={2.5}
-        className={SOFT}
-      />
-      <circle cx={16} cy={13} r={4.5} fill={theme.soft} />
-      <circle cx={31} cy={13} r={4.5} fill={theme.soft} />
-      <rect x={2} y={25} width={width - 4} height={36} fill={theme.brand} className={SOFT} />
-      <Text on={theme.brand} x={16} y={50} fontWeight={700} fill={theme.onBrand}>
-        {title}
-      </Text>
-      {children}
-    </>
   );
 }
 
@@ -317,8 +272,8 @@ const PAGES: Partial<Record<BoardLook, Theme>> = {
 };
 
 /** The penguins' page, by day, by night, and with everything that can go wrong. */
-export function ZooPage({ look, palette }: DrawingProps) {
-  const [width, height] = THEME_SIZES["zoo-page"];
+function ZooPage({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES["zoo-page"];
   if (look === "empty") return <Tray {...{ look, palette, width, height }} />;
   const theme = PAGES[look] ?? DAY;
   const inverted = look === "inverted";
@@ -414,19 +369,9 @@ export function ZooPage({ look, palette }: DrawingProps) {
   );
 }
 
-export const Lion = ({ x, y }: { x: number; y: number }) => (
-  <g transform={`translate(${x} ${y})`}>
-    <circle r={39} fill="#a85c1f" />
-    <circle r={26} fill="#f2c063" />
-    <circle cx={-9} cy={-6} r={3.5} fill={INK} />
-    <circle cx={9} cy={-6} r={3.5} fill={INK} />
-    <path d="M-6 4h12l-6 7zM0 10v5" fill={INK} stroke={INK} strokeWidth={2} />
-  </g>
-);
-
 /** The second zoo's page: other brand, same page and text. */
-export function LionsPage({ look, palette }: DrawingProps) {
-  const [width, height] = THEME_SIZES.lions;
+function LionsPage({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.lions;
   if (look === "empty") return <Tray {...{ look, palette, width, height }} />;
   const night = look === "night";
   const weak = look === "weak";
@@ -467,8 +412,8 @@ export function LionsPage({ look, palette }: DrawingProps) {
 }
 
 /** What the lens shows: the same names, by day and by night. */
-export function ZooXray({ look }: { look: BoardLook }) {
-  const [width, height] = THEME_SIZES["zoo-page"];
+function ZooXray({ look }: { look: BoardLook }) {
+  const [width, height] = SIZES["zoo-page"];
   const areas = [
     ["brand", 4, 27, width - 8, 32],
     ["card", 15, 74, 150, 86],
@@ -514,3 +459,13 @@ export function ZooXray({ look }: { look: BoardLook }) {
     </>
   );
 }
+
+export const drawings = {
+  tablet: { size: SIZES.tablet, Drawing: Tablet },
+  "theme-menu": { size: SIZES["theme-menu"], Drawing: ThemeMenu },
+  "start-script": { size: SIZES["start-script"], Drawing: StartScript },
+  "day-list": { size: SIZES["day-list"], Drawing: DayList },
+  "night-list": { size: SIZES["night-list"], Drawing: NightList },
+  "zoo-page": { size: SIZES["zoo-page"], Drawing: ZooPage, Xray: ZooXray },
+  lions: { size: SIZES.lions, Drawing: LionsPage },
+} satisfies DrawingSet;
