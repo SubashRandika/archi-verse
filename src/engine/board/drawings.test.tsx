@@ -61,6 +61,7 @@ it("has readable text under the lens", () => {
     "fish-page": "title_17",
     "ticket-page": "button .k7",
     "sticker-page": "bg-blue-600",
+    "sign-page": "section.house",
   };
   expect(drawings.filter((drawing) => sets[drawing]!.Xray).sort()).toEqual(
     Object.keys(shows).sort(),

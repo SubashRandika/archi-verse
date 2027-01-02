@@ -1,4 +1,5 @@
 import { apiGatewayModule } from "./api-gateway/structure";
+import { cssVariablesModule } from "./css-variables/structure";
 import { tailwindCssModule } from "./tailwind-css/structure";
 import { cssInJsModule } from "./css-in-js/structure";
 import { cssModulesModule } from "./css-modules/structure";
@@ -81,6 +82,7 @@ export type * from "./types";
  */
 export const modules: Readonly<Record<string, LearningModule>> = {
   [apiGatewayModule.id]: apiGatewayModule,
+  [cssVariablesModule.id]: cssVariablesModule,
   [tailwindCssModule.id]: tailwindCssModule,
   [cssInJsModule.id]: cssInJsModule,
   [cssModulesModule.id]: cssModulesModule,

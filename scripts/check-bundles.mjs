@@ -100,6 +100,7 @@ const PAGES = {
   "/learn/css-modules (board)": "learn/css-modules.html",
   "/learn/css-in-js (board)": "learn/css-in-js.html",
   "/learn/tailwind-css (board)": "learn/tailwind-css.html",
+  "/learn/css-variables (board)": "learn/css-variables.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 

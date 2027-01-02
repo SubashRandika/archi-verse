@@ -10,6 +10,7 @@ import type { LearningModule } from "./types";
  */
 const loaders: Readonly<Record<string, () => Promise<LearningModule>>> = {
   "api-gateway": () => import("./api-gateway/structure").then((m) => m.apiGatewayModule),
+  "css-variables": () => import("./css-variables/structure").then((m) => m.cssVariablesModule),
   "tailwind-css": () => import("./tailwind-css/structure").then((m) => m.tailwindCssModule),
   "css-in-js": () => import("./css-in-js/structure").then((m) => m.cssInJsModule),
   "css-modules": () => import("./css-modules/structure").then((m) => m.cssModulesModule),
