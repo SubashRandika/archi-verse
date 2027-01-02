@@ -18,6 +18,7 @@ const theme = () => import("./theme-drawings").then((m) => m.drawings);
 const rule = () => import("./rule-drawings").then((m) => m.drawings);
 const modules = () => import("./module-drawings").then((m) => m.drawings);
 const tailor = () => import("./tailor-drawings").then((m) => m.drawings);
+const sticker = () => import("./sticker-drawings").then((m) => m.drawings);
 
 /** Where each drawing is. */
 const SOURCES: Readonly<Record<BoardDrawing, () => Promise<DrawingSet>>> = {
@@ -69,6 +70,13 @@ const SOURCES: Readonly<Record<BoardDrawing, () => Promise<DrawingSet>>> = {
   "night-tailor": tailor,
   "ticket-page": tailor,
   "page-styles": tailor,
+  "sticker-code": sticker,
+  "button-part": sticker,
+  "sticker-theme": sticker,
+  printer: sticker,
+  "sticker-sheet": sticker,
+  "sticker-page": sticker,
+  "sticker-phone": sticker,
 };
 
 /** Starts loading the files with these drawings, each only once. */

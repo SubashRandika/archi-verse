@@ -67,7 +67,14 @@ export const designSystems: CategoryDefinition = {
     {
       id: "tailwind-css",
       title: "Tailwind CSS",
-      keywords: ["utility classes"],
+      moduleId: "tailwind-css",
+      keywords: [
+        "utility classes",
+        "utility-first",
+        "tailwind-merge",
+        "Preflight",
+        "arbitrary values",
+      ],
     },
     {
       id: "css-variables",

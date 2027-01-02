@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from "@/lib/locale";
 import { apiGatewayText } from "./api-gateway/text";
+import { tailwindCssText } from "./tailwind-css/text";
 import { cssInJsText } from "./css-in-js/text";
 import { cssModulesText } from "./css-modules/text";
 import { cssArchitectureText } from "./css-architecture/text";
@@ -80,6 +81,7 @@ import type { LocaleText, ModuleLabels, ModuleText } from "./types";
  */
 const texts: Readonly<Record<string, ModuleText>> = {
   "api-gateway": apiGatewayText,
+  "tailwind-css": tailwindCssText,
   "css-in-js": cssInJsText,
   "css-modules": cssModulesText,
   "css-architecture": cssArchitectureText,

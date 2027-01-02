@@ -99,6 +99,7 @@ const PAGES = {
   "/learn/css-architecture (board)": "learn/css-architecture.html",
   "/learn/css-modules (board)": "learn/css-modules.html",
   "/learn/css-in-js (board)": "learn/css-in-js.html",
+  "/learn/tailwind-css (board)": "learn/tailwind-css.html",
   "/learn/cap-theorem (planned)": "learn/cap-theorem.html",
 };
 
