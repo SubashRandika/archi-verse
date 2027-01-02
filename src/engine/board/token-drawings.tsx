@@ -1,14 +1,24 @@
 import type { ReactNode } from "react";
 import type { BoardLook } from "@/lib/scene-spec";
 import { type BoardPalette, type Brand, BRANDS, DANGER, GLASS, INK, PAPER, XRAY } from "./colours";
-import { bar, type DrawingProps, Inside, Penguin, Pill, SOFT, Text, Tray } from "./primitives";
+import {
+  bar,
+  type DrawingProps,
+  type DrawingSet,
+  Inside,
+  Penguin,
+  Pill,
+  SOFT,
+  Text,
+  Tray,
+} from "./primitives";
 
 /*
  * One token file, pulled apart into three layers, the tool that translates it, and two screens
  * that use it (the lesson Design Tokens).
  */
 
-export const TOKEN_SIZES = {
+const SIZES = {
   pots: [300, 130],
   names: [300, 130],
   notes: [300, 130],
@@ -78,8 +88,8 @@ const inFile = (value: string, on: string, fill: string, more?: string) => (
 );
 
 /** The raw values: numbered ink pots, or a few fixed sizes. */
-export function Pots({ look, palette }: DrawingProps) {
-  const [width, height] = TOKEN_SIZES.pots;
+function Pots({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.pots;
   const colours = { on: palette.tray, fill: palette.onTray };
   const rows: Partial<Record<BoardLook, ReactNode>> = {
     file: inFile("#2563eb", colours.on, colours.fill),
@@ -147,8 +157,8 @@ const LISTS: Partial<Record<BoardLook, readonly Entry[]>> = {
 };
 
 /** Names with a purpose: a list on the wall that says which pot to take. */
-export function Names({ look, palette }: DrawingProps) {
-  const [width, height] = TOKEN_SIZES.names;
+function Names({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.names;
   const colours = { on: palette.sheet, fill: INK };
   if (look === "empty") return <Tray {...{ look, palette, width, height }} />;
   return (
@@ -179,8 +189,8 @@ const TAGS: Partial<Record<BoardLook, readonly Entry[]>> = {
 };
 
 /** Names for one part: little notes with a hole, tied to the part. */
-export function Notes({ look, palette }: DrawingProps) {
-  const [width, height] = TOKEN_SIZES.notes;
+function Notes({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.notes;
   const paper = (i: number) => (
     <rect x={8} y={line(i) - 25} width={284} height={34} rx={5} fill={palette.sheet} />
   );
@@ -238,8 +248,8 @@ export function Notes({ look, palette }: DrawingProps) {
 }
 
 /** One file goes in at the top, and two languages come out at the bottom. */
-export function Translator({ look, palette }: DrawingProps) {
-  const [width, height] = TOKEN_SIZES.translator;
+function Translator({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.translator;
   const stopped = look === "stopped";
   return (
     <>
@@ -327,8 +337,8 @@ function Pool({
 }
 
 /** The page about the penguins. */
-export function PoolPage({ look, palette }: DrawingProps) {
-  const [width, height] = TOKEN_SIZES.pool;
+function PoolPage({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.pool;
   const none: Brand = { fill: palette.sheet, text: INK };
   const main =
     look === "bare" ? none : look === "orange" || look === "flood" ? BRANDS.orange : BRANDS.blue;
@@ -388,7 +398,7 @@ export function PoolPage({ look, palette }: DrawingProps) {
 }
 
 /** The same page in an app that was made for phones. */
-export function PoolApp({ look, palette }: DrawingProps) {
+function PoolApp({ look, palette }: DrawingProps) {
   const brand = look === "orange" ? BRANDS.orange : BRANDS.blue;
   return (
     <>
@@ -420,9 +430,9 @@ export function PoolApp({ look, palette }: DrawingProps) {
 }
 
 /** What the lens shows: names instead of colours. */
-export function PoolXray({ look }: { look: BoardLook }) {
+function PoolXray({ look }: { look: BoardLook }) {
   const note = look === "button" || look === "hover" || look === "lost";
-  const [width, height] = TOKEN_SIZES.pool;
+  const [width, height] = SIZES.pool;
   const areas = [
     ["brand", 3, 27, width - 6, 32, 14, 48],
     ["water", 16, 134, 138, 55, 58, 167],
@@ -461,3 +471,12 @@ export function PoolXray({ look }: { look: BoardLook }) {
     </>
   );
 }
+
+export const drawings = {
+  pots: { size: SIZES.pots, Drawing: Pots },
+  names: { size: SIZES.names, Drawing: Names },
+  notes: { size: SIZES.notes, Drawing: Notes },
+  translator: { size: SIZES.translator, Drawing: Translator },
+  pool: { size: SIZES.pool, Drawing: PoolPage, Xray: PoolXray },
+  "pool-app": { size: SIZES["pool-app"], Drawing: PoolApp },
+} satisfies DrawingSet;

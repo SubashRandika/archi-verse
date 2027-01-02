@@ -11,14 +11,23 @@ import {
   PARCEL,
   XRAY,
 } from "./colours";
-import { bar, type DrawingProps, Inside, Penguin, SOFT, Text, Tray } from "./primitives";
+import {
+  bar,
+  type DrawingProps,
+  type DrawingSet,
+  Inside,
+  Penguin,
+  SOFT,
+  Text,
+  Tray,
+} from "./primitives";
 
 /*
  * One interface part, pulled apart: a picker for animals, its look, its behaviour and its words,
  * and where it comes from (the lesson Component Libraries).
  */
 
-export const PICKER_SIZES = {
+const SIZES = {
   visitors: [120, 270],
   clothes: [260, 120],
   body: [260, 190],
@@ -89,8 +98,8 @@ function Field({
 }
 
 /** Three ways to use a page: with a pointer, with keys, with a screen reader. */
-export function Visitors({ look, palette }: DrawingProps) {
-  const [width, height] = PICKER_SIZES.visitors;
+function Visitors({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.visitors;
   const icons: readonly (readonly [BoardLook, ReactNode])[] = [
     [
       "hand",
@@ -134,8 +143,8 @@ export function Visitors({ look, palette }: DrawingProps) {
 }
 
 /** The look of the picker, with nobody in it: like clothes on a hanger. */
-export function Clothes({ look, palette }: DrawingProps) {
-  const [width, height] = PICKER_SIZES.clothes;
+function Clothes({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.clothes;
   return (
     <>
       <Tray {...{ look, palette, width, height }} />
@@ -156,8 +165,8 @@ export function Clothes({ look, palette }: DrawingProps) {
 const PICKED: Partial<Record<BoardLook, number>> = { first: 0, second: 1, third: 2 };
 
 /** What the picker does, without any look: only outlines. */
-export function Behaviour({ look, palette }: DrawingProps) {
-  const [width, height] = PICKER_SIZES.body;
+function Behaviour({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.body;
   const at = PICKED[look];
   const line = { fill: "none", stroke: palette.onTray, strokeWidth: 2, strokeDasharray: "6 5" };
   return (
@@ -205,8 +214,8 @@ const SPOKEN: Partial<Record<BoardLook, readonly [string, string]>> = {
 };
 
 /** What a screen reader gets to say about the picker. */
-export function Words({ look, palette }: DrawingProps) {
-  const [width, height] = PICKER_SIZES.words;
+function Words({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.words;
   const [first, second] = SPOKEN[look] ?? SPOKEN.name!;
   return (
     <>
@@ -234,8 +243,8 @@ export function Words({ look, palette }: DrawingProps) {
  * Three kinds of ready-made parts: with a look, without one, and as a pattern to copy. Or one
  * parcel with a part of our own, or a box that nobody has touched for years.
  */
-export function Shelf({ look, palette }: DrawingProps) {
-  const [width, height] = PICKER_SIZES.shelf;
+function Shelf({ look, palette }: DrawingProps) {
+  const [width, height] = SIZES.shelf;
   const kinds: readonly (readonly [BoardLook, ReactNode])[] = [
     [
       "dressed",
@@ -307,7 +316,7 @@ const RESULTS: Partial<Record<BoardLook, readonly boolean[]>> = {
 };
 
 /** A clipboard with the tests a part has to pass. */
-export function Checks({ look, palette }: DrawingProps) {
+function Checks({ look, palette }: DrawingProps) {
   return (
     <>
       <rect
@@ -347,7 +356,7 @@ export function Checks({ look, palette }: DrawingProps) {
 }
 
 function Window({ palette, children }: { palette: BoardPalette; children: ReactNode }) {
-  const [width, height] = PICKER_SIZES.visit;
+  const [width, height] = SIZES.visit;
   return (
     <>
       <rect
@@ -369,7 +378,7 @@ function Window({ palette, children }: { palette: BoardPalette; children: ReactN
 }
 
 /** The page where visitors pick the animal they want to see. */
-export function Visit({ look, palette }: DrawingProps) {
+function Visit({ look, palette }: DrawingProps) {
   return (
     <Window palette={palette}>
       <Text on={palette.sheet} x={16} y={54} fontWeight={700} fill={INK}>
@@ -391,8 +400,8 @@ export function Visit({ look, palette }: DrawingProps) {
 }
 
 /** What the lens shows: three things in one part. */
-export function VisitXray() {
-  const [width, height] = PICKER_SIZES.visit;
+function VisitXray() {
+  const [width, height] = SIZES.visit;
   const names = ["look", "behaviour", "words"];
   return (
     <>
@@ -419,3 +428,13 @@ export function VisitXray() {
     </>
   );
 }
+
+export const drawings = {
+  visitors: { size: SIZES.visitors, Drawing: Visitors },
+  clothes: { size: SIZES.clothes, Drawing: Clothes },
+  body: { size: SIZES.body, Drawing: Behaviour },
+  words: { size: SIZES.words, Drawing: Words },
+  shelf: { size: SIZES.shelf, Drawing: Shelf },
+  checks: { size: SIZES.checks, Drawing: Checks },
+  visit: { size: SIZES.visit, Drawing: Visit, Xray: VisitXray },
+} satisfies DrawingSet;

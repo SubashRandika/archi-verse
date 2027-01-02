@@ -9,7 +9,8 @@
  * - Module structures must not be in any page's first load (one lazy chunk per module).
  * - The 3D chunk = lazily loaded chunks containing three.js (found by content, since chunk
  *   names are hashes), plus any chunk only they pull in.
- * - The 2D board (ADR-0013) = the chunks that load together with the board. No three.js there.
+ * - The 2D board (ADR-0013) = the chunks that load together with the board, plus the files with
+ *   the lesson's own drawings. The lesson that loads the most counts. No three.js there.
  *
  * Budgets: docs/ARCHITECTURE.md → Performance budgets.
  */
@@ -21,7 +22,7 @@ const OUT = "out";
 const CHUNKS = path.join(OUT, "_next/static/chunks");
 // Shell: 271 KB measured after the page-budget task (without the noModule polyfills) + 25 KB
 // headroom (ADR-0009, ADR-0011). Raising it needs approval.
-const BUDGET_KB = { shell: 296, threeChunk: 300, board: 60 };
+const BUDGET_KB = { shell: 296, threeChunk: 300, board: 53 };
 const PAGES = {
   "/ (resume)": "index.html",
   "/learn/api-gateway (module)": "learn/api-gateway.html",
@@ -177,15 +178,48 @@ const boardLoads = allChunks
   .map((list) => JSON.parse(list).map((file) => path.basename(file)));
 const board = [...new Set(boardLoads.flat())].filter((file) => !allInitial.has(file));
 
+// A compiled set of drawings holds entries such as `"zoo-page":{size:…`. A lesson needs the sets
+// with the drawings that its structure names (`drawing:"zoo-page"`).
+const DRAWING = /"?([\w-]+)"?:\{size:/g;
+const sets = allChunks
+  .map((file) => ({ file, names: [...read(file).matchAll(DRAWING)].map((match) => match[1]) }))
+  .filter(({ names }) => names.length > 0);
+const boardLessons = allChunks.flatMap((file) => {
+  const source = read(file);
+  const names = [...source.matchAll(/\bdrawing:"([\w-]+)"/g)].map((match) => match[1]);
+  if (!MODULE_STRUCTURE.test(source) || names.length === 0) return [];
+  const needs = names.map((name) => sets.find((set) => set.names.includes(name))?.file);
+  return [{ id: source.match(/id:"([a-z0-9-]+)",layout:/)[1], files: [...new Set(needs)] }];
+});
+const gzipTotal = (files) =>
+  files.reduce((sum, file) => sum + gzipSize(path.join(CHUNKS, file)), 0);
+
 console.log("\nLazy 2D board (gzip)");
-report(
-  "2D board total",
-  kb(board.reduce((sum, file) => sum + gzipSize(path.join(CHUNKS, file)), 0)),
-  BUDGET_KB.board,
-);
-if (board.length === 0 || board.some((file) => read(file).includes("WebGLRenderer"))) {
+if (
+  board.length === 0 ||
+  boardLessons.length === 0 ||
+  boardLessons.some(({ files }) => files.includes(undefined))
+) {
   failed = true;
-  console.log(board.length === 0 ? "✗ no board chunk found" : "✗ three.js found in the 2D board");
+  console.log("✗ no board chunk, or a lesson's drawings, found; update this script");
+} else {
+  const largest = boardLessons
+    .map(({ id, files }) => ({ id, size: gzipTotal([...board, ...files]) }))
+    .sort((a, b) => b.size - a.size)[0];
+  console.log(
+    `  board without drawings ${kb(gzipTotal(board))} KB, ${boardLessons.length} lessons`,
+  );
+  report(`largest lesson: ${largest.id}`, kb(largest.size), BUDGET_KB.board);
+}
+const boardFiles = [...board, ...sets.map(({ file }) => file)];
+if (boardFiles.some((file) => read(file).includes("WebGLRenderer"))) {
+  failed = true;
+  console.log("✗ three.js found in the 2D board");
+}
+const drawingsTooEarly = sets.filter(({ file }) => allInitial.has(file) || board.includes(file));
+if (drawingsTooEarly.length > 0) {
+  failed = true;
+  console.log("✗ drawings load with a page or with the board, not with their lesson");
 }
 
 // Each module's structure is its own lazy chunk (ADR-0011): a new module must add nothing to

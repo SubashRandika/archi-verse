@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { modules } from "./index";
-import { forgetFailedModules, loadableModuleIds, loadModule } from "./loaders";
+import { forgetFailedLoads } from "@/lib/load-once";
+import { loadableModuleIds, loadModule } from "./loaders";
 
 describe("module loaders", () => {
   it("can load exactly the modules in the registry", () => {
@@ -28,7 +29,7 @@ describe("module loaders", () => {
 
     const loaded = loadModule("websockets");
     await loaded;
-    forgetFailedModules();
+    forgetFailedLoads();
     const retried = loadModule("no-such-module");
     expect(retried).not.toBe(failed);
     await expect(retried).rejects.toThrow();

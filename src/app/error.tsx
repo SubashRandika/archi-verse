@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import { forgetFailedModules } from "@/content/modules/loaders";
+import { forgetFailedLoads } from "@/lib/load-once";
 
 /**
  * Fallback for unexpected errors below the root layout, including the `/learn` layout. The
- * likeliest cause is a module's structure chunk failing to load (it loads on demand,
- * ADR-0011), for example after a network drop; "Try again" loads it again.
+ * likeliest cause is a module's structure or its board drawings failing to load (they load on
+ * demand, ADR-0011 and ADR-0013), for example after a network drop; "Try again" loads it again.
  *
  * Every page ships this boundary in its first load, so it avoids the UI kit (the Button
  * component alone added about 19 KB to the home page).
@@ -28,7 +28,7 @@ export default function AppError({ error, retry }: { error: unknown; retry: () =
           <button
             type="button"
             onClick={() => {
-              forgetFailedModules();
+              forgetFailedLoads();
               retry();
             }}
             className="h-8 rounded-lg bg-primary px-2.5 text-sm font-medium text-primary-foreground outline-none hover:bg-primary/80 focus-visible:ring-3 focus-visible:ring-ring/50"

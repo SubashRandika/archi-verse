@@ -33,8 +33,11 @@ before writing code. It covers:
      makes that obvious; its empty state still reads clearly through the amber warning ring
      and its "empty" badge.
      On a board, a part names a drawing and shows one of its looks (`BOARD_DRAWINGS` in
-     `lib/scene-spec`, drawn in `src/engine/board/drawings.tsx`). A new drawing needs a size, a
-     complete first look, text of at least `DRAWING_FONT`, and no flow colours.
+     `lib/scene-spec`). Put the lesson's new drawings into one file of their own,
+     `src/engine/board/<topic>-drawings.tsx`, export them as `drawings`, and name the file in
+     `drawings.tsx`, so that only this lesson loads them. Never import one drawing file into
+     another: pieces that several lessons share belong in `primitives.tsx`. A new drawing needs a
+     size, a complete first look, text of at least `DRAWING_FONT`, and no flow colours.
 7. **The picture**: a sketch of the layout, on the grid (3D) or in board units (2D), and which
    parts each step focuses on.
 8. **Animations and interactions**: per step, the beats (packets, work, statuses, badges) and
@@ -94,7 +97,7 @@ improvement: discuss it first.
   themselves, and `label-fit.test.ts` checks that they stay apart; when it fails, move a part a
   little or shorten a badge.
 - **The fallback**: with WebGL turned off, the drawing shows the same layout in both themes.
-- **Performance**: `npm run build && npm run check:bundles` (shell ≤ 296 KB, 3D chunk ≤ 300 KB, 2D board ≤ 60 KB;
+- **Performance**: `npm run build && npm run check:bundles` (shell ≤ 296 KB, 3D chunk ≤ 300 KB, 2D board ≤ 53 KB;
   the module's structure must load as its own chunk, never in a first load).
   On real hardware, `/learn/<id>?perf` shows the frame rate (60 fps while animating) and draw
   calls.

@@ -178,7 +178,8 @@ have appeared (`badgesShown`) does go through the store: it changes a few times 
   stations and the camera cut instead of fly.
 - **The 2D board** (`features/studio/studio-board.tsx` + `engine/board`) is the visual window of
   lessons whose layout has `view: "board"` (ADR-0013). It is a lazy chunk of its own without
-  three.js, and needs no WebGL. `StudioStage` picks the window; `use-stage.ts` and
+  three.js, and needs no WebGL. Each lesson's drawings are another lazy chunk: `drawings.tsx` says
+  which file holds which drawing, and a page loads only the files with its parts. `StudioStage` picks the window; `use-stage.ts` and
   `use-timeline-driver.ts` hold what both windows share.
 - `cacheComponents` is disabled because it is incompatible with static export (ADR-0001), so
   routes unmount normally on navigation; GPU resources are disposed on unmount.
@@ -237,8 +238,11 @@ The tables above count the polyfills (about 39 KB), so their figures are not dir
 comparable: before this task the module page was 325 KB counted that way, 286 KB without them.
 A new module now adds nothing to any page's first load.
 
-**The 2D board** (Phase 7, ADR-0013): 55 KB, limit 60 KB, loaded only by board lessons. GSAP moved
-into a chunk that both windows load, so the 3D chunk itself is 262 KB now.
+**The 2D board** (Phase 7, ADR-0013): 41 KB without drawings, plus 3–4 KB for the lesson's own.
+Design Tokens also uses a drawing of Design System Architecture, so it loads two files and is the
+largest with 48 KB. The limit is 53 KB (measured + 5 KB) for the largest lesson; before the
+drawings were split, every lesson loaded 55 KB, and each new one added about 2 KB. GSAP moved into a
+chunk that both windows load, so the 3D chunk itself is 262 KB now.
 
 **Phase 4 split budget (approved):** the original "≤ 450 KB studio total" could not hold three.js
 on top of the shell, so the budget is split into the first load (what blocks the page) and the

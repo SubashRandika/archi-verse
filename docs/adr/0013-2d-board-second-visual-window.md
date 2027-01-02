@@ -30,19 +30,32 @@ what travels _between_ them → 3D scene. Every lesson plan names its window, an
 - Looks are numbers in the timeline's channels: GSAP takes a word such as "orange" for a colour
   and rewrites it.
 
+- **Each lesson loads only its own drawings** (added 2027-01-02). At first all drawings were in
+  the board's chunk. After seven lessons they were 15 of its 55 KB, and every lesson added about
+  2 KB for all the others. Now each lesson's drawings are a file that exports one `DrawingSet`,
+  `drawings.tsx` maps each drawing to its file, and `useDrawings` suspends until the files of a
+  layout have loaded. So the board appears complete, after the same loading message as before. A
+  failed load goes to `app/error.tsx`, as for module structures (ADR-0011, `lib/load-once.ts`).
+
 ## Alternatives
 
 - **Flat pictures inside the 3D canvas:** one renderer, but it loads the whole 3D code for a flat
   picture, small text looks soft, and every change of a picture has to be painted again.
 - **A hand-made page per lesson:** the most freedom, but play, jumping, speed and languages would
   have to be built again each time.
+- **For the drawings:** raising the limit (about 87 KB by the end of category 11, paid by every
+  board lesson), or one file per drawing (about seven requests per lesson, and little saved).
 
 ## Verification
 
 - `label-fit.test.ts` also covers boards: labels stay apart and off every drawing in focus, and
   text in drawings is at least 12 px high at 1280 × 720.
 - `drawings.test.tsx`: every text in every look has a contrast of at least 4.5:1, in both themes.
-- `check:bundles`: the board loads no three.js and stays within 60 KB (measured: 43 KB).
+- `check:bundles`: the board loads no three.js, and the board plus the drawings of the largest
+  lesson stays within 53 KB (measured: 48 KB, most lessons 45 KB). Drawings never load with a page
+  or with the board itself.
+- `module-loading.spec.ts`: a board lesson downloads only its own drawings, and "Try again" works
+  when they fail to load.
 
 ## Consequences
 

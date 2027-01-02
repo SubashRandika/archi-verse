@@ -1,3 +1,4 @@
+import { loadOnce } from "@/lib/load-once";
 import type { LearningModule } from "./types";
 
 /**
@@ -149,51 +150,10 @@ const loaders: Readonly<Record<string, () => Promise<LearningModule>>> = {
 
 export const loadableModuleIds: readonly string[] = Object.keys(loaders);
 
-/**
- * A promise that records its outcome the way React's `use()` reads it, so a module that has
- * already loaded is returned synchronously instead of suspending again.
- */
-type TrackedPromise = Promise<LearningModule> & {
-  status?: "pending" | "fulfilled" | "rejected";
-  value?: LearningModule;
-  reason?: unknown;
-};
-
-const cache = new Map<string, TrackedPromise>();
-
-/**
- * Loads a module's structure once per session and caches it.
- *
- * A failed load stays cached, so React's `use()` throws it to the error boundary
- * (`app/error.tsx`) instead of suspending on a fresh attempt every render, which would retry
- * forever behind a blank page. The boundary's "Try again" calls `forgetFailedModules()` first.
- */
+/** Loads a module's structure once per session (see `loadOnce` for failed loads). */
 export function loadModule(id: string): Promise<LearningModule> {
-  const cached = cache.get(id);
-  if (cached) return cached;
-
-  const loader = loaders[id];
-  const promise: TrackedPromise = loader
-    ? loader()
-    : Promise.reject(new Error(`Unknown learning module "${id}".`));
-  promise.status = "pending";
-  promise.then(
-    (value) => {
-      promise.status = "fulfilled";
-      promise.value = value;
-    },
-    (reason: unknown) => {
-      promise.status = "rejected";
-      promise.reason = reason;
-    },
+  return loadOnce(
+    id,
+    loaders[id] ?? (() => Promise.reject(new Error(`Unknown learning module "${id}".`))),
   );
-  cache.set(id, promise);
-  return promise;
-}
-
-/** Drops failed loads, so the next render loads those modules again. */
-export function forgetFailedModules(): void {
-  for (const [id, promise] of cache) {
-    if (promise.status === "rejected") cache.delete(id);
-  }
 }
