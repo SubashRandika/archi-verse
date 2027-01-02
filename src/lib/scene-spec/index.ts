@@ -394,6 +394,46 @@ export const BOARD_DRAWINGS = {
     "list-party",
   ],
   "sticker-phone": ["full", "blank"],
+  /** The notice board for the whole zoo. `blank`: nothing on it. `capital`: `--Sign`, with a capital S. */
+  "zoo-board": [
+    "blue",
+    "orange",
+    "blank",
+    "capital",
+    "sum",
+    "small",
+    "medium",
+    "large",
+    "from",
+    "number",
+  ],
+  /** The board in the penguin house. `empty`: there is none. `crossed`: nonsense that doesn't count. */
+  "house-board": ["orange", "empty", "step", "sum", "nonsense", "crossed", "small", "large"],
+  /** The rule for all signs, which reads a board. */
+  "sign-rule": ["reads", "fallback", "pad", "size", "media", "glued", "times", "fixed"],
+  /** What may be written on a board: an `@property` rule. */
+  "board-rules": ["size", "sign", "empty"],
+  "size-slider": ["small", "medium", "large", "drag", "empty"],
+  /** The page. `bare`: signs without a colour. `crowd`: a huge page where every sign looks up. */
+  "sign-page": [
+    "blue",
+    "bare",
+    "orange",
+    "house",
+    "grey",
+    "gap",
+    "gap-house",
+    "small",
+    "size-20",
+    "medium",
+    "size-28",
+    "large",
+    "bare-house",
+    "house-large",
+    "quiet",
+    "crowd",
+    "one",
+  ],
 } as const;
 export type BoardDrawing = keyof typeof BOARD_DRAWINGS;
 export type BoardLook = (typeof BOARD_DRAWINGS)[BoardDrawing][number];

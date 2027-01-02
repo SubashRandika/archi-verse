@@ -217,3 +217,5 @@ Append `?perf` to a module URL (e.g. `/learn/api-gateway?perf`) to show frame ra
   text in [css-in-js.text.md](docs/modules/css-in-js.text.md)
 - [Tailwind CSS module](docs/modules/tailwind-css.md) — objectives and board notes;
   text in [tailwind-css.text.md](docs/modules/tailwind-css.text.md)
+- [CSS Variables module](docs/modules/css-variables.md) — objectives and board notes;
+  text in [css-variables.text.md](docs/modules/css-variables.text.md)

@@ -19,6 +19,7 @@ const rule = () => import("./rule-drawings").then((m) => m.drawings);
 const modules = () => import("./module-drawings").then((m) => m.drawings);
 const tailor = () => import("./tailor-drawings").then((m) => m.drawings);
 const sticker = () => import("./sticker-drawings").then((m) => m.drawings);
+const notice = () => import("./notice-drawings").then((m) => m.drawings);
 
 /** Where each drawing is. */
 const SOURCES: Readonly<Record<BoardDrawing, () => Promise<DrawingSet>>> = {
@@ -77,6 +78,12 @@ const SOURCES: Readonly<Record<BoardDrawing, () => Promise<DrawingSet>>> = {
   "sticker-sheet": sticker,
   "sticker-page": sticker,
   "sticker-phone": sticker,
+  "zoo-board": notice,
+  "house-board": notice,
+  "sign-rule": notice,
+  "board-rules": notice,
+  "size-slider": notice,
+  "sign-page": notice,
 };
 
 /** Starts loading the files with these drawings, each only once. */

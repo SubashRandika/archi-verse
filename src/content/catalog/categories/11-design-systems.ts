@@ -79,7 +79,17 @@ export const designSystems: CategoryDefinition = {
     {
       id: "css-variables",
       title: "CSS Variables",
-      keywords: ["custom properties"],
+      moduleId: "css-variables",
+      keywords: [
+        "custom properties",
+        "css custom properties",
+        "var()",
+        "--variable",
+        "@property",
+        "setProperty",
+        "fallback",
+        ":root",
+      ],
     },
     {
       id: "shadow-dom",
